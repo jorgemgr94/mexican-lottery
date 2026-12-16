@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1030" width="1280" height="1030" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc"><title id="title">Lotería 4×4 · round reference and design tokens</title><desc id="desc">The header shows English selected between navigation and local save status. Two marked tables sit beside card 16 and the Draw card action. Palette and state samples appear below.</desc>
+<rect x="0" y="0" width="1280" height="1030" rx="0" fill="#FAF5E9" stroke="none" stroke-width="1"/>
+<g transform="translate(55 43) scale(1)" fill="#204AA3"><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(0)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(45)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(90)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(135)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(180)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(225)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(270)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(315)"/><circle r="4" fill="#FAF5E9"/></g>
+<text x="91" y="54" font-size="32" fill="#162E42" font-weight="700" text-anchor="start" font-family="Georgia, serif">Lotería</text>
+<text x="223" y="50" font-size="18" fill="#4E6170" font-weight="600" text-anchor="start">4×4</text>
+<rect x="32" y="84" width="1216" height="2" rx="0" fill="#162E42" stroke="none" stroke-width="1"/>
+<text x="326" y="50" font-size="18" fill="#204AA3" font-weight="600">Rounds</text>
+<rect x="324" y="78" width="73" height="6" rx="2" fill="#204AA3"/>
+<text x="440" y="50" font-size="18" fill="#4E6170" font-weight="600">Tables</text>
+<text x="544" y="50" font-size="18" fill="#4E6170" font-weight="600">Cards</text>
+<text x="640" y="50" font-size="18" fill="#4E6170" font-weight="600">Simulations</text>
+<g id="language-switcher">
+  <text x="902" y="50" font-size="15" fill="#162E42" font-weight="600" text-anchor="end">Language</text>
+  <rect x="916" y="19" width="138" height="48" rx="8" fill="#FFFEFA" stroke="#76818A"/>
+  <text x="932" y="50" font-size="17" fill="#162E42" font-weight="600">English</text>
+  <path d="M1022 40l6 6 6-6" fill="none" stroke="#162E42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1246" y="50" font-size="15" fill="#4E6170" font-weight="500" text-anchor="end">Saved on this device</text>
+<text x="32" y="151" font-size="38" fill="#162E42" font-weight="700" text-anchor="start" font-family="Georgia, serif">Round 12</text>
+<text x="239" y="148" font-size="17" fill="#4E6170" font-weight="600" text-anchor="start">2 tables in play</text>
+<text x="824" y="148" font-size="16" fill="#A62B34" font-weight="600" text-anchor="end">Cancel round</text>
+<rect x="32" y="188" width="392" height="456" rx="16" fill="#FFFEFA" stroke="#162E42" stroke-width="2"/>
+<text x="52" y="230" font-size="21" fill="#162E42" font-weight="600" text-anchor="start">Table 3</text>
+<text x="402" y="229" font-size="16" fill="#4E6170" font-weight="600" text-anchor="end">9 / 16 marked</text>
+<rect x="52" y="253" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="93" y="304" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">4</text>
+<rect x="142" y="253" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="183" y="304" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">5</text>
+<path d="M201 267l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="232" y="253" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="273" y="304" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">33</text>
+<path d="M291 267l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="322" y="253" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="363" y="304" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">41</text>
+<path d="M381 267l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="52" y="343" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="93" y="394" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">26</text>
+<path d="M111 357l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="142" y="343" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="183" y="394" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">11</text>
+<rect x="232" y="343" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="273" y="394" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">10</text>
+<path d="M291 357l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="322" y="343" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="363" y="394" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">22</text>
+<rect x="52" y="433" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="93" y="484" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">8</text>
+<rect x="142" y="433" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="183" y="484" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">12</text>
+<path d="M201 447l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="232" y="433" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="273" y="484" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">45</text>
+<rect x="322" y="433" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="363" y="484" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">18</text>
+<path d="M381 447l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="52" y="523" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="93" y="574" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">52</text>
+<rect x="142" y="523" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="183" y="574" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">2</text>
+<rect x="232" y="523" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="273" y="574" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">16</text>
+<path d="M291 537l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="322" y="523" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="363" y="574" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">14</text>
+<path d="M381 537l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="448" y="188" width="392" height="456" rx="16" fill="#FFFEFA" stroke="#162E42" stroke-width="2"/>
+<text x="468" y="230" font-size="21" fill="#162E42" font-weight="600" text-anchor="start">Table 8</text>
+<text x="818" y="229" font-size="16" fill="#4E6170" font-weight="600" text-anchor="end">7 / 16 marked</text>
+<rect x="468" y="253" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="509" y="304" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">3</text>
+<path d="M527 267l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="558" y="253" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="599" y="304" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">24</text>
+<rect x="648" y="253" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="689" y="304" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">17</text>
+<rect x="738" y="253" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="779" y="304" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">6</text>
+<path d="M797 267l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="468" y="343" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="509" y="394" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">30</text>
+<rect x="558" y="343" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="599" y="394" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">40</text>
+<rect x="648" y="343" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="689" y="394" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">11</text>
+<rect x="738" y="343" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="779" y="394" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">23</text>
+<path d="M797 357l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="468" y="433" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="509" y="484" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">10</text>
+<path d="M527 447l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="558" y="433" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="599" y="484" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">34</text>
+<rect x="648" y="433" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="689" y="484" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">5</text>
+<path d="M707 447l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="738" y="433" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="779" y="484" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">8</text>
+<rect x="468" y="523" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="509" y="574" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">19</text>
+<rect x="558" y="523" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="599" y="574" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">16</text>
+<path d="M617 537l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="648" y="523" width="82" height="82" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="689" y="574" font-size="28" fill="#162E42" font-weight="700" text-anchor="middle">43</text>
+<rect x="738" y="523" width="82" height="82" rx="8" fill="#086555" stroke="#086555" stroke-width="1"/>
+<text x="779" y="574" font-size="28" fill="#FFFEFA" font-weight="700" text-anchor="middle">48</text>
+<path d="M797 537l5 5 10-10" stroke="#FFFEFA" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<text x="32" y="700" font-size="16" fill="#4E6170" font-weight="600" text-anchor="start">Last three draws</text>
+<rect x="196" y="668" width="52" height="48" rx="8" fill="#FFFEFA" stroke="#162E42" stroke-width="1"/>
+<text x="222" y="700" font-size="21" fill="#162E42" font-weight="700" text-anchor="middle">6</text>
+<rect x="260" y="668" width="52" height="48" rx="8" fill="#FFFEFA" stroke="#162E42" stroke-width="1"/>
+<text x="286" y="700" font-size="21" fill="#162E42" font-weight="700" text-anchor="middle">18</text>
+<rect x="324" y="668" width="52" height="48" rx="8" fill="#FFBD3F" stroke="#162E42" stroke-width="1"/>
+<text x="350" y="700" font-size="21" fill="#162E42" font-weight="700" text-anchor="middle">16</text>
+<text x="392" y="700" font-size="14" fill="#4E6170" font-weight="600" text-anchor="start">Latest</text>
+<text x="838" y="700" font-size="16" fill="#204AA3" font-weight="700" text-anchor="end">View all 14 draws  →</text>
+<rect x="888" y="124" width="360" height="592" rx="16" fill="#FFFEFA" stroke="#162E42" stroke-width="2"/>
+<text x="1068" y="171" font-size="16" fill="#4E6170" font-weight="700" text-anchor="middle">CURRENT CARD</text>
+<rect x="952" y="203" width="244" height="316" rx="12" fill="#162E42" stroke="none" stroke-width="1"/>
+<rect x="946" y="197" width="244" height="316" rx="12" fill="#FAF5E9" stroke="#162E42" stroke-width="2"/>
+<rect x="940" y="191" width="244" height="316" rx="12" fill="#FFBD3F" stroke="#162E42" stroke-width="2"/>
+<rect x="951" y="202" width="222" height="294" rx="6" fill="#FFBD3F" stroke="#162E42" stroke-width="1"/>
+<g transform="translate(1062 249) scale(1.25)" fill="#162E42"><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(0)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(45)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(90)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(135)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(180)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(225)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(270)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(315)"/><circle r="4" fill="#FAF5E9"/></g>
+<text x="1062" y="373" font-size="96" fill="#162E42" font-weight="700" text-anchor="middle">16</text>
+<text x="1062" y="430" font-size="21" fill="#162E42" font-weight="700" text-anchor="middle">Card 16</text>
+<g transform="translate(978 469) scale(0.52)" fill="#162E42"><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(0)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(45)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(90)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(135)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(180)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(225)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(270)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(315)"/><circle r="4" fill="#FAF5E9"/></g>
+<g transform="translate(1146 469) scale(0.52)" fill="#162E42"><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(0)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(45)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(90)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(135)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(180)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(225)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(270)"/><ellipse cy="-12" rx="4.8" ry="9" transform="rotate(315)"/><circle r="4" fill="#FAF5E9"/></g>
+<text x="1068" y="565" font-size="17" fill="#4E6170" font-weight="500" text-anchor="middle">14 drawn  ·  40 remaining</text>
+<rect x="912" y="611" width="312" height="72" rx="8" fill="#204AA3" stroke="none" stroke-width="1"/>
+<text x="1068" y="655" font-size="22" fill="#FFFEFA" font-weight="700" text-anchor="middle">Draw card</text>
+<rect x="32" y="764" width="1216" height="2" rx="0" fill="#162E42" stroke="none" stroke-width="1"/>
+<text x="32" y="819" font-size="27" fill="#162E42" font-weight="700" text-anchor="start" font-family="Georgia, serif">Color roles</text>
+<text x="740" y="819" font-size="27" fill="#162E42" font-weight="700" text-anchor="start" font-family="Georgia, serif">Editor states</text>
+<rect x="32" y="850" width="114" height="56" rx="8" fill="#162E42" stroke="#162E42" stroke-width="1"/>
+<text x="32" y="940" font-size="16" fill="#162E42" font-weight="600" text-anchor="start">Ink</text>
+<text x="32" y="965" font-size="14" fill="#4E6170" font-weight="500" text-anchor="start">#162E42</text>
+<rect x="164" y="850" width="114" height="56" rx="8" fill="#204AA3" stroke="#162E42" stroke-width="1"/>
+<text x="164" y="940" font-size="16" fill="#162E42" font-weight="600" text-anchor="start">Action</text>
+<text x="164" y="965" font-size="14" fill="#4E6170" font-weight="500" text-anchor="start">#204AA3</text>
+<rect x="296" y="850" width="114" height="56" rx="8" fill="#086555" stroke="#162E42" stroke-width="1"/>
+<text x="296" y="940" font-size="16" fill="#162E42" font-weight="600" text-anchor="start">Mark</text>
+<text x="296" y="965" font-size="14" fill="#4E6170" font-weight="500" text-anchor="start">#086555</text>
+<rect x="428" y="850" width="114" height="56" rx="8" fill="#FFBD3F" stroke="#162E42" stroke-width="1"/>
+<text x="428" y="940" font-size="16" fill="#162E42" font-weight="600" text-anchor="start">Gold</text>
+<text x="428" y="965" font-size="14" fill="#4E6170" font-weight="500" text-anchor="start">#FFBD3F</text>
+<rect x="560" y="850" width="114" height="56" rx="8" fill="#A62B34" stroke="#162E42" stroke-width="1"/>
+<text x="560" y="940" font-size="16" fill="#162E42" font-weight="600" text-anchor="start">Danger</text>
+<text x="560" y="965" font-size="14" fill="#4E6170" font-weight="500" text-anchor="start">#A62B34</text>
+<rect x="740" y="850" width="104" height="76" rx="8" fill="#FFFEFA" stroke="#76818A" stroke-width="1"/>
+<text x="792" y="897" font-size="24" fill="#4E6170" font-weight="700" text-anchor="middle">＋</text>
+<text x="792" y="961" font-size="15" fill="#4E6170" font-weight="700" text-anchor="middle">Empty</text>
+<rect x="870" y="850" width="104" height="76" rx="8" fill="#FFFEFA" stroke="#204AA3" stroke-width="3"/>
+<text x="922" y="897" font-size="24" fill="#204AA3" font-weight="700" text-anchor="middle">12</text>
+<text x="922" y="961" font-size="15" fill="#4E6170" font-weight="700" text-anchor="middle">Selected</text>
+<rect x="1000" y="850" width="104" height="76" rx="8" fill="#FFFEFA" stroke="#A62B34" stroke-width="3"/>
+<text x="1052" y="897" font-size="24" fill="#A62B34" font-weight="700" text-anchor="middle">12 !</text>
+<text x="1052" y="961" font-size="15" fill="#A62B34" font-weight="700" text-anchor="middle">Conflict</text>
+<rect x="1130" y="850" width="104" height="76" rx="8" fill="#FFFEFA" stroke="#162E42" stroke-width="1"/>
+<text x="1182" y="897" font-size="24" fill="#162E42" font-weight="700" text-anchor="middle">27</text>
+<text x="1182" y="961" font-size="15" fill="#4E6170" font-weight="700" text-anchor="middle">Saved</text>
+</svg>
