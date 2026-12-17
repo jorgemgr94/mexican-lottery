@@ -1,5 +1,6 @@
 "use client";
 
+import { cardDisplayName } from "@/domain/deckNames";
 import Image from "next/image";
 import { useState } from "react";
 import { isCardNumber } from "@/domain/collection";
@@ -31,13 +32,16 @@ export function CardIllustration({ number, compact = false }: { number: number; 
 export function CardFace({ number, name }: DisplayCard) {
   const { t } = useLanguage();
 
+  const numberLabel = t("card", { number });
+  const displayedName = cardDisplayName(number, name);
+
   return (
     <span className={styles.face} data-card-face>
       <CardIllustration key={number} number={number} />
       <span className={styles.faceNumber} aria-hidden="true">{number}</span>
       <span className={styles.faceName}>
-        {name && <span className="visually-hidden">{t("card", { number })} · </span>}
-        {name ?? t("card", { number })}
+        {displayedName && <span className="visually-hidden">{numberLabel} · </span>}
+        {displayedName ?? numberLabel}
       </span>
     </span>
   );

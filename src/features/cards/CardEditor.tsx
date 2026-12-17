@@ -1,5 +1,6 @@
 "use client";
 
+import { cardDisplayName } from "@/domain/deckNames";
 import { useCallback, useRef, useState } from "react";
 import { CardFace } from "@/components/CardFace";
 import { useDraftGuard } from "@/components/CollectionNavigation";
@@ -22,13 +23,15 @@ export function CardEditor({ card, onSave, onClose }: {
 }) {
   const { t } = useLanguage();
   const database = useLocalDatabase();
-  const [name, setName] = useState(card.name ?? "");
+  const defaultName = cardDisplayName(card.number);
+  const savedName = card.name ?? defaultName ?? "";
+  const [name, setName] = useState(savedName);
   const [confirm, setConfirm] = useState<{ leave: () => void }>();
   const [message, setMessage] = useState<MessageKey>();
   const [pending, setPending] = useState(false);
   const writing = useRef(false);
   const nameInput = useRef<HTMLInputElement>(null);
-  const dirty = name !== (card.name ?? "");
+  const dirty = name !== savedName;
 
   const askToLeave = useCallback((leave: () => void) => {
     if (!writing.current) setConfirm({ leave: () => { onClose(); leave(); } });
@@ -72,7 +75,7 @@ export function CardEditor({ card, onSave, onClose }: {
     }
   }
 
-  const displayedName = card.name ?? t("card", { number: card.number });
+  const displayedName = savedName || t("card", { number: card.number });
 
   return (
     <>

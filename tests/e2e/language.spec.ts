@@ -67,7 +67,7 @@ test("keeps open tabs independent and reopens with the last successful save", as
 test("keeps a card draft and dialog focus when switching languages", async ({ page }) => {
   await page.goto("/cards");
   await expectLanguage(page, "en-US");
-  const card = page.getByRole("button", { name: "Card 7", exact: true });
+  const card = page.getByRole("button", { name: "Card 7, La Escalera", exact: true });
   await card.press("Enter");
   const drawer = page.getByRole("dialog");
   await drawer.getByRole("textbox", { name: "Card name" }).fill("Blue Moon");

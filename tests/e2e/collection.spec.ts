@@ -52,6 +52,13 @@ pictureTest("shows the full local deck in fresh and upgraded profiles and preser
   test.setTimeout(65_000);
   await page.goto("/cards");
   await expectDeck(page);
+  const gallery = page.getByRole("list", { name: "Card library" });
+  for (const [number, name] of [[1, "El Gallo"], [2, "El Diablito"], [40, "El Alacrán"], [54, "La Rana"]] as const) {
+    await expect(gallery.getByRole("button", { name: `Card ${number}, ${name}`, exact: true })).toContainText(name);
+  }
+  expect(await gallery.getByRole("button").evaluateAll((buttons) =>
+    buttons.filter((button, index) => button.getAttribute("aria-label")?.startsWith(`Card ${index + 1}, `)).length,
+  )).toBe(54);
 
   const round = finishedFixture(1);
   const comparison = comparisonFixture(1);
@@ -118,10 +125,12 @@ pictureTest("shows the full local deck in fresh and upgraded profiles and preser
 test("keeps the card number and name accessible when an illustration fails", async ({ page }) => {
   await page.route("**/cards/07.webp", (route) => route.abort());
   await page.goto("/cards");
-  const card = page.getByRole("button", { name: "Card 7", exact: true });
+  const card = page.getByRole("button", { name: "Card 7, La Escalera", exact: true });
   await expect(card).toBeVisible();
   await expect(card.locator("img")).toHaveCount(0);
-  await expect(card).toContainText("Card 7");
+  await expect(card).toContainText("La Escalera");
+  await card.click();
+  await expect(page.getByRole("textbox", { name: "Card name" })).toHaveValue("La Escalera");
 });
 
 test("validates, edits and deletes tables and preserves unsaved work on discard cancellation", async ({ page, hasTouch }) => {
@@ -150,7 +159,7 @@ test("validates, edits and deletes tables and preserves unsaved work on discard 
   await page.getByRole("button", { name: "Save table" }).click();
   await expect(page).toHaveURL(/\/tables\/1$/);
   await page.reload();
-  await expect(page.getByRole("list", { name: "Table layout" }).getByRole("button").first()).toHaveAccessibleName(/Card 1$/);
+  await expect(page.getByRole("list", { name: "Table layout" }).getByRole("button").first()).toHaveAccessibleName(/Card 1, El Gallo$/);
   await fill(page, layouts.A.cells.toReversed());
   await page.getByRole("button", { name: "Save table" }).click();
   await expect(page.getByText("Table saved.")).toBeVisible();

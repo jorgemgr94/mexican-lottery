@@ -24,8 +24,8 @@ all 54 cards, and compare a card in the picker, on a table, and during a draw.
 **Acceptance Scenarios**
 
 1. **Given** a fresh browser profile, **when** the operator opens the card
-   library, **then** all 54 cards already show their illustrations in numerical
-   order without any setup or upload.
+   library, **then** all 54 cards already show their illustrations and traditional names
+   in numerical order without any setup or upload.
 2. **Given** a card in the library, **when** the operator views that number in
    the table picker, an occupied grid cell, an active round, or a saved result
    that shows the card face, **then** the same illustration identifies it.
@@ -132,8 +132,8 @@ their values before the update.
 
 - Availability of a verified set of 54 illustrations approved for
   redistribution is a dependency for shipping this feature.
-- Existing names remain editable, and existing default naming behavior applies
-  when a card has no custom name.
+- Existing names remain editable. Each card defaults to its traditional Spanish
+  title in both interface languages when it has no custom name.
 - This feature replaces the generic-picture and picture-replacement behavior
   defined in the previous card requirement. Table-photo prefill and gameplay
   rules remain outside this change. [Previous card and table requirements](../001-validate-loteria-tables/spec.md#cards-and-tables).

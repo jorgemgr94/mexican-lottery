@@ -10,7 +10,7 @@ const endpoint = "**/api/tables/prefill";
 
 async function selectCard(page: Page, index: number, card: number) {
   await page.getByRole("list", { name: /Table layout|Diseño de la tabla/ }).getByRole("button").nth(index).click();
-  await page.getByRole("dialog").getByRole("button", { name: new RegExp(`^(Card|Carta) ${card}$`) }).click();
+  await page.getByRole("dialog").getByRole("button", { name: new RegExp(`^(Card|Carta) ${card},`) }).click();
 }
 
 test("previews locally, switches language during analysis and reviews corrections before explicitly saving", async ({ page }) => {
@@ -57,8 +57,8 @@ test("previews locally, switches language during analysis and reviews correction
   await page.getByRole("button", { name: "Guardar tabla" }).click();
   await expect(page).toHaveURL(/\/tables\/1$/);
   await page.reload();
-  await expect(cells.nth(2)).toHaveAccessibleName(/Carta 3$/);
-  await expect(cells.nth(3)).toHaveAccessibleName(/Carta 4$/);
+  await expect(cells.nth(2)).toHaveAccessibleName(/Carta 3, La Dama$/);
+  await expect(cells.nth(3)).toHaveAccessibleName(/Carta 4, El Catrín$/);
   await page.getByRole("link", { name: "Volver a las tablas" }).click();
   await expect(page.getByRole("link", { name: "Empezar con una foto" })).toBeVisible();
   expect(requests).toBe(1);
@@ -104,24 +104,24 @@ test("keeps manual edits on denied capture, invalid images, non-JSON errors and 
   await page.getByRole("button", { name: "Retry analysis" }).click();
   await expect.poll(() => attempts).toBe(2);
   await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
-  await expect(first).toHaveAccessibleName(/Carta 20$/);
+  await expect(first).toHaveAccessibleName(/Carta 20, El Pájaro$/);
   releaseError();
   await expect(photo.getByRole("alert")).toContainText("El análisis tardó demasiado");
   await page.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
   await page.getByRole("button", { name: "Retry analysis" }).click();
   await expect.poll(() => attempts).toBe(3);
   await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
-  await expect(first).toHaveAccessibleName(/Carta 20$/);
+  await expect(first).toHaveAccessibleName(/Carta 20, El Pájaro$/);
   release();
   const prompt = page.getByRole("dialog", { name: /Replace this draft|Reemplazar este borrador/ });
   await prompt.getByRole("button", { name: "Conservar borrador actual" }).click();
   await expect(prompt).toHaveCount(0);
-  await expect(first).toHaveAccessibleName(/Carta 20$/);
+  await expect(first).toHaveAccessibleName(/Carta 20, El Pájaro$/);
   expect(attempts).toBe(3);
   await page.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
   await page.getByRole("button", { name: "Analyze photo" }).click();
   await prompt.getByRole("button", { name: "Replace draft" }).click();
-  await expect(first).toHaveAccessibleName(/Card 1$/);
+  await expect(first).toHaveAccessibleName(/Card 1, El Gallo$/);
   await expect(photo.getByRole("alert")).toHaveCount(0);
   expect(attempts).toBe(4);
 });
@@ -150,7 +150,7 @@ test("ignores obsolete results after selecting another photo and returning to ma
   releases.get(2)?.();
   await expect(page.getByRole("button", { name: "Start from photo" })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByRole("list", { name: "Table layout" }).getByRole("button").nth(1)).toHaveAccessibleName(/Card 21$/);
+  await expect(page.getByRole("list", { name: "Table layout" }).getByRole("button").nth(1)).toHaveAccessibleName(/Card 21, La Mano$/);
   await expect(page.getByText("2 of 16 cells filled")).toBeVisible();
 });
 

@@ -14,7 +14,7 @@ const screens: readonly { path: string; heading: Labels; target: Labels; role: "
   { path: "/tables/new", heading: ["New table", "Nueva tabla"], target: ["Table layout", "Diseño de la tabla"], role: "list" },
   { path: "/tables/new/photo", heading: ["New table", "Nueva tabla"], target: ["Photo prefill", "Llenar con una foto"], role: "region" },
   { path: "/tables/1", heading: ["Edit table 1", "Editar tabla 1"], target: ["Delete table", "Eliminar tabla"], role: "button" },
-  { path: "/cards", heading: ["Card library", "Biblioteca de cartas"], target: ["Card 7", "Carta 7"], role: "button" },
+  { path: "/cards", heading: ["Card library", "Biblioteca de cartas"], target: ["Card 7, La Escalera", "Carta 7, La Escalera"], role: "button" },
   { path: "/simulations", heading: ["Simulations", "Simulaciones"], target: ["Eligible tables", "Tablas elegibles"], role: "region" },
   { path: "/simulations/history", heading: ["Simulation history", "Historial de simulaciones"], target: ["View comparison", "Ver comparación"], role: "button" },
 ];
@@ -119,12 +119,12 @@ test("supports keyboard focus, marked cards and live announcements in English an
   const picker = page.getByRole("dialog", { name: "Choose a card" });
   await expect(picker.getByRole("button", { name: "Close" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(picker.getByRole("button", { name: "Card 54", exact: true })).toBeFocused();
+  await expect(picker.getByRole("button", { name: "Card 54, La Rana", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(picker.getByRole("button", { name: "Close" })).toBeFocused();
   await picker.getByRole("combobox").selectOption("es-MX");
   await expect(page.getByRole("dialog")).toHaveAccessibleName("Elige una carta");
-  await page.getByRole("dialog").getByRole("button", { name: "Carta 1", exact: true }).press("Enter");
+  await page.getByRole("dialog").getByRole("button", { name: "Carta 1, El Gallo", exact: true }).press("Enter");
   const first = page.getByRole("list", { name: "Diseño de la tabla" }).getByRole("button").first();
   await expect(first).toBeFocused();
   await expect(page.getByRole("status").filter({ hasText: "1 de 16 casillas llenas" })).toBeVisible();

@@ -1,5 +1,6 @@
 "use client";
 
+import { cardDisplayName } from "@/domain/deckNames";
 import type { CellIssues } from "@/domain/collection";
 import { useId } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -30,7 +31,8 @@ export function TableGrid({ label, cells, marks, conflicts, issues, onSelect }: 
       {cells.map((card, index) => {
         const position = t("cellPosition", { row: Math.floor(index / 4) + 1, column: index % 4 + 1 });
         const genericName = card ? t("card", { number: card.number }) : t("addCard");
-        const name = card?.name ? `${genericName}, ${card.name}` : genericName;
+        const displayName = card && cardDisplayName(card.number, card.name);
+        const name = displayName ? `${genericName}, ${displayName}` : genericName;
         const marked = card !== null && marks?.has(card.number);
         const issue = issues?.[index] ?? (conflicts?.has(index) ? "repeated" : undefined);
         const conflict = Boolean(issue);

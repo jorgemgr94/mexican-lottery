@@ -1,5 +1,6 @@
 "use client";
 
+import { cardDisplayName } from "@/domain/deckNames";
 import { useMemo, useState } from "react";
 import { CardFace } from "@/components/CardFace";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -39,11 +40,13 @@ function CardList({ records }: { records: readonly CardRecord[] }) {
       <p className={styles.secondaryText}>{t("deckCount", { count: cards.length })}</p>
       <ul role="list" aria-label={t("cardLibrary")} className={styles.gallery}>
         {cards.map((card) => {
-          const label = t("card", { number: card.number });
+          const numberLabel = t("card", { number: card.number });
+          const name = cardDisplayName(card.number, card.name);
+          const label = name ? `${numberLabel}, ${name}` : numberLabel;
           return (
             <li key={card.number}>
               <button type="button" className={styles.cardButton}
-                aria-label={card.name ? `${label}, ${card.name}` : label}
+                aria-label={label}
                 onClick={(event) => { event.currentTarget.focus(); setSelected(card.number); }}>
                 <CardFace {...(faces.get(card.number) ?? { number: card.number })} />
               </button>
