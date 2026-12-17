@@ -29,14 +29,17 @@ For an environment change, create a new deployment. The empty values in
 
 ## Apply and verify the route limit before adding credentials
 
-In the project Firewall, publish a rate-limit rule with both conditions:
+In the project Firewall, publish a rate-limit rule with all three conditions:
 
+- Environment equals Preview for the preview rule.
 - Request path equals `/api/tables/prefill`.
 - Request method equals `POST`.
 
 Count per client IP and use a fixed window of 60 seconds with a limit of 10
 requests and the `rate_limit` action. Confirm the rule applies to the target
-hostname. Review the effect of shared Wi-Fi and NAT at the study venue.
+hostname. Apply and verify an equivalent Production-scoped rule before enabling
+paid recognition for a promoted release. Review the effect of shared Wi-Fi and
+NAT at the study venue.
 [Vercel WAF rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
 
 With the key still unset, use one approved test IP and a consented or synthetic
