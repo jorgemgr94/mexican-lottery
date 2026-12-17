@@ -36,11 +36,11 @@ field names in the data model. For array entries, the path addresses one element
 
 **Purpose** — Establish a reproducible Next.js project and a test environment.
 
-- [ ] T001 Initialize the Next.js 16 App Router project in place with React 19, strict TypeScript 5.9, Node 24.x, the dependencies in plan.md and test tooling in `package.json`, `package-lock.json` and `tsconfig.json`. Define the npm scripts from quickstart.md including dev, typecheck, lint, test, build and test:e2e and preserve existing repository files.
-- [ ] T002 [P] Configure Next.js and TypeScript lint rules in `eslint.config.mjs` and extend `.gitignore` for local secrets, dependencies, build output, coverage, browser reports and Vercel metadata.
-- [ ] T003 [P] Configure Vitest for unit and integration tests in `vitest.config.ts` and isolated fake-indexeddb databases in `tests/integration/setup.ts`.
-- [ ] T004 [P] Configure Playwright Chromium and WebKit projects, isolated browser contexts, laptop and touch tablet viewports and a managed local server in `playwright.config.ts`.
-- [ ] T005 Verify a clean npm install and tool discovery, then document the development, test and build commands from `package.json` in `README.md`.
+- [X] T001 Initialize the Next.js 16 App Router project in place with React 19, strict TypeScript 5.9, Node 24.x, the dependencies in plan.md and test tooling in `package.json`, `package-lock.json` and `tsconfig.json`. Define the npm scripts from quickstart.md including dev, typecheck, lint, test, build and test:e2e and preserve existing repository files.
+- [X] T002 [P] Configure Next.js and TypeScript lint rules in `eslint.config.mjs` and extend `.gitignore` for local secrets, dependencies, build output, coverage, browser reports and Vercel metadata.
+- [X] T003 [P] Configure Vitest for unit and integration tests in `vitest.config.ts` and isolated fake-indexeddb databases in `tests/integration/setup.ts`.
+- [X] T004 [P] Configure Playwright Chromium and WebKit projects, isolated browser contexts, laptop and touch tablet viewports and a managed local server in `playwright.config.ts`.
+- [X] T005 Verify a clean npm install and tool discovery, then document the development, test and build commands from `package.json` in `README.md`.
 
 ---
 
