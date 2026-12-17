@@ -36,3 +36,21 @@ The tablet projects used WebKit touch emulation.
 All 17 Vitest checks and 44 Playwright checks passed. Typecheck, lint, and the
 production build passed. Run `npm test` and `npm run test:e2e` after installing
 the Playwright browsers to reproduce the automated checks.
+
+## Release candidate language matrix
+
+The release suite used English and Mexican Spanish on Chromium and WebKit
+laptop layouts (1366 × 768) and WebKit touch emulation at 1024 × 768 and
+768 × 1024. Physical-device sign-off remains part of T073.
+
+| Quickstart check | Local evidence on all four profiles |
+| --- | --- |
+| Preference and recovery | Fresh English, keyboard switch to Spanish, translated title and document language, reload and new-tab persistence, touch-assisted return on tablet profiles, unsupported locale fallback, and rollback and retry of a failed write |
+| Screen and state language | Localized landmarks, page titles and named controls across the implemented routes, card and table validation, round announcements, simulation progress and results, and both history dialogs |
+| Card and draft continuity | A custom card name and image survived reload and a language switch. Generic cards followed the current language. Card and table drafts survived switching, and late photo success or error stayed localized without a second upload. |
+| Round and worker continuity | Draw state, marks and the next card survived switching and reload. A held worker kept its run and progress while changing language. Both histories kept their saved outcomes. |
+| Scoped deletion | In both histories, dismissing confirmation kept records. Changing language left the captured scope intact while a second tab deleted an original and added a late record. Confirmation kept the late record and the other history intact. |
+
+The formatting checks verify key parity, English translation keys, placeholders,
+plural forms, and localized numbers, percentages, and dates. See the
+[build results](build.md) and [device evidence](devices.md).

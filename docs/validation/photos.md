@@ -56,3 +56,10 @@ responses to check workflow behavior and output handling.
 - The Playwright photo prefill and collection suites passed all 29 applicable
   cases. Three WebKit instances of the synthetic Chromium camera capture test
   were skipped. Camera denial, upload, and manual recovery passed on WebKit.
+
+## Release candidate follow-up
+
+T072 remains open. The five-photo sample requires an authorized HTTPS preview
+with the route limit verified, a physical tablet, and five consented, independently
+labeled photos. No live cell-accuracy counts are available. The local regression
+suite continues to use synthetic fixtures and controlled responses.

@@ -9,8 +9,7 @@ npx playwright install chromium webkit
 npm run dev
 ```
 
-Open the [static design review](http://localhost:3000/design-review) to check
-the English and Spanish fixtures. The review is available in development mode.
+Open [Lotería 4×4](http://localhost:3000) to manage tables, play rounds, and compare layouts in English or Mexican Spanish.
 
 | Command | Purpose |
 | --- | --- |

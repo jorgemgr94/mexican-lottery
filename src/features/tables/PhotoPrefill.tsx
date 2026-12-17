@@ -210,11 +210,9 @@ export function PhotoPrefill({ hasDraft, onApply, onManual }: {
           {/* The preview is local, with a short-lived object URL. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.photoPreview} src={preview.url} alt={t("photoPreview")} />
-          <p>{t("photoDisclosure")}{" "}
-            <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">
-              {t("photoDataPolicy")}
-            </a>
-          </p>
+          <p>{t("photoDisclosure")}</p>
+          <a className={styles.textLink} href="https://developers.openai.com/api/docs/guides/your-data"
+            target="_blank" rel="noreferrer">{t("photoDataPolicy")}</a>
         </>
       )}
       {busy && <Status>{t(busy)}</Status>}

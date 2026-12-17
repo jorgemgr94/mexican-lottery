@@ -10,14 +10,14 @@ import styles from "./Navigation.module.css";
 export function Navigation() {
   const pathname = usePathname();
   const { t } = useLanguage();
-  const review = pathname === "/design-review";
   const tables = pathname === "/tables" || pathname.startsWith("/tables/");
   const cards = pathname === "/cards";
   const rounds = pathname === "/rounds" || pathname.startsWith("/rounds/");
   const simulations = pathname === "/simulations" || pathname.startsWith("/simulations/");
-  const destination = review ? "review" : tables ? "tablesTitle" : cards ? "cardsTitle" : pathname === "/rounds/play" ? "playTitle"
-    : pathname === "/rounds/history" ? "historyTitle" : rounds ? "roundsTitle" : pathname === "/simulations/history" ? "simulationHistoryTitle"
-    : simulations ? "simulationsTitle" : null;
+  const destination = pathname === "/tables/new/photo" ? "photoTitle" : pathname === "/tables/new" ? "emptyTable"
+    : tables ? "tablesTitle" : cards ? "cardLibrary" : pathname === "/rounds/play" ? "playTitle"
+    : pathname === "/rounds/history" ? "historyTitle" : rounds ? "roundsTitle"
+    : pathname === "/simulations/history" ? "simulationHistoryTitle" : simulations ? "simulationsTitle" : null;
   const title = destination ? `${t(destination)} · ${t("app")}` : t("app");
 
   return (
@@ -35,12 +35,8 @@ export function Navigation() {
             <CollectionLink href="/tables" aria-current={tables ? "page" : undefined}>{t("tablesTitle")}</CollectionLink>
             <CollectionLink href="/cards" aria-current={cards ? "page" : undefined}>{t("cardsTitle")}</CollectionLink>
             <CollectionLink href="/simulations" aria-current={simulations ? "page" : undefined}>{t("simulationsTitle")}</CollectionLink>
-            {process.env.NODE_ENV === "development" && (
-              <CollectionLink href="/design-review" aria-current={review ? "page" : undefined}>{t("review")}</CollectionLink>
-            )}
           </nav>
           <div className={styles.switcher}><LanguageSwitcher /></div>
-          {review && <span className={styles.status}><span aria-hidden="true" />{t("fixtureStatus")}</span>}
         </header>
       </div>
     </>

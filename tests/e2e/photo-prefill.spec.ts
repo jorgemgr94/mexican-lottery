@@ -72,11 +72,16 @@ test("keeps manual edits on denied capture, invalid images, non-JSON errors and 
   });
   let attempts = 0;
   let release!: () => void;
+  let releaseError!: () => void;
+  const heldError = new Promise<void>((resolve) => { releaseError = resolve; });
   const held = new Promise<void>((resolve) => { release = resolve; });
   await page.route(endpoint, async (route) => {
     attempts++;
     if (attempts === 1) await route.fulfill({ status: 502, contentType: "text/html", body: "<h1>private diagnostic</h1>" });
-    else if (attempts === 2) await route.fulfill({ status: 504, json: { error: { code: "TIMEOUT", message: "private diagnostic" } } });
+    else if (attempts === 2) {
+      await heldError;
+      await route.fulfill({ status: 504, json: { error: { code: "TIMEOUT", message: "private diagnostic" } } });
+    }
     else {
       if (attempts === 3) await held;
       await route.fulfill({ json: { cells: suggestedCells } });
@@ -97,7 +102,12 @@ test("keeps manual edits on denied capture, invalid images, non-JSON errors and 
   await page.getByRole("button", { name: "Analyze photo" }).click();
   await expect(photo.getByRole("alert")).toContainText("Photo analysis failed");
   await page.getByRole("button", { name: "Retry analysis" }).click();
-  await expect(photo.getByRole("alert")).toContainText("Photo analysis took too long");
+  await expect.poll(() => attempts).toBe(2);
+  await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await expect(first).toHaveAccessibleName(/Carta 20$/);
+  releaseError();
+  await expect(photo.getByRole("alert")).toContainText("El análisis tardó demasiado");
+  await page.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
   await page.getByRole("button", { name: "Retry analysis" }).click();
   await expect.poll(() => attempts).toBe(3);
   await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");

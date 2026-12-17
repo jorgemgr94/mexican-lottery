@@ -32,12 +32,12 @@ test("keeps open tabs independent and reopens with the last successful save", as
   await expect.poll(() => committedLanguage(tabA)).toBe("es-MX");
 
   await tabB.bringToFront();
-  await tabB.getByRole("link", { name: "Design review" }).click();
-  await expect(tabB).toHaveTitle("Design review · Lotería 4×4");
+  await tabB.getByRole("link", { name: "Tables" }).click();
+  await expect(tabB).toHaveTitle("Tables · Lotería 4×4");
   await expectLanguage(tabB, "en-US");
   await tabB.reload();
   await expectLanguage(tabB, "es-MX");
-  await expect(tabB).toHaveTitle("Revisión de diseño · Lotería 4×4");
+  await expect(tabB).toHaveTitle("Tablas · Lotería 4×4");
   const selector = tabB.getByRole("combobox", { name: "Idioma" });
   if (hasTouch) await selector.tap();
   await selector.selectOption("en-US");
@@ -64,22 +64,19 @@ test("keeps open tabs independent and reopens with the last successful save", as
   await expectLanguage(fresh, "es-MX");
 });
 
-test("keeps a draft and dialog focus when switching languages", async ({ page }) => {
-  await page.goto("/design-review");
+test("keeps a card draft and dialog focus when switching languages", async ({ page }) => {
+  await page.goto("/cards");
   await expectLanguage(page, "en-US");
-  const draft = page.getByRole("textbox", { name: "Display name" });
-  await draft.fill("Blue Moon");
-  await page.getByRole("button", { name: "Cancel round" }).press("Enter");
-  const prompt = page.getByRole("dialog");
-  await expect(prompt).toHaveAccessibleDescription(/Round 12.*2 tables/);
-  await prompt.getByRole("combobox", { name: "Language" }).focus();
+  const card = page.getByRole("button", { name: "Card 7", exact: true });
+  await card.press("Enter");
+  const drawer = page.getByRole("dialog");
+  await drawer.getByRole("textbox", { name: "Card name" }).fill("Blue Moon");
+  const selector = drawer.getByRole("combobox", { name: "Language" });
+  await selector.focus();
   await page.keyboard.type("esp");
-  await expect(prompt.getByRole("combobox", { name: "Idioma" })).toBeFocused();
-  await expect(prompt).toHaveAccessibleDescription(/partida 12.*2 tablas/);
-  await page.keyboard.press("Escape");
+  await expect(drawer.getByRole("combobox", { name: "Idioma" })).toBeFocused();
+  await expect(drawer.getByRole("textbox", { name: "Nombre de la carta" })).toHaveValue("Blue Moon");
   await expectLanguage(page, "es-MX");
-  await expect(page.getByRole("button", { name: "Cancelar partida" })).toBeFocused();
-  await expect(page.getByRole("textbox", { name: "Nombre visible" })).toHaveValue("Blue Moon");
   await expect.poll(() => committedLanguage(page)).toBe("es-MX");
 });
 
