@@ -4,17 +4,19 @@ import englishStorage from "./en-US/storage.json";
 import spanishStorage from "./es-MX/storage.json";
 import englishCollection from "./en-US/collection.json";
 import spanishCollection from "./es-MX/collection.json";
+import englishRounds from "./en-US/rounds.json";
+import spanishRounds from "./es-MX/rounds.json";
 import { formatNumber, selectPlural, type Locale } from "./format";
 
-export type MessageKey = keyof typeof english | keyof typeof englishStorage | keyof typeof englishCollection;
+export type MessageKey = keyof typeof english | keyof typeof englishStorage | keyof typeof englishCollection | keyof typeof englishRounds;
 
 type PluralMessage = { one: string; other: string };
 type Message = string | PluralMessage;
 type Values = Record<string, string | number>;
 
 const catalogs = {
-  "en-US": { ...english, ...englishStorage, ...englishCollection },
-  "es-MX": { ...spanish, ...spanishStorage, ...spanishCollection },
+  "en-US": { ...english, ...englishStorage, ...englishCollection, ...englishRounds },
+  "es-MX": { ...spanish, ...spanishStorage, ...spanishCollection, ...spanishRounds },
 } satisfies Record<Locale, Record<MessageKey, Message>>;
 
 export function translate(locale: Locale, key: MessageKey, values: Values = {}) {

@@ -1,0 +1,61 @@
+{
+  "roundsTitle": "Partidas",
+  "playTitle": "Jugar partida",
+  "historyTitle": "Historial de partidas",
+  "backToRounds": "Volver a las partidas",
+  "selectTablesToPlay": "Selecciona de 2 a 54 tablas para jugar.",
+  "startNeedsTables": {
+    "one": "Agrega {count} tabla más para iniciar una partida.",
+    "other": "Agrega {count} tablas más para iniciar una partida."
+  },
+  "selectedRoundTables": {
+    "one": "{count} tabla seleccionada",
+    "other": "{count} tablas seleccionadas"
+  },
+  "selectionLimit": "El límite es de 54 tablas.",
+  "selectAtLeastTwo": "Selecciona al menos dos tablas.",
+  "startRound": "Iniciar partida",
+  "startingRound": "Iniciando partida…",
+  "startRoundFailed": "No se pudo iniciar la partida. Vuelve a intentarlo.",
+  "roundSelectionChanged": "La colección cambió. Actualiza las tablas seleccionadas.",
+  "resumeRound": "Continuar partida",
+  "noActiveRound": "No hay ninguna partida en juego.",
+  "roundsLoading": "Cargando partidas…",
+  "roundsLoadFailed": "No se pudieron cargar las partidas. Vuelve a intentarlo.",
+  "drawReady": "Todo listo para sacar carta",
+  "noRecentDraws": "Todavía no ha salido ninguna carta.",
+  "drawSaveFailed": "No se pudo guardar la carta que salió. Vuelve a intentarlo.",
+  "retryDraw": "Reintentar sacar carta",
+  "staleRound": "La partida cambió en otra pestaña. Actualízala antes de jugar.",
+  "refreshRound": "Actualizar partida",
+  "refreshingRound": "Actualizando partida…",
+  "cancellingRound": "Cancelando partida…",
+  "cancelRoundFailed": "No se pudo cancelar la partida. Vuelve a intentarlo.",
+  "roundResult": "Resultado de la partida {number}",
+  "roundComplete": "Partida terminada",
+  "winner": "Gana la tabla {number}",
+  "finishingTables": "Tablas que se completaron",
+  "tiebreakCards": "Cartas de desempate",
+  "tiebreakAssignment": "{table} · {number}",
+  "orderedDraws": "Cartas en orden de salida",
+  "roundSnapshots": "Diseños de las tablas al iniciar",
+  "viewResult": "Ver resultado",
+  "viewRound": "Ver partida {number}",
+  "deleteRoundNumber": "Eliminar partida {number}",
+  "deleteRound": "Eliminar partida",
+  "deleteAllRounds": "Eliminar todas las partidas",
+  "deleteRoundScope": "¿Eliminar la partida terminada {number} del historial de este navegador?",
+  "deleteAllRoundScope": {
+    "one": "¿Eliminar {count} partida terminada del historial de este navegador?",
+    "other": "¿Eliminar {count} partidas terminadas del historial de este navegador?"
+  },
+  "keepRoundHistory": "Conservar historial",
+  "deletingRoundHistory": "Eliminando historial…",
+  "deleteRoundHistoryFailed": "No se pudo eliminar el historial seleccionado. Vuelve a intentarlo.",
+  "noFinishedRounds": "Todavía no hay partidas terminadas.",
+  "missingRoundHistory": "Esta partida terminada ya no está disponible.",
+  "roundSnapshotCount": {
+    "one": "{count} diseño de tabla",
+    "other": "{count} diseños de tablas"
+  }
+}

@@ -1,0 +1,101 @@
+.page { display: grid; gap: var(--space-5); padding-block: var(--space-6) var(--space-7); }
+.heading, .actions, .tableHeading, .recent, .historyItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.actions { justify-content: flex-start; }
+.stack { display: grid; gap: var(--space-3); min-width: 0; }
+.panel, .table, .deck {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--panel-radius);
+  min-width: 0;
+  padding: var(--space-4);
+}
+.panel, .table { display: grid; gap: var(--space-3); align-content: start; }
+.panel { padding: var(--space-5); }
+.muted { color: var(--muted); }
+.selection { overflow-y: auto; max-block-size: min(60vh, 52rem); padding: .35rem; margin: -.35rem; }
+.round {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 29%, 22.5rem);
+  grid-template-areas: "heading deck" "tables deck" "recent deck";
+  align-items: start;
+  gap: var(--space-4) var(--space-5);
+}
+.round > .heading { grid-area: heading; }
+.round > .tables { grid-area: tables; }
+.tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.summary .tables { grid-template-columns: minmax(0, 1fr); }
+.table { border: var(--frame); }
+.tableHeading p { font: var(--label); color: var(--muted); }
+.deck {
+  grid-area: deck;
+  position: sticky;
+  top: var(--space-4);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-4);
+  border: var(--frame);
+  text-align: center;
+  padding: var(--space-5) var(--space-4);
+}
+.deck h2 {
+  color: var(--muted);
+  font: var(--label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.deck button { width: 100%; min-height: var(--draw-control); }
+.deck .counts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); font: var(--label); }
+.ready { padding: var(--space-5); background: var(--paper); border: var(--border); border-radius: var(--radius); }
+.recent { grid-area: recent; }
+.recent h2 { font: var(--label); }
+.chips, .historyList { margin: 0; padding: 0; list-style: none; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chips li {
+  display: grid;
+  place-items: center;
+  border: var(--border);
+  border-radius: var(--radius);
+  min-width: 2.25rem;
+  min-height: 2rem;
+  padding-inline: var(--space-1);
+  font-weight: 700;
+}
+.recent .chips li:last-child, .winner { background: var(--gold); border: var(--frame); border-radius: var(--radius); }
+.winner { padding: var(--space-3); font: var(--action-text); }
+.summary { display: grid; gap: var(--space-5); }
+.historyList { display: grid; gap: var(--space-3); }
+.historyItem { justify-content: space-between; }
+.historyItem > div { display: grid; gap: var(--space-1); }
+.historyItem p { color: var(--muted); }
+.cancel { color: var(--danger); }
+@media (max-width: 56.24rem) {
+  .round { display: flex; flex-direction: column; width: min(100%, 42rem); margin-inline: auto; align-items: stretch; }
+  .round > .tables { grid-template-columns: minmax(0, 1fr); }
+  .deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+    --face-gap: var(--space-1);
+    --face-padding: var(--space-3);
+    --face-ornament-display: none;
+    --face-number: clamp(2rem, 8vw, 3.25rem);
+    --face-name: var(--label);
+    padding: var(--space-3);
+    align-items: center;
+    z-index: 1;
+  }
+  .deck > :global([data-card-face]), .deck .ready { grid-row: span 2; }
+  .deck > button, .deck > [role="alert"], .deck > [role="status"] { grid-column: 1 / -1; }
+}
+@media (max-height: 34rem) {
+  .deck { position: static; }
+}
+
+.tableHeading h4 { margin: 0; font: var(--heading); }

@@ -13,7 +13,9 @@ export function Navigation() {
   const review = pathname === "/design-review";
   const tables = pathname === "/tables" || pathname.startsWith("/tables/");
   const cards = pathname === "/cards";
-  const destination = review ? "review" : tables ? "tablesTitle" : cards ? "cardsTitle" : null;
+  const rounds = pathname === "/rounds" || pathname.startsWith("/rounds/");
+  const destination = review ? "review" : tables ? "tablesTitle" : cards ? "cardsTitle" : pathname === "/rounds/play" ? "playTitle"
+    : pathname === "/rounds/history" ? "historyTitle" : rounds ? "roundsTitle" : null;
   const title = destination ? `${t(destination)} · ${t("app")}` : t("app");
 
   return (
@@ -22,11 +24,12 @@ export function Navigation() {
       <div className="content-frame">
         <a href="#main-content" className="skip-link">{t("skip")}</a>
         <header className={styles.header}>
-          <CollectionLink className={styles.brand} href="/" aria-label={t("app")}>
+          <CollectionLink className={styles.brand} href="/rounds" aria-label={t("app")}>
             <Rosette />
             <span>Lotería</span> <small>4×4</small>
           </CollectionLink>
           <nav className={styles.nav} aria-label={t("mainNavigation")}>
+            <CollectionLink href="/rounds" aria-current={rounds ? "page" : undefined}>{t("roundsTitle")}</CollectionLink>
             <CollectionLink href="/tables" aria-current={tables ? "page" : undefined}>{t("tablesTitle")}</CollectionLink>
             <CollectionLink href="/cards" aria-current={cards ? "page" : undefined}>{t("cardsTitle")}</CollectionLink>
             {process.env.NODE_ENV === "development" && (

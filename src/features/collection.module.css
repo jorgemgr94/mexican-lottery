@@ -104,3 +104,9 @@
 }
 .cardPreview { padding-block-end: var(--space-2); }
 .cardPreview [data-card-face] { --face-number: 2.75rem; }
+
+.selectableTable { position: relative; }
+.selectableTable label::after { content: ""; position: absolute; inset: 0; border-radius: var(--panel-radius); }
+.selectableTable input:disabled + label { cursor: default; }
+
+.selectableTable input { position: relative; z-index: 1; }

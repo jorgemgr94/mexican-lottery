@@ -1,0 +1,61 @@
+{
+  "roundsTitle": "Rounds",
+  "playTitle": "Play round",
+  "historyTitle": "Round history",
+  "backToRounds": "Back to rounds",
+  "selectTablesToPlay": "Select 2 to 54 tables to play.",
+  "startNeedsTables": {
+    "one": "Add {count} more table to start a round.",
+    "other": "Add {count} more tables to start a round."
+  },
+  "selectedRoundTables": {
+    "one": "{count} table selected",
+    "other": "{count} tables selected"
+  },
+  "selectionLimit": "The limit is 54 tables.",
+  "selectAtLeastTwo": "Select at least two tables first.",
+  "startRound": "Start round",
+  "startingRound": "Starting round…",
+  "startRoundFailed": "Couldn’t start the round. Try again.",
+  "roundSelectionChanged": "The collection changed. Refresh your table selection.",
+  "resumeRound": "Resume round",
+  "noActiveRound": "There is no round in progress.",
+  "roundsLoading": "Loading rounds…",
+  "roundsLoadFailed": "Couldn’t load rounds. Try again.",
+  "drawReady": "Ready to draw",
+  "noRecentDraws": "No cards drawn yet.",
+  "drawSaveFailed": "The draw could not be saved. Try again.",
+  "retryDraw": "Retry draw",
+  "staleRound": "The round changed in another tab. Refresh before playing.",
+  "refreshRound": "Refresh round",
+  "refreshingRound": "Refreshing round…",
+  "cancellingRound": "Cancelling round…",
+  "cancelRoundFailed": "Couldn’t cancel the round. Try again.",
+  "roundResult": "Round {number} result",
+  "roundComplete": "Round complete",
+  "winner": "Table {number} wins",
+  "finishingTables": "Finishing tables",
+  "tiebreakCards": "Tiebreak cards",
+  "tiebreakAssignment": "{table} · {number}",
+  "orderedDraws": "Cards in draw order",
+  "roundSnapshots": "Table layouts at the start",
+  "viewResult": "View result",
+  "viewRound": "View round {number}",
+  "deleteRoundNumber": "Delete round {number}",
+  "deleteRound": "Delete round",
+  "deleteAllRounds": "Delete all rounds",
+  "deleteRoundScope": "Delete finished round {number} from this browser’s history?",
+  "deleteAllRoundScope": {
+    "one": "Delete {count} finished round from this browser’s history?",
+    "other": "Delete {count} finished rounds from this browser’s history?"
+  },
+  "keepRoundHistory": "Keep history",
+  "deletingRoundHistory": "Deleting history…",
+  "deleteRoundHistoryFailed": "Couldn’t delete the selected history. Try again.",
+  "noFinishedRounds": "No finished rounds yet.",
+  "missingRoundHistory": "This finished round is no longer available.",
+  "roundSnapshotCount": {
+    "one": "{count} table layout",
+    "other": "{count} table layouts"
+  }
+}

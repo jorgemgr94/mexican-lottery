@@ -30,7 +30,7 @@ test("shows the reference round and all translated fixture states", async ({ pag
   await expect(page.getByLabel("Idioma")).toBeFocused();
   await expect(page).toHaveTitle("Revisión de diseño · Lotería 4×4");
   await page.getByRole("link", { name: "Lotería 4×4" }).click();
-  await expect(page).toHaveTitle("Lotería 4×4");
+  await expect(page).toHaveTitle("Partidas · Lotería 4×4");
   await expect(page.getByLabel("Idioma")).toHaveValue("es-MX");
   await page.getByRole("link", { name: "Revisión de diseño" }).click();
   await expect(page).toHaveTitle("Revisión de diseño · Lotería 4×4");

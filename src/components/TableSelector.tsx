@@ -12,7 +12,7 @@ import { TableGrid } from "./TableGrid";
 export function TableSelector({ tables, cards, selection }: {
   tables: readonly TableSnapshot[];
   cards: ReadonlyMap<number, DisplayCard>;
-  selection?: { selected: ReadonlySet<number>; onChange: (ids: Set<number>) => void };
+  selection?: { selected: ReadonlySet<number>; onChange: (ids: Set<number>) => void; limit?: number };
 }) {
   const { t } = useLanguage();
   const group = useId();
@@ -22,11 +22,13 @@ export function TableSelector({ tables, cards, selection }: {
       {tables.map((table) => {
         const title = t("table", { number: table.id });
         const input = `${group}-${table.id}`;
+        const selected = selection?.selected.has(table.id);
+        const disabled = Boolean(selection?.limit && !selected && selection.selected.size >= selection.limit);
         return (
-          <li key={table.id} className={styles.panel}>
+          <li key={table.id} className={selection ? `${styles.panel} ${styles.selectableTable}` : styles.panel}>
             {selection ? (
               <div className={styles.tableTitle}>
-                <input id={input} type="checkbox" checked={selection.selected.has(table.id)}
+                <input id={input} type="checkbox" checked={selected} disabled={disabled}
                   onChange={() => selection.onChange(toggleSelection(selection.selected, table.id))} />
                 <label htmlFor={input}>{title}</label>
               </div>

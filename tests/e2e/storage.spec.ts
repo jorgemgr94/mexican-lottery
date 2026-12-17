@@ -14,7 +14,7 @@ test("renders a neutral shell and initializes browser-local data after hydration
     if (message.type() === "error" && /hydrat/i.test(message.text())) errors.push(message.text());
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Lotería 4×4" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rounds" })).toBeVisible();
   await expect(page.getByText("This browser saves your Lotería data", { exact: false })).toBeVisible();
   expect(await page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open("loteria", 1);
@@ -35,7 +35,7 @@ test("renders a neutral shell and initializes browser-local data after hydration
   }))).toEqual({ cards: 54, tables: 0, next: 1, preferences: 0 });
 
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Lotería 4×4" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rounds" })).toBeVisible();
   await expect(page.getByText("This browser saves your Lotería data", { exact: false })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
