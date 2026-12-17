@@ -1,0 +1,13 @@
+{
+  "storageOpening": "Opening local storage…",
+  "storageFirstUse": "This browser saves your Lotería data for this site. Clearing site data or browser eviction removes it. Other browsers and site addresses have separate storage.",
+  "storageUnavailable": "Local storage is unavailable. Your current language can still be changed for this tab.",
+  "storageBlocked": "Close other Lotería tabs to finish opening local storage.",
+  "storageStale": "Local storage has changed. Reload this tab to reconnect.",
+  "storageRetry": "Retry local storage",
+  "storageReload": "Reload this tab",
+  "languageReadFailed": "Couldn’t load the saved language.",
+  "languageSaveFailed": "Couldn’t save the language. Your selection still applies in this tab.",
+  "languageRetryLoad": "Retry loading the language",
+  "languageRetrySave": "Retry saving the language"
+}

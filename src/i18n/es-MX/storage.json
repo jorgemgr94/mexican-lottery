@@ -1,0 +1,13 @@
+{
+  "storageOpening": "Abriendo el almacenamiento local…",
+  "storageFirstUse": "Este navegador guarda tus datos de Lotería para este sitio. Si borras los datos del sitio o el navegador los elimina, se perderán. Otros navegadores y direcciones del sitio tienen almacenamiento separado.",
+  "storageUnavailable": "El almacenamiento local no está disponible. Puedes seguir cambiando el idioma en esta pestaña.",
+  "storageBlocked": "Cierra las otras pestañas de Lotería para terminar de abrir el almacenamiento local.",
+  "storageStale": "El almacenamiento local cambió. Recarga esta pestaña para volver a conectarte.",
+  "storageRetry": "Reintentar el almacenamiento local",
+  "storageReload": "Recargar esta pestaña",
+  "languageReadFailed": "No se pudo cargar el idioma guardado.",
+  "languageSaveFailed": "No se pudo guardar el idioma. Tu selección sigue activa en esta pestaña.",
+  "languageRetryLoad": "Reintentar la carga del idioma",
+  "languageRetrySave": "Reintentar guardar el idioma"
+}
