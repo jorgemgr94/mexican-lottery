@@ -27,24 +27,66 @@ export function deriveMarks(table: TableSnapshot, drawn: ReadonlySet<number>): S
   return new Set(table.cells.filter((number) => drawn.has(number)));
 }
 
-export function advanceGame(current: GameState, freshDeck: () => readonly number[]): GameStep {
-  const previousDraws = new Set(current.drawn);
-  const next = current.remaining[0];
-  if (!isCardNumber(next) || previousDraws.has(next)
-    || current.participants.some(({ cells }) => cells.every((number) => previousDraws.has(number)))) {
-    throw new RangeError("The round cannot advance");
+type TableMask = { id: number; low: number; high: number };
+
+export function compileTableMasks(tables: readonly TableSnapshot[]): TableMask[] {
+  return tables.map(({ id, cells }) => {
+    let low = 0;
+    let high = 0;
+    for (const number of cells) {
+      if (number <= 32) low |= 1 << (number - 1);
+      else high |= 1 << (number - 33);
+    }
+    return { id, low, high };
+  });
+}
+
+// Track the same first-completion transition in both interactive and batched play.
+export function createDrawTracker(tables: readonly TableMask[], previous: readonly number[] = []) {
+  let low = 0;
+  let high = 0;
+  let finished = false;
+
+  function mark(number: number) {
+    if (!isCardNumber(number) || finished) throw new RangeError("The round cannot advance");
+    if (number <= 32) {
+      const bit = 1 << (number - 1);
+      if (low & bit) throw new RangeError("The card was already drawn");
+      low |= bit;
+    } else {
+      const bit = 1 << (number - 33);
+      if (high & bit) throw new RangeError("The card was already drawn");
+      high |= bit;
+    }
   }
 
-  previousDraws.add(next);
+  for (const number of previous) mark(number);
+  if (previous.length) {
+    finished = tables.some((table) => (low & table.low) === table.low && (high & table.high) === table.high);
+  }
+
+  return (number: number) => {
+    mark(number);
+    let finishers: number[] | undefined;
+    for (const table of tables) {
+      if ((low & table.low) === table.low && (high & table.high) === table.high) {
+        (finishers ??= []).push(table.id);
+      }
+    }
+    finished = finishers !== undefined;
+    return finishers;
+  };
+}
+
+export function advanceGame(current: GameState, freshDeck: () => readonly number[]): GameStep {
+  const next = current.remaining[0];
+  const finishers = createDrawTracker(compileTableMasks(current.participants), current.drawn)(next);
   const state = {
     participants: current.participants,
     drawn: [...current.drawn, next],
     remaining: current.remaining.slice(1),
   };
-  const finishers = state.participants
-    .filter(({ cells }) => cells.every((number) => previousDraws.has(number)))
-    .map(({ id }) => id);
-  return finishers.length
+  return finishers
     ? { status: "finished", state, result: resolveFinish(finishers, freshDeck) }
     : { status: "active", state };
 }

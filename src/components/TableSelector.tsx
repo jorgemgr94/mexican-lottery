@@ -9,10 +9,11 @@ import type { DisplayCard } from "./CardFace";
 import { CollectionLink } from "./CollectionNavigation";
 import { TableGrid } from "./TableGrid";
 
-export function TableSelector({ tables, cards, selection }: {
+export function TableSelector({ tables, cards, selection, readOnly }: {
   tables: readonly TableSnapshot[];
   cards: ReadonlyMap<number, DisplayCard>;
-  selection?: { selected: ReadonlySet<number>; onChange: (ids: Set<number>) => void; limit?: number };
+  readOnly?: boolean;
+  selection?: { selected: ReadonlySet<number>; onChange: (ids: Set<number>) => void; limit?: number; disabled?: boolean };
 }) {
   const { t } = useLanguage();
   const group = useId();
@@ -23,7 +24,7 @@ export function TableSelector({ tables, cards, selection }: {
         const title = t("table", { number: table.id });
         const input = `${group}-${table.id}`;
         const selected = selection?.selected.has(table.id);
-        const disabled = Boolean(selection?.limit && !selected && selection.selected.size >= selection.limit);
+        const disabled = Boolean(selection?.disabled || (selection?.limit && !selected && selection.selected.size >= selection.limit));
         return (
           <li key={table.id} className={selection ? `${styles.panel} ${styles.selectableTable}` : styles.panel}>
             {selection ? (
@@ -34,7 +35,7 @@ export function TableSelector({ tables, cards, selection }: {
               </div>
             ) : <h2>{title}</h2>}
             <TableGrid label={title} cells={table.cells.map((number) => cards.get(number) ?? { number })} />
-            {!selection && (
+            {!selection && !readOnly && (
               <CollectionLink className={styles.textLink} href={`/tables/${table.id}`}>
                 {t("editTable", { number: table.id })}
               </CollectionLink>

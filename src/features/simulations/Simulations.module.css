@@ -1,0 +1,76 @@
+.page { display: grid; gap: var(--space-5); padding-block: var(--space-6) var(--space-7); }
+.stack, .results { display: grid; gap: var(--space-4); min-width: 0; }
+.results { gap: var(--space-5); }
+.heading, .actions, .historyItem, .formRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.heading, .historyItem { justify-content: space-between; }
+.formRow { align-items: flex-start; }
+.panel, .progress, .metric {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--panel-radius);
+  padding: var(--space-4);
+  min-width: 0;
+}
+.panel, .progress { display: grid; gap: var(--space-4); }
+.progress { border: var(--frame); outline-offset: 3px; }
+.progress progress { width: 100%; height: 1.125rem; accent-color: var(--action); }
+.muted { color: var(--muted); }
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.fieldset legend { font: var(--heading); padding: 0; margin-block-end: var(--space-2); }
+.option {
+  display: inline-flex;
+  min-block-size: var(--target);
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.option input { inline-size: 1.125rem; block-size: 1.125rem; accent-color: var(--action); }
+.pool {
+  overflow-y: auto;
+  max-block-size: min(52vh, 30rem);
+  padding: .35rem;
+  margin: -.35rem;
+}
+.metrics, .layouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.layouts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.metric { border-radius: var(--radius); }
+.metric dt { color: var(--muted); font: var(--label); }
+.metric dd { margin: var(--space-1) 0 0; font: var(--heading); }
+.scroll { overflow: auto; max-block-size: min(62vh, 32rem); }
+.data { width: 100%; min-width: 29rem; border-collapse: collapse; text-align: end; }
+.data th, .data td { padding: var(--space-2) var(--space-3); border-bottom: var(--border); }
+.data :is(th, td):first-child { text-align: start; position: sticky; inset-inline-start: 0; background: var(--surface); }
+.data thead th, .data thead th:first-child {
+  background: var(--paper);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.data thead th:first-child { z-index: 2; }
+.data td:last-child, .data th:last-child { max-width: 22rem; }
+.results summary { cursor: pointer; width: fit-content; min-block-size: var(--target); padding-block: var(--space-2); color: var(--action); font: var(--heading); }
+.history { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.historyItem { display: flex; }
+.cancel { color: var(--danger); }
+@media (max-width: 40rem) {
+  .panel { padding: var(--space-3); }
+  .formRow > * { min-inline-size: 0; width: 100%; }
+}
