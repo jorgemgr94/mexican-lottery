@@ -16,20 +16,26 @@ import type { CardRecord, TableRecord } from "@/storage/schema";
 import { createTable, deleteTable, updateTable } from "@/storage/tables";
 import { isQuotaError, useCardFaces } from "../collectionState";
 import styles from "../collection.module.css";
+import { PhotoPrefill } from "./PhotoPrefill";
 
 type Cells = (number | null)[];
-type Draft = { cells: Cells; baseline: TableRecord | undefined };
+type Draft = { cells: Cells; baseline: TableRecord | undefined; fromPhoto?: boolean };
 type Prompt = { kind: "discard"; leave: () => void } | { kind: "delete"; table: TableRecord };
 type Feedback = { key: MessageKey; error?: boolean; number?: number };
 
 const drafts = new Map<string, Draft>();
 
-export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: readonly CardRecord[] }) {
+export function TableEditor({ initial, cards, startWithPhoto = false }: {
+  initial?: TableRecord;
+  cards: readonly CardRecord[];
+  startWithPhoto?: boolean;
+}) {
   const key = initial ? String(initial.id) : "new";
-  const [{ cells, baseline }, setDraft] = useState<Draft>(() => drafts.get(key) ?? {
+  const [{ cells, baseline, fromPhoto }, setDraft] = useState<Draft>(() => drafts.get(key) ?? {
     cells: initial ? [...initial.cells] : Array<null>(tableSize).fill(null),
     baseline: initial,
   });
+  const [photoOpen, setPhotoOpen] = useState(startWithPhoto);
   const [picker, setPicker] = useState<number>();
   const [submitted, setSubmitted] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>();
@@ -48,19 +54,35 @@ export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: 
   const dirty = cells.some((cell, index) => cell !== (baseline?.cells[index] ?? null));
   const validated = validateLayout(cells);
   const issues = validated.ok ? {} : Object.fromEntries(
-    Object.entries(validated.issues).filter(([, issue]) => submitted || issue !== "missing"),
+    Object.entries(validated.issues).filter(([, issue]) => submitted || fromPhoto || issue !== "missing"),
   );
 
   useEffect(() => {
     // Keep the draft if browser history returns to this route in the same tab.
-    if (dirty) drafts.set(key, { cells, baseline });
+    if (dirty) drafts.set(key, { cells, baseline, fromPhoto });
     else drafts.delete(key);
-  }, [baseline, cells, dirty, key]);
+  }, [baseline, cells, dirty, fromPhoto, key]);
 
   const confirmLeave = useCallback((leave: () => void) => {
     if (!writing.current) setPrompt({ kind: "discard", leave });
   }, []);
   useDraftGuard(dirty, confirmLeave);
+
+  function closePhoto() {
+    setPhotoOpen(false);
+  }
+
+  function reviewCells() {
+    requestAnimationFrame(() => grid.current?.querySelector("button")?.focus());
+  }
+
+  function applySuggestion(suggestions: Cells) {
+    setDraft({ baseline, cells: suggestions, fromPhoto: true });
+    setSubmitted(false);
+    setFeedback({ key: "photoReview" });
+    closePhoto();
+    reviewCells();
+  }
 
   function select(number: number) {
     setDraft((draft) => ({ ...draft, cells: draft.cells.map((value, index) => index === picker ? number : value) }));
@@ -75,6 +97,7 @@ export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: 
 
   async function save() {
     if (writing.current || missing || latest) return;
+    closePhoto();
     setSubmitted(true);
     if (!validated.ok) {
       setFeedback({ key: "cellsInvalid", error: true });
@@ -158,7 +181,8 @@ export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: 
 
   function loadLatest() {
     if (!latest) return;
-    setDraft({ baseline: latest, cells: dirty ? cells : [...latest.cells] });
+    closePhoto();
+    setDraft({ baseline: latest, cells: dirty ? cells : [...latest.cells], fromPhoto: dirty && fromPhoto });
     setComparison(dirty ? latest : undefined);
     setLatest(undefined);
     setFeedback({ key: "draftRebased" });
@@ -177,11 +201,25 @@ export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: 
         <h1>{baseline ? t("editTable", { number: baseline.id }) : t("emptyTable")}</h1>
         <p>{t("emptyHint")}</p>
       </div>
+      {photoOpen ? (
+        <PhotoPrefill hasDraft={filled > 0} onApply={applySuggestion}
+          onManual={() => { closePhoto(); reviewCells(); }} />
+      ) : (
+        <div className={styles.actions}>
+          <Button label="photoStart" disabled={pending !== undefined || missing || latest !== undefined}
+            onClick={() => setPhotoOpen(true)} />
+        </div>
+      )}
       <div className={`${styles.panel} ${styles.tableEditor}`}>
         <Status>{t("tableProgress", { count: filled })}</Status>
         <div ref={grid}>
           <TableGrid label={t("tableLayout")} cells={displayCells(cells)} issues={issues}
-            onSelect={(index) => { if (!writing.current) setPicker(index); }} />
+            onSelect={(index) => {
+              if (!writing.current) {
+                closePhoto();
+                setPicker(index);
+              }
+            }} />
         </div>
         {feedback && <Status error={feedback.error}>
           {t(feedback.key, feedback.number === undefined ? undefined : { number: feedback.number })}
@@ -203,7 +241,7 @@ export function TableEditor({ initial, cards }: { initial?: TableRecord; cards: 
             disabled={missing || latest !== undefined || (baseline !== undefined && !dirty) || pending === "delete"}
             onClick={() => void save()} />
           {baseline && <Button label="deleteTable" variant="danger" disabled={missing || latest !== undefined || pending !== undefined}
-            onClick={(event) => { event.currentTarget.focus(); setPrompt({ kind: "delete", table: baseline }); }} />}
+            onClick={(event) => { closePhoto(); event.currentTarget.focus(); setPrompt({ kind: "delete", table: baseline }); }} />}
         </div>
       </div>
       {picker !== undefined && (

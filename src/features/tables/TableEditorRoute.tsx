@@ -11,7 +11,7 @@ import { useCollectionResource } from "../collectionState";
 import styles from "../collection.module.css";
 import { TableEditor } from "./TableEditor";
 
-export function TableEditorRoute({ id }: { id?: number }) {
+export function TableEditorRoute({ id, startWithPhoto }: { id?: number; startWithPhoto?: boolean }) {
   const { t } = useLanguage();
   const read = useCallback(async (database: LoteriaDatabase) => {
     const [cards, table] = await Promise.all([listCards(database), id === undefined ? undefined : getTable(database, id)]);
@@ -21,7 +21,7 @@ export function TableEditorRoute({ id }: { id?: number }) {
 
   if (resource.status === "ready") {
     if (id !== undefined && !resource.data.table) return <MissingTable />;
-    return <TableEditor key={id ?? "new"} initial={resource.data.table} cards={resource.data.cards} />;
+    return <TableEditor key={id ?? "new"} initial={resource.data.table} cards={resource.data.cards} startWithPhoto={startWithPhoto} />;
   }
 
   return (

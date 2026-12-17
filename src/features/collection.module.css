@@ -110,3 +110,14 @@
 .selectableTable input:disabled + label { cursor: default; }
 
 .selectableTable input { position: relative; z-index: 1; }
+
+.photoPanel { inline-size: min(100%, 35rem); }
+.photoPreview {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: clamp(12rem, 50vh, 24rem);
+  block-size: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--paper);
+}

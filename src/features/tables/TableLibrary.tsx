@@ -25,7 +25,7 @@ export function TableLibrary() {
       <div className={styles.headingRow}>
         <h1>{t("tablesTitle")}</h1>
         {resource.status === "ready" && resource.data.tables.length > 0
-          && <CollectionLink className={styles.primaryLink} href="/tables/new">{t("addTable")}</CollectionLink>}
+          && <TableEntryActions />}
       </div>
       {resource.status === "ready" ? <TableList {...resource.data} />
         : <CollectionFeedback error={resource.status === "error"} retry={retry} />}
@@ -42,7 +42,7 @@ function TableList({ tables, cards }: { tables: readonly TableRecord[]; cards: r
       <Rosette />
       <h2>{t("noTables")}</h2>
       <p>{t("noTablesHelp")}</p>
-      <CollectionLink className={styles.primaryLink} href="/tables/new">{t("addTable")}</CollectionLink>
+      <TableEntryActions />
     </div>
   );
 
@@ -51,5 +51,15 @@ function TableList({ tables, cards }: { tables: readonly TableRecord[]; cards: r
       <p className={styles.secondaryText}>{t("tableCount", { count: tables.length })}</p>
       <TableSelector tables={tables} cards={faces} />
     </>
+  );
+}
+
+function TableEntryActions() {
+  const { t } = useLanguage();
+  return (
+    <div className={styles.actions}>
+      <CollectionLink className={styles.primaryLink} href="/tables/new">{t("addTable")}</CollectionLink>
+      <CollectionLink className={styles.textLink} href="/tables/new/photo">{t("photoStart")}</CollectionLink>
+    </div>
   );
 }
