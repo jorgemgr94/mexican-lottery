@@ -82,20 +82,20 @@ reordering A itself, then reload and delete both tables. The collection stays em
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Cover number and name validation, incomplete and repeated cells, set equality across permutations and copied snapshots in `tests/unit/collection.test.ts`.
-- [ ] T019 [P] [US3] Test card image replacement, concurrent duplicate inserts, self-edits, stale revisions, ID allocation, deletion and quota rollback in `tests/integration/collection.test.ts`.
-- [ ] T020 [P] [US3] In `tests/e2e/collection.spec.ts`, compare untouched card 8 and renamed card 7 in the gallery and picker through English → Spanish → reload → English. Assert only the default label changes. Separately switch mid-edit without reloading and verify the draft survives. Cover empty start, keyboard picker, draft recovery, missing IDs and deletion confirmation.
+- [X] T018 [P] [US3] Cover number and name validation, incomplete and repeated cells, set equality across permutations and copied snapshots in `tests/unit/collection.test.ts`.
+- [X] T019 [P] [US3] Test card image replacement, concurrent duplicate inserts, self-edits, stale revisions, ID allocation, deletion and quota rollback in `tests/integration/collection.test.ts`.
+- [X] T020 [P] [US3] In `tests/e2e/collection.spec.ts`, compare untouched card 8 and renamed card 7 in the gallery and picker through English → Spanish → reload → English. Assert only the default label changes. Separately switch mid-edit without reloading and verify the draft survives. Cover empty start, keyboard picker, draft recovery, missing IDs and deletion confirmation.
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Define card, draft and saved-layout validators with per-cell errors and canonical set comparison in `src/domain/collection.ts` per [data-model.md](data-model.md#stored-records) (`cards.number`, `cards.name`, `tables.cells`, `tables.setKey`) and [draft validation](data-model.md#shapes-and-validation).
-- [ ] T022 [P] [US3] Implement card reads, rename and local picture replacement in `src/storage/cards.ts` per [data-model.md](data-model.md#stored-records) (`cards.number`, `cards.name`, `cards.picture`, `cards.updatedAt`). Decode pictures before opening the transaction.
-- [ ] T023 [P] [US3] Implement transactional table CRUD, unique-index conflict lookup and stale-write handling in `src/storage/tables.ts` per [data-model.md](data-model.md#stored-records) (`tables.id`, `tables.cells`, `tables.setKey`, `tables.revision`, `tables.createdAt`, `tables.updatedAt`).
-- [ ] T024 [P] [US3] Implement the shared snapshot and selection helpers in `src/domain/snapshots.ts` per [data-model.md](data-model.md#shapes-and-validation) (`TableSnapshot.id`, `TableSnapshot.cells`) and the [participant rules](data-model.md#lifecycle-and-consistency).
-- [ ] T025 [US3] Add the Cards and Tables messages in `src/i18n/en-US/collection.json` and `src/i18n/es-MX/collection.json`. Wire the card gallery, details, name editor and upload/replace previews with object URL cleanup in `src/app/cards/page.tsx` and `src/features/cards/CardEditor.tsx`.
-- [ ] T026 [US3] Implement the accessible picker, used-card cues, grid focus return, save, conflict ID and draft preservation in `src/components/CardPicker.tsx` and `src/features/tables/TableEditor.tsx`. Confirm discarding unsaved edits.
-- [ ] T027 [US3] Connect list, creation, edit, missing-record recovery and confirmed deletion in `src/app/tables/page.tsx`, `src/app/tables/new/page.tsx` and `src/app/tables/[id]/page.tsx`. Expose a reusable selectable table list in `src/components/TableSelector.tsx`.
-- [ ] T028 [US3] Run the collection suites and quickstart.md §2, including touch and keyboard review. Record reloaded grids, local-only image behavior and failure recovery in `docs/validation/collection.md`.
+- [X] T021 [US3] Define card, draft and saved-layout validators with per-cell errors and canonical set comparison in `src/domain/collection.ts` per [data-model.md](data-model.md#stored-records) (`cards.number`, `cards.name`, `tables.cells`, `tables.setKey`) and [draft validation](data-model.md#shapes-and-validation).
+- [X] T022 [P] [US3] Implement card reads, rename and local picture replacement in `src/storage/cards.ts` per [data-model.md](data-model.md#stored-records) (`cards.number`, `cards.name`, `cards.picture`, `cards.updatedAt`). Decode pictures before opening the transaction.
+- [X] T023 [P] [US3] Implement transactional table CRUD, unique-index conflict lookup and stale-write handling in `src/storage/tables.ts` per [data-model.md](data-model.md#stored-records) (`tables.id`, `tables.cells`, `tables.setKey`, `tables.revision`, `tables.createdAt`, `tables.updatedAt`).
+- [X] T024 [P] [US3] Implement the shared snapshot and selection helpers in `src/domain/snapshots.ts` per [data-model.md](data-model.md#shapes-and-validation) (`TableSnapshot.id`, `TableSnapshot.cells`) and the [participant rules](data-model.md#lifecycle-and-consistency).
+- [X] T025 [US3] Add the Cards and Tables messages in `src/i18n/en-US/collection.json` and `src/i18n/es-MX/collection.json`. Wire the card gallery, details, name editor and upload/replace previews with object URL cleanup in `src/app/cards/page.tsx` and `src/features/cards/CardEditor.tsx`.
+- [X] T026 [US3] Implement the accessible picker, used-card cues, grid focus return, save, conflict ID and draft preservation in `src/components/CardPicker.tsx` and `src/features/tables/TableEditor.tsx`. Confirm discarding unsaved edits.
+- [X] T027 [US3] Connect list, creation, edit, missing-record recovery and confirmed deletion in `src/app/tables/page.tsx`, `src/app/tables/new/page.tsx` and `src/app/tables/[id]/page.tsx`. Expose a reusable selectable table list in `src/components/TableSelector.tsx`.
+- [X] T028 [US3] Run the collection suites and quickstart.md §2, including touch and keyboard review. Record reloaded grids, local-only image behavior and failure recovery in `docs/validation/collection.md`.
 
 **Checkpoint** — Operators can create and maintain playable layouts without
 photo recognition. US4 adds photo entry to this same editor.

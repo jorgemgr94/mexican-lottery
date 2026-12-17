@@ -186,7 +186,7 @@
     --face-number: clamp(2rem, 8vw, 3.25rem);
     --face-name: var(--label);
   }
-  .deck > div { grid-row: span 2; }
+  .deck > :global([data-card-face]) { grid-row: span 2; }
   .drawButton { grid-column: 1 / -1; }
   .tables { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CollectionNavigation } from "@/components/CollectionNavigation";
 import { Navigation } from "@/components/Navigation";
 import { StorageBoundary } from "@/components/StorageBoundary";
 import "@/styles/tokens.css";
@@ -9,8 +10,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-US">
       <body>
         <StorageBoundary>
-          <Navigation />
-          {children}
+          <CollectionNavigation>
+            <Navigation />
+            {children}
+          </CollectionNavigation>
         </StorageBoundary>
       </body>
     </html>

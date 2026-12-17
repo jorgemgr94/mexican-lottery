@@ -1,0 +1,45 @@
+"use client";
+
+import { useId } from "react";
+import { toggleSelection } from "@/domain/snapshots";
+import styles from "@/features/collection.module.css";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import type { TableSnapshot } from "@/storage/schema";
+import type { DisplayCard } from "./CardFace";
+import { CollectionLink } from "./CollectionNavigation";
+import { TableGrid } from "./TableGrid";
+
+export function TableSelector({ tables, cards, selection }: {
+  tables: readonly TableSnapshot[];
+  cards: ReadonlyMap<number, DisplayCard>;
+  selection?: { selected: ReadonlySet<number>; onChange: (ids: Set<number>) => void };
+}) {
+  const { t } = useLanguage();
+  const group = useId();
+
+  return (
+    <ul className={styles.tables} role="list" aria-label={t("tablesTitle")}>
+      {tables.map((table) => {
+        const title = t("table", { number: table.id });
+        const input = `${group}-${table.id}`;
+        return (
+          <li key={table.id} className={styles.panel}>
+            {selection ? (
+              <div className={styles.tableTitle}>
+                <input id={input} type="checkbox" checked={selection.selected.has(table.id)}
+                  onChange={() => selection.onChange(toggleSelection(selection.selected, table.id))} />
+                <label htmlFor={input}>{title}</label>
+              </div>
+            ) : <h2>{title}</h2>}
+            <TableGrid label={title} cells={table.cells.map((number) => cards.get(number) ?? { number })} />
+            {!selection && (
+              <CollectionLink className={styles.textLink} href={`/tables/${table.id}`}>
+                {t("editTable", { number: table.id })}
+              </CollectionLink>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

@@ -17,7 +17,7 @@
 }
 .brand :global(.rosette) { color: var(--action); font-size: 1.55rem; }
 .brand small { color: var(--muted); font: var(--label); white-space: nowrap; }
-.nav { flex: 1 1 auto; }
+.nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; column-gap: var(--space-4); }
 .nav a {
   display: inline-flex;
   min-height: var(--target);

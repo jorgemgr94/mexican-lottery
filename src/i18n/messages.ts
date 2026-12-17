@@ -2,17 +2,19 @@ import english from "./en-US/common.json";
 import spanish from "./es-MX/common.json";
 import englishStorage from "./en-US/storage.json";
 import spanishStorage from "./es-MX/storage.json";
+import englishCollection from "./en-US/collection.json";
+import spanishCollection from "./es-MX/collection.json";
 import { formatNumber, selectPlural, type Locale } from "./format";
 
-export type MessageKey = keyof typeof english | keyof typeof englishStorage;
+export type MessageKey = keyof typeof english | keyof typeof englishStorage | keyof typeof englishCollection;
 
 type PluralMessage = { one: string; other: string };
 type Message = string | PluralMessage;
 type Values = Record<string, string | number>;
 
 const catalogs = {
-  "en-US": { ...english, ...englishStorage },
-  "es-MX": { ...spanish, ...spanishStorage },
+  "en-US": { ...english, ...englishStorage, ...englishCollection },
+  "es-MX": { ...spanish, ...spanishStorage, ...spanishCollection },
 } satisfies Record<Locale, Record<MessageKey, Message>>;
 
 export function translate(locale: Locale, key: MessageKey, values: Values = {}) {

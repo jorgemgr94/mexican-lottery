@@ -18,22 +18,22 @@ export function CardFace({ number, name, picture }: DisplayCard) {
   const { t } = useLanguage();
 
   return (
-    <div className={styles.face} data-picture={picture ? "true" : undefined}>
+    <span className={styles.face} data-card-face data-picture={picture ? "true" : undefined}>
       {picture ? (
-        <div className={styles.picture}>
+        <span className={styles.picture} data-card-picture>
           <Image src={picture} alt="" fill unoptimized />
-        </div>
+        </span>
       ) : (
-        <div className={styles.cardOrnament}><Rosette /></div>
+        <span className={styles.cardOrnament} data-card-ornament><Rosette /></span>
       )}
-      <div className={styles.faceNumber} aria-hidden="true">{number}</div>
-      <div className={styles.faceName}>
+      <span className={styles.faceNumber} aria-hidden="true">{number}</span>
+      <span className={styles.faceName}>
         {name && <span className="visually-hidden">{t("card", { number })} · </span>}
         {name ?? t("card", { number })}
-      </div>
+      </span>
       {!picture && (
-        <div className={styles.cardCorners} aria-hidden="true"><Rosette /><Rosette /></div>
+        <span className={styles.cardCorners} aria-hidden="true"><Rosette /><Rosette /></span>
       )}
-    </div>
+    </span>
   );
 }

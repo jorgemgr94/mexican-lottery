@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useId, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import type { MessageKey } from "@/i18n/messages";
 import styles from "./Controls.module.css";
@@ -47,9 +47,10 @@ export function Button({
 type TextInputProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
   label: MessageKey;
   error?: MessageKey;
+  inputRef?: Ref<HTMLInputElement>;
 };
 
-export function TextInput({ label, error, ...props }: TextInputProps) {
+export function TextInput({ label, error, inputRef, ...props }: TextInputProps) {
   const id = useId();
   const errorId = `${id}-error`;
   const { t } = useLanguage();
@@ -61,6 +62,7 @@ export function TextInput({ label, error, ...props }: TextInputProps) {
       <input
         {...props}
         id={id}
+        ref={inputRef}
         className={styles.input}
         aria-invalid={error ? true : undefined}
         aria-describedby={descriptions || undefined}

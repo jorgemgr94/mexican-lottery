@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
 import { openDatabase } from "@/storage/database";
 import type { LoteriaDatabase } from "@/storage/schema";
@@ -11,6 +11,12 @@ import styles from "./StorageBoundary.module.css";
 type StorageState =
   | { phase: "opening" | "blocked" | "unavailable" | "stale" }
   | { phase: "ready"; database: LoteriaDatabase; created: boolean };
+
+const DatabaseContext = createContext<LoteriaDatabase | null>(null);
+
+export function useLocalDatabase() {
+  return useContext(DatabaseContext);
+}
 
 export function StorageBoundary({ children }: { children: ReactNode }) {
   const [state, setState] = useState<StorageState>({ phase: "opening" });
@@ -58,10 +64,13 @@ export function StorageBoundary({ children }: { children: ReactNode }) {
     setAttempt((previous) => previous + 1);
   }
 
+  const database = state.phase === "ready" ? state.database : null;
   return (
-    <LanguageProvider database={state.phase === "ready" ? state.database : null} opening={state.phase === "opening"}>
-      <StorageContent state={state} onRetry={retryConnection}>{children}</StorageContent>
-    </LanguageProvider>
+    <DatabaseContext.Provider value={database}>
+      <LanguageProvider database={database} opening={state.phase === "opening"}>
+        <StorageContent state={state} onRetry={retryConnection}>{children}</StorageContent>
+      </LanguageProvider>
+    </DatabaseContext.Provider>
   );
 }
 

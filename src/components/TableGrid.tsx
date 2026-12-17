@@ -1,5 +1,6 @@
 "use client";
 
+import type { CellIssues } from "@/domain/collection";
 import { useId } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { CardFace, type DisplayCard } from "./CardFace";
@@ -7,15 +8,20 @@ import styles from "./TableGrid.module.css";
 
 export type GridCell = DisplayCard | null;
 
+const issueMessages = {
+  missing: "cardMissingCell", repeated: "duplicateCard", invalid: "cardInvalidCell",
+} as const;
+
 type TableGridProps = {
   label: string;
   cells: readonly GridCell[];
   marks?: ReadonlySet<number>;
   conflicts?: ReadonlySet<number>;
+  issues?: CellIssues;
   onSelect?: (index: number) => void;
 };
 
-export function TableGrid({ label, cells, marks, conflicts, onSelect }: TableGridProps) {
+export function TableGrid({ label, cells, marks, conflicts, issues, onSelect }: TableGridProps) {
   const id = useId();
   const { t } = useLanguage();
 
@@ -26,7 +32,9 @@ export function TableGrid({ label, cells, marks, conflicts, onSelect }: TableGri
         const genericName = card ? t("card", { number: card.number }) : t("addCard");
         const name = card?.name ? `${genericName}, ${card.name}` : genericName;
         const marked = card !== null && marks?.has(card.number);
-        const conflict = conflicts?.has(index);
+        const issue = issues?.[index] ?? (conflicts?.has(index) ? "repeated" : undefined);
+        const conflict = Boolean(issue);
+        const errorText = issue && t(issueMessages[issue]);
         const cellLabel = `${position}: ${marked ? t("markedCell", { card: name }) : name}`;
         const descriptionId = `${id}-conflict-${index}`;
         const face = (
@@ -57,11 +65,11 @@ export function TableGrid({ label, cells, marks, conflicts, onSelect }: TableGri
               </button>
             ) : (
               <div className={styles.cell} data-marked={marked || undefined} data-conflict={conflict || undefined}>
-                <span className="visually-hidden">{cellLabel}{conflict && `. ${t("duplicateCard")}`}</span>
+                <span className="visually-hidden">{cellLabel}{errorText && `. ${errorText}`}</span>
                 <span className={styles.cellFace} aria-hidden="true">{face}</span>
               </div>
             )}
-            {onSelect && conflict && <span id={descriptionId} className="visually-hidden">{t("duplicateCard")}</span>}
+            {onSelect && conflict && <span id={descriptionId} className="visually-hidden">{errorText}</span>}
           </li>
         );
       })}
