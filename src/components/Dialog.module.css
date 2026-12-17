@@ -1,0 +1,27 @@
+.drawer, .confirmation {
+  --dialog-gutter: clamp(.875rem, 3vw, 1.5rem);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--frame);
+  border-radius: var(--panel-radius);
+  width: min(calc(100% - 1.5rem), 34rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: var(--dialog-gutter);
+}
+.drawer[open], .confirmation[open] { display: grid; gap: var(--space-5); align-content: start; }
+.drawer {
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 35rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: var(--panel-radius) 0 0 var(--panel-radius);
+  overscroll-behavior: contain;
+}
+.drawer::backdrop, .confirmation::backdrop { background: rgb(22 46 66 / 54%); }
+.header, .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.language { padding-block-end: var(--space-3); border-bottom: var(--border); }
+.actions { justify-content: flex-end; }
+@media (max-width: 25rem) {
+  .actions > button { flex: 1 1 100%; }
+}

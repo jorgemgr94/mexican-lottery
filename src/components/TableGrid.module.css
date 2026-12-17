@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cell {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: var(--target);
+  aspect-ratio: 1.12;
+  place-items: center;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--cell-number);
+  font-weight: 700;
+  line-height: 1;
+}
+.cellFace { display: grid; place-items: center; width: 100%; }
+button.cell:hover { box-shadow: inset 0 0 0 2px var(--action); }
+button.cell:hover:focus-visible { box-shadow: inset 0 0 0 2px var(--action), 0 0 0 2px var(--surface); }
+.cell[data-marked] { color: var(--surface); border-color: var(--mark); background: var(--mark); }
+.cell[data-conflict] { color: var(--danger); border: 2px solid var(--danger); }
+.check, .conflictMark {
+  position: absolute;
+  inset: var(--space-1) var(--space-1) auto auto;
+  font: var(--label);
+  line-height: 1;
+}
+.check { background: var(--mark); border-radius: var(--space-1); padding-inline: .125rem; }
+.cellPicture { width: 100%; }
+.cellPicture .face {
+  width: 100%;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+}
+.cellPicture .picture { block-size: 1.25rem; }
+.cellPicture .faceNumber { font-size: .875rem; }
+.cellPicture .faceName { display: none; }
+
+.face {
+  --rosette-center: var(--gold);
+  position: relative;
+  display: grid;
+  gap: var(--face-gap, var(--space-2));
+  place-items: center;
+  width: min(100%, 14.5rem);
+  min-block-size: var(--face-min-height, auto);
+  margin-inline: auto;
+  padding: var(--face-padding, var(--space-4));
+  border: var(--frame);
+  border-radius: var(--radius);
+  background: var(--gold);
+  box-shadow: 4px 4px 0 -1px var(--paper), 5px 5px 0 var(--ink), 8px 8px 0 var(--ink);
+}
+.face:not([data-picture])::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--space-1);
+  pointer-events: none;
+}
+.cardOrnament { display: var(--face-ornament-display, grid); font-size: 1.9rem; }
+.faceNumber { font-size: var(--face-number, var(--draw-number)); font-weight: 800; line-height: 1; }
+.faceName { font: var(--face-name, var(--heading)); text-align: center; overflow-wrap: anywhere; }
+.cardCorners { display: var(--face-ornament-display, flex); width: 100%; justify-content: space-between; }
+.picture { position: relative; width: 100%; block-size: 8rem; }
+.picture img { object-fit: contain; }
+
+@media (max-height: 45rem) and (min-width: 56.25rem) {
+  .cardCorners { display: none; }
+}

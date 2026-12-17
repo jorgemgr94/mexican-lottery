@@ -9,7 +9,8 @@ npx playwright install chromium webkit
 npm run dev
 ```
 
-Open [the local app](http://localhost:3000).
+Open the [static design review](http://localhost:3000/design-review) to check
+the English and Spanish fixtures. The review is available in development mode.
 
 | Command | Purpose |
 | --- | --- |

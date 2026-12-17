@@ -1,0 +1,26 @@
+import english from "./en-US/common.json";
+import spanish from "./es-MX/common.json";
+import { formatNumber, selectPlural, type Locale } from "./format";
+
+export type MessageKey = keyof typeof english;
+
+type PluralMessage = { one: string; other: string };
+type Message = string | PluralMessage;
+type Values = Record<string, string | number>;
+
+const catalogs = {
+  "en-US": english,
+  "es-MX": spanish,
+} satisfies Record<Locale, Record<MessageKey, Message>>;
+
+export function translate(locale: Locale, key: MessageKey, values: Values = {}) {
+  const entry = catalogs[locale][key];
+  const text = typeof entry === "string"
+    ? entry
+    : selectPlural(locale, Number(values.count)) === "one" ? entry.one : entry.other;
+
+  return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => {
+    const value = values[name];
+    return typeof value === "number" ? formatNumber(locale, value) : value ?? placeholder;
+  });
+}
