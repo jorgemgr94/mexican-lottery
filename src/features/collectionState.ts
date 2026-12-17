@@ -38,29 +38,10 @@ export function useCollectionResource<T>(read: (database: LoteriaDatabase) => Pr
   return { resource: current, retry: () => setAttempt((value) => value + 1) };
 }
 
-export function usePictureUrls(pictures: readonly Blob[]) {
-  const [urls, setUrls] = useState(() => new Map<Blob, string>());
-
-  useEffect(() => {
-    const next = new Map([...new Set(pictures)].map((picture) => [picture, URL.createObjectURL(picture)]));
-    let active = true;
-    queueMicrotask(() => { if (active) setUrls(next); });
-    return () => {
-      active = false;
-      next.forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, [pictures]);
-
-  return urls;
-}
-
 export function useCardFaces(cards: readonly CardRecord[]) {
-  const pictures = useMemo(() => cards.flatMap((card) => card.picture ? [card.picture] : []), [cards]);
-  const urls = usePictureUrls(pictures);
-  return useMemo(() => new Map<number, DisplayCard>(cards.map((card) => [
-    card.number,
-    { number: card.number, name: card.name, picture: card.picture && urls.get(card.picture) },
-  ])), [cards, urls]);
+  return useMemo(() => new Map<number, DisplayCard>(cards.map(({ number, name }) => [
+    number, { number, name },
+  ])), [cards]);
 }
 
 export function isQuotaError(error: unknown) {

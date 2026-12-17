@@ -34,8 +34,21 @@ button.cell:hover:focus-visible { box-shadow: inset 0 0 0 2px var(--action), 0 0
   line-height: 1;
 }
 .check { background: var(--mark); border-radius: var(--space-1); padding-inline: .125rem; }
-.cellPicture { width: 100%; }
-.cellPicture .face {
+.compactPicture { position: absolute; inset: .125rem; }
+.compactPicture img { object-fit: contain; }
+.cellNumber {
+  position: absolute;
+  inset: auto auto .125rem .125rem;
+  padding: .125rem .25rem;
+  border-radius: .25rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--label);
+}
+.compactPicture + .cellNumber { box-shadow: 0 0 0 1px var(--line); }
+.conflictMark { background: var(--surface); padding-inline: .125rem; border-radius: .25rem; }
+
+.face {
   width: 100%;
   gap: 0;
   padding: 0;
@@ -49,7 +62,6 @@ button.cell:hover:focus-visible { box-shadow: inset 0 0 0 2px var(--action), 0 0
 .cellPicture .faceName { display: none; }
 
 .face {
-  --rosette-center: var(--gold);
   position: relative;
   display: grid;
   gap: var(--face-gap, var(--space-2));
@@ -63,21 +75,7 @@ button.cell:hover:focus-visible { box-shadow: inset 0 0 0 2px var(--action), 0 0
   background: var(--gold);
   box-shadow: 4px 4px 0 -1px var(--paper), 5px 5px 0 var(--ink), 8px 8px 0 var(--ink);
 }
-.face:not([data-picture])::before {
-  content: "";
-  position: absolute;
-  inset: var(--space-2);
-  border: 1px solid var(--ink);
-  border-radius: var(--space-1);
-  pointer-events: none;
-}
-.cardOrnament { display: var(--face-ornament-display, grid); font-size: 1.9rem; }
 .faceNumber { font-size: var(--face-number, var(--draw-number)); font-weight: 800; line-height: 1; }
 .faceName { font: var(--face-name, var(--heading)); text-align: center; overflow-wrap: anywhere; }
-.cardCorners { display: var(--face-ornament-display, flex); width: 100%; justify-content: space-between; }
 .picture { position: relative; width: 100%; block-size: 8rem; }
 .picture img { object-fit: contain; }
-
-@media (max-height: 45rem) and (min-width: 56.25rem) {
-  .cardCorners { display: none; }
-}

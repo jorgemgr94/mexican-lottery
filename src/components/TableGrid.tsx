@@ -3,7 +3,7 @@
 import type { CellIssues } from "@/domain/collection";
 import { useId } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { CardFace, type DisplayCard } from "./CardFace";
+import { CardIllustration, type DisplayCard } from "./CardFace";
 import styles from "./TableGrid.module.css";
 
 export type GridCell = DisplayCard | null;
@@ -39,11 +39,8 @@ export function TableGrid({ label, cells, marks, conflicts, issues, onSelect }: 
         const descriptionId = `${id}-conflict-${index}`;
         const face = (
           <>
-            {card?.picture ? (
-              <span className={styles.cellPicture}><CardFace {...card} /></span>
-            ) : (
-              <span>{card?.number ?? (onSelect ? "+" : "–")}</span>
-            )}
+            {card && <CardIllustration key={card.number} number={card.number} compact />}
+            <span className={card ? styles.cellNumber : undefined}>{card?.number ?? (onSelect ? "+" : "–")}</span>
             {marked && <span className={styles.check}>✓</span>}
             {conflict && <span className={styles.conflictMark}>!</span>}
           </>

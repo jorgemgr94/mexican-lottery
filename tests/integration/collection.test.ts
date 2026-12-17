@@ -4,24 +4,19 @@ import { openDatabase } from "@/storage/database";
 import { createTable, deleteTable, getTable, listTables, updateTable } from "@/storage/tables";
 import { layouts } from "../fixtures/loteria";
 
-test("merges card edits, decodes replacement images before writes and preserves the prior image on failure", async () => {
+test("renames a legacy card without changing its number or stored picture", async () => {
   const { database } = await openDatabase();
-  expect(await listCards(database)).toHaveLength(54);
-  const first = new Blob(["first"], { type: "image/png" });
-  const replacement = new Blob(["replacement"], { type: "image/png" });
-  await updateCard(database, 7, { name: " Blue Moon " });
-  const transaction = vi.spyOn(IDBDatabase.prototype, "transaction");
   try {
-    const decoded = vi.fn(async () => { expect(transaction).not.toHaveBeenCalled(); });
-    await updateCard(database, 7, { picture: first }, decoded);
-    expect(decoded).toHaveBeenCalledWith(first);
-    await updateCard(database, 7, { picture: replacement }, async () => {});
-    expect((await getCard(database, 7))?.picture?.size).toBe(replacement.size);
-    await expect(updateCard(database, 7, { picture: first }, async () => { throw Error("decode"); })).rejects.toThrow();
-    expect(await getCard(database, 7)).toMatchObject({ number: 7, name: " Blue Moon ", picture: { size: replacement.size } });
+    expect(await listCards(database)).toHaveLength(54);
+    const card = await getCard(database, 7);
+    const picture = new Blob(["legacy picture"], { type: "image/png" });
+    await database.put("cards", { ...card!, picture });
+    await updateCard(database, 7, { name: " Blue Moon " });
+    expect(await getCard(database, 7)).toMatchObject({
+      number: 7, name: " Blue Moon ", picture: { size: picture.size },
+    });
     expect(await getCard(database, 8)).not.toHaveProperty("name");
   } finally {
-    transaction.mockRestore();
     database.close();
   }
 });

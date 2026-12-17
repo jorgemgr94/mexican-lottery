@@ -1,6 +1,8 @@
 import { expect, test, webkit, type Page } from "@playwright/test";
 import { committedLanguage } from "./storage-helpers";
-import { layouts } from "../fixtures/loteria";
+import { comparisonFixture, historyRecords } from "./history-fixtures";
+import { activeFixture, finishedFixture, readRoundFixtures, roundTables, writeRoundFixtures } from "./round-fixtures";
+import { interactiveRound, layouts } from "../fixtures/loteria";
 
 async function choose(page: Page, index: number, number: number, touch = false) {
   const cell = page.getByRole("list", { name: "Table layout" }).getByRole("button").nth(index);
@@ -35,65 +37,91 @@ const pictureTest = test.extend<{ picturePage: Page }>({
   },
 });
 
-pictureTest("keeps custom names and pictures while localizing generic gallery and picker cards", async ({ picturePage: page }) => {
+async function expectDeck(page: Page) {
+  const library = page.getByRole("list", { name: /Card library|Biblioteca de cartas/ });
+  await expect(library.getByRole("button")).toHaveCount(54);
+  const images = library.locator("img");
+  await expect.poll(() => images.evaluateAll((nodes) => nodes.map((node) => {
+    const image = node as HTMLImageElement;
+    const url = new URL(image.currentSrc || image.src);
+    return image.complete && image.naturalWidth > 0 && url.origin === location.origin ? url.pathname : "";
+  }))).toEqual(Array.from({ length: 54 }, (_, index) => `/cards/${String(index + 1).padStart(2, "0")}.webp`));
+}
+
+pictureTest("shows the full local deck in fresh and upgraded profiles and preserves saved work", async ({ picturePage: page }) => {
   test.setTimeout(65_000);
   await page.goto("/cards");
-  const gallery = page.getByRole("list", { name: "Card library" });
-  await expect(gallery.getByRole("button")).toHaveCount(54);
-  await gallery.getByRole("button", { name: "Card 7", exact: true }).click();
-  const editor = page.getByRole("dialog");
-  await editor.getByRole("textbox", { name: "Card name" }).fill("Blue Moon");
-  await editor.getByLabel("Card picture").setInputFiles({
-    name: "moon.png", mimeType: "image/png",
-    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAGElEQVQokWNQ8FpMEmIY1eA1GkoK2MIAAGAVycG8579KAAAAAElFTkSuQmCC", "base64"),
-  });
-  await editor.getByRole("button", { name: "Save card" }).click();
-  await expect(editor.getByText("Card saved.")).toBeVisible();
-  await editor.getByRole("button", { name: "Close" }).click();
-  const englishCard = gallery.getByRole("button", { name: "Card 7, Blue Moon" });
-  await expect(englishCard.locator("img")).toHaveAttribute("src", /^blob:/);
-  await expect(gallery.getByRole("button", { name: "Card 8", exact: true })).toBeVisible();
+  await expectDeck(page);
 
-  await page.getByRole("link", { name: "Tables", exact: true }).click();
-  await page.getByRole("link", { name: "Add table" }).click();
-  await page.getByRole("list", { name: "Table layout" }).getByRole("button").first().press("Enter");
-  const picker = page.getByRole("dialog");
-  await expect(picker.getByRole("button", { name: "Card 7, Blue Moon" })).toBeVisible();
-  await expect(picker.getByRole("button", { name: "Card 8", exact: true })).toBeVisible();
-  await picker.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
-  await expect(picker.getByRole("button", { name: "Carta 7, Blue Moon" })).toBeVisible();
-  await expect(picker.getByRole("button", { name: "Carta 8", exact: true })).toBeVisible();
-  // Wait for the preference transaction before reloading.
-  await expect.poll(() => committedLanguage(page)).toBe("es-MX");
-  await picker.getByRole("button", { name: "Cerrar" }).click();
-  await page.getByRole("link", { name: "Cartas", exact: true }).click();
-  await expect(page).toHaveURL(/\/cards$/);
-  await page.reload();
-  const spanishGallery = page.getByRole("list", { name: "Biblioteca de cartas" });
-  await expect(spanishGallery.getByRole("button", { name: "Carta 7, Blue Moon" }).locator("img")).toHaveAttribute("src", /^blob:/);
-  await expect(spanishGallery.getByRole("button", { name: "Carta 8", exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Tablas", exact: true }).click();
-  await page.getByRole("link", { name: "Agregar tabla" }).click();
-  await page.getByRole("list", { name: "Diseño de la tabla" }).getByRole("button").first().press("Enter");
-  await expect(picker.getByRole("button", { name: "Carta 7, Blue Moon" })).toBeVisible();
-  await expect(picker.getByRole("button", { name: "Carta 8", exact: true })).toBeVisible();
-  await picker.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
-  await expect(picker.getByRole("button", { name: "Card 7, Blue Moon" })).toBeVisible();
-  await expect(picker.getByRole("button", { name: "Card 8", exact: true })).toBeVisible();
-  await picker.getByRole("button", { name: "Close" }).click();
-  await page.getByRole("link", { name: "Cards", exact: true }).click();
-  await expect(gallery.getByRole("button", { name: "Card 7, Blue Moon" })).toBeVisible();
-  await expect(gallery.getByRole("button", { name: "Card 8", exact: true })).toBeVisible();
-  await englishCard.click();
-  await editor.getByLabel("Card picture").setInputFiles({
-    name: "replacement.png", mimeType: "image/png",
-    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAGElEQVQokWPgSA0lCTGMakgdDSUObGEAAOtGkYExMvn+AAAAAElFTkSuQmCC", "base64"),
+  const round = finishedFixture(1);
+  const comparison = comparisonFixture(1);
+  const active = activeFixture(interactiveRound.regular, 7);
+  await writeRoundFixtures(page, { tables: roundTables, rounds: [round], active });
+  await historyRecords(page, { simulations: [comparison] });
+  await page.evaluate(async () => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("loteria", 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const transaction = database.transaction("cards", "readwrite");
+        const cards = transaction.objectStore("cards");
+        const legacy = cards.get(7);
+        legacy.onsuccess = () => cards.put({
+          ...legacy.result, name: "Blue Moon", picture: new Blob(["old customization"], { type: "image/png" }),
+        });
+        transaction.oncomplete = () => resolve();
+        transaction.onabort = () => reject(transaction.error);
+      });
+    } finally {
+      database.close();
+    }
   });
+  await page.reload();
+  await expectDeck(page);
+  const card = page.getByRole("button", { name: "Card 7, Blue Moon" });
+  await card.click();
+  const editor = page.getByRole("dialog");
+  await expect(editor.locator('input[type="file"]')).toHaveCount(0);
+  await editor.getByRole("textbox", { name: "Card name" }).fill("Evening Moon");
   await editor.getByRole("button", { name: "Save card" }).click();
   await expect(editor.getByText("Card saved.")).toBeVisible();
   await editor.getByRole("button", { name: "Close" }).click();
-  await page.reload();
-  await expect(englishCard.locator("img")).toHaveAttribute("src", /^blob:/);
+
+  await page.goto("/tables/1");
+  const cell = page.getByRole("list", { name: "Table layout" }).getByRole("button").nth(6);
+  await expect(cell).toHaveAccessibleName(/Card 7, Evening Moon$/);
+  await expect(cell.locator("img")).toHaveAttribute("src", /\/cards\/07\.webp$/);
+  await cell.press("Enter");
+  const picker = page.getByRole("dialog");
+  await picker.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await expect(picker.getByRole("button", { name: "Carta 7, Evening Moon" }).locator("img")).toHaveAttribute("src", /\/cards\/07\.webp$/);
+  await expect.poll(() => committedLanguage(page)).toBe("es-MX");
+
+  await page.goto("/rounds/play");
+  await expect(page.getByRole("region", { name: "Carta actual" }).locator("img")).toHaveAttribute("src", /\/cards\/07\.webp$/);
+  await expect(page.locator("[data-marked]").first()).toContainText("✓");
+  await page.goto("/rounds/history");
+  await page.getByRole("button", { name: "Ver partida 1" }).click();
+  await expect(page.getByRole("dialog").getByText("Gana la tabla 2")).toBeVisible();
+  await expect(page.getByRole("dialog").locator('img[src$="/cards/07.webp"]').first()).toBeAttached();
+  await page.goto("/simulations/history");
+  await page.getByRole("button", { name: "Ver comparación" }).click();
+  await page.getByRole("dialog").getByText("Diseños originales de las tablas", { exact: true }).click();
+  await expect(page.getByRole("dialog").locator('img[src$="/cards/07.webp"]').first()).toBeAttached();
+  expect(await historyRecords(page)).toEqual({ rounds: [round], simulations: [comparison] });
+  expect((await readRoundFixtures(page)).active).toEqual(active);
+});
+
+test("keeps the card number and name accessible when an illustration fails", async ({ page }) => {
+  await page.route("**/cards/07.webp", (route) => route.abort());
+  await page.goto("/cards");
+  const card = page.getByRole("button", { name: "Card 7", exact: true });
+  await expect(card).toBeVisible();
+  await expect(card.locator("img")).toHaveCount(0);
+  await expect(card).toContainText("Card 7");
 });
 
 test("validates, edits and deletes tables and preserves unsaved work on discard cancellation", async ({ page, hasTouch }) => {

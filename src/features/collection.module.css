@@ -63,20 +63,14 @@
   --face-number: 1.75rem;
   --face-gap: var(--space-1);
   --face-min-height: auto;
-  --face-ornament-display: none;
   --face-name: var(--label);
   width: 100%;
   background: transparent;
   box-shadow: none;
   border: none;
 }
-.cardButton [data-card-face]::before, .pickerButton [data-card-face]::before { display: none; }
-.cardButton [data-card-ornament], .pickerButton [data-card-ornament] {
-  display: block;
-  color: var(--action);
-  --rosette-center: var(--surface);
-}
-.cardButton [data-card-picture], .pickerButton [data-card-picture] { block-size: 2.75rem; }
+.cardButton [data-card-picture] { block-size: clamp(4rem, 9vw, 6.5rem); }
+.pickerButton [data-card-picture] { block-size: 3.75rem; }
 .picker { grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr)); gap: var(--space-2); }
 .pickerButton {
   display: grid;
