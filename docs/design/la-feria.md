@@ -1,0 +1,49 @@
+# La Feria design reference
+
+The operator should be able to call the next card, see who is closest to
+winning and check a recent draw without losing their place. Use this page
+for current design decisions. The [original design](../../specs/001-validate-loteria-tables/design-system.md)
+records an earlier iteration with different colors, ordering and language controls.
+
+[Laptop](../validation/refinements/laptop-en-US.png) ·
+[Landscape tablet](../validation/refinements/tablet-landscape-es-MX.png) ·
+[Portrait tablet](../validation/refinements/tablet-portrait-en-US.png) ·
+[Card picker](../validation/refinements/tablet-portrait-drawer-es-MX.png)
+
+## Shared decisions
+
+- Reuse [the CSS tokens](../../src/styles/tokens.css) and shared controls.
+  Warm paper frames the content. Use green ink, terracotta accents, gold for
+  drawing, serif headings and readable sans-serif controls. Keep the rooster
+  and illustrated deck consistent across modules.
+- Keep one globe and EN/ES selector in the navbar, usable while a drawer is
+  open. Preserve drafts, active runs, pending requests and confirmation scope.
+  Escape dismisses the top dialog. Restore focus to its opener.
+- Make each touch target at least 44 × 44 CSS pixels. Show a visible focus
+  indicator. Pair color with a mark or text. Check contrast, keyboard use,
+  zoom, reduced motion and longer Spanish labels.
+
+## What each screen must make easy
+
+| Screen | Operator task and interaction |
+| --- | --- |
+| Rounds | Select the 26 starter tables in one action or resume existing play. Keep the primary action visible. |
+| Live board | Keep 3:5 upright tables at least 160 px wide. Fit columns to available space and scroll continuously. Rank by marked count after a saved draw, then table number. Keep the leading tables visible. |
+| Deck | Keep Draw stationary at the right on wide screens. In portrait keep it reachable below the boards. Reserve the card area, show the latest three and offer full chronological history. Start voice off. |
+| Tables and cards | Use continuous card entry with undo. Keep search in the individual-cell drawer and card library. Keep card numbers and illustrations fixed while names remain editable. |
+| Photo entry | Preview locally, analyze explicitly, review uncertain cells, confirm draft replacement and save explicitly. Keep manual entry available after failure. |
+| Simulations | Offer select all for a fixed group within the 54-table limit. Random sampling uses the full pool. Keep progress, cancellation and unsaved results clear. |
+| History and results | Show every simultaneous finisher and identify the tiebreak winner separately. Preserve illustrated draw order and starting layouts. Confirm the precise deletion scope and keep the two histories separate. |
+
+## Review a change
+
+Exercise the affected journey in English and Spanish at 1366 × 768, 1024 × 768
+and 768 × 1024. For board changes try 2, 26 or 27, and 54 tables. With 27,
+expect five columns on laptop and four in tablet landscape. Include empty,
+busy, failed and recovered states where applicable. Record what changed, the
+fixture and device, the observed result, and a screenshot or reproducible
+check. Update this reference when a new decision supersedes one here.
+
+See [gameplay criteria](../../specs/003-la-feria-gameplay/spec.md),
+[module review](../validation/la-feria-consistency.md) and
+[latest control checks](../validation/refinements.md).
