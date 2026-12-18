@@ -41,7 +41,7 @@ test("caps the selection at 54 even when more tables are saved", async ({ page }
   await expect(page.getByText("Add 2 more tables to start a round.")).toBeVisible();
   const tables = Array.from({ length: 55 }, (_, index) => {
     const group = Math.floor(index / 39);
-    const cells = [...interactiveRound.tables[0].cells.slice(0, 14), 15 + group, 16 + index % 39 + group];
+    const cells = [...interactiveRound.tables[0].cells.slice(0, 14), 15 + group, 16 + (index % 39) + group];
     return { ...roundTables[0], id: index + 1, cells, setKey: cells.join(",") };
   });
   await writeRoundFixtures(page, { tables });
@@ -57,7 +57,10 @@ test("caps the selection at 54 even when more tables are saved", async ({ page }
   await expect(page.getByText("54 tables selected")).toBeVisible();
 });
 
-test("double activations and key repeat preserve one draw, reload order and round cancellation", async ({ page, hasTouch }) => {
+test("double activations and key repeat preserve one draw, reload order and round cancellation", async ({
+  page,
+  hasTouch,
+}) => {
   test.setTimeout(120_000);
   await page.goto("/rounds");
   await expect(page.getByText("Add 2 more tables to start a round.")).toBeVisible();
@@ -73,7 +76,9 @@ test("double activations and key repeat preserve one draw, reload order and roun
       await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
       expect((await readRoundFixtures(page)).active).toEqual(before.active);
     }
-    const draw = page.getByRole("button", { name: spanish ? /^(Sacar carta|Sacando carta…)$/ : /^(Draw card|Drawing…)$/ });
+    const draw = page.getByRole("button", {
+      name: spanish ? /^(Sacar carta|Sacando carta…)$/ : /^(Draw card|Drawing…)$/,
+    });
     async function activate() {
       const box = await draw.boundingBox();
       if (!box) throw new Error("Draw button not visible");
@@ -86,8 +91,9 @@ test("double activations and key repeat preserve one draw, reload order and roun
     await activate();
     await page.waitForTimeout(100);
     await activate();
-    await expect(page.getByText(spanish ? `${index + 1} han salido` : `${index + 1} drawn`, { exact: true }))
-      .toBeVisible({ timeout: 12_000 });
+    await expect(
+      page.getByText(spanish ? `${index + 1} han salido` : `${index + 1} drawn`, { exact: true }),
+    ).toBeVisible({ timeout: 12_000 });
     if ((index + 1) % 4 === 0) {
       const deck = (await readRoundFixtures(page)).active!;
       await page.reload();
@@ -100,12 +106,19 @@ test("double activations and key repeat preserve one draw, reload order and roun
   expect(active.drawn).toEqual(reloadRound.regular.slice(0, 20));
   expect(active.remaining).toHaveLength(reloadRound.expected.remaining);
   expect(active.remaining[0]).toBe(reloadRound.expected.next);
-  await expect(page.getByRole("list", { name: "Últimas cartas" }).getByRole("listitem")).toHaveText(["37", "38", "39"]);
+  await expect(page.getByRole("list", { name: "Últimas cartas" }).getByRole("listitem")).toHaveText([
+    "37",
+    "38",
+    "39",
+  ]);
   await page.getByRole("button", { name: "Ver las 20 cartas que salieron" }).click();
   const sequence = page.getByRole("dialog", { name: "Cartas en orden de salida" });
   await expect(sequence.getByRole("listitem")).toHaveText(active.drawn.map(String));
   await sequence.getByRole("button", { name: "Cerrar" }).click();
-  for (const [name, count] of [["Sacar carta", 21], ["Draw card", 22]] as const) {
+  for (const [name, count] of [
+    ["Sacar carta", 21],
+    ["Draw card", 22],
+  ] as const) {
     if (count === 22) await page.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
     const draw = page.getByRole("button", { name });
     await draw.focus();
@@ -144,13 +157,15 @@ test("retries the final save and shows the deterministic winner and ordered draw
   }
   await page.evaluate((samples) => {
     const random = crypto.getRandomValues.bind(crypto);
-    Object.defineProperty(crypto, "getRandomValues", { value(target: ArrayBufferView) {
-      if (target instanceof Uint32Array && target.length === 1 && samples.length) {
-        target[0] = samples.shift()!;
-        return target;
-      }
-      return random(target);
-    } });
+    Object.defineProperty(crypto, "getRandomValues", {
+      value(target: ArrayBufferView) {
+        if (target instanceof Uint32Array && target.length === 1 && samples.length) {
+          target[0] = samples.shift()!;
+          return target;
+        }
+        return random(target);
+      },
+    });
     const original = IDBObjectStore.prototype.delete;
     let fail = true;
     IDBObjectStore.prototype.delete = function (key) {
@@ -166,14 +181,26 @@ test("retries the final save and shows the deterministic winner and ordered draw
   expect((await readRoundFixtures(page)).rounds).toEqual([]);
   expect((await readRoundFixtures(page)).active?.drawn).toHaveLength(16);
   await page.getByRole("button", { name: "Retry draw" }).click();
+  await expect(page.getByText("17 drawn", { exact: true })).toBeVisible();
+  const finalNumber = String(interactiveRound.regular[16]).padStart(2, "0");
+  await expect(page.getByRole("region", { name: "Current card" }).locator("img")).toHaveAttribute(
+    "src",
+    new RegExp(`/cards/${finalNumber}[.]webp$`),
+  );
+  await expect(page.getByRole("button", { name: "Final card", exact: true })).toBeDisabled();
   const summary = page.getByRole("dialog", { name: "Round 1 result" });
+  await expect(summary).toHaveCount(0);
   await expect(summary.getByText("Table 2 wins")).toBeVisible();
   await expect(summary.getByText("Table 1 · 8")).toBeVisible();
   await expect(summary.getByText("Table 2 · 42")).toBeVisible();
   expect((await readRoundFixtures(page)).rounds[0]).toMatchObject({
-    drawn: interactiveRound.regular.slice(0, 17), finishers: [1, 2],
-    winnerId: 2, tiebreak: interactiveRound.expected.tiebreak,
+    drawn: interactiveRound.regular.slice(0, 17),
+    finishers: [1, 2],
+    winnerId: 2,
+    tiebreak: interactiveRound.expected.tiebreak,
   });
   await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
-  await expect(page.getByRole("dialog", { name: "Resultado de la partida 1" }).getByText("Gana la tabla 2")).toBeVisible();
+  await expect(
+    page.getByRole("dialog", { name: "Resultado de la partida 1" }).getByText("Gana la tabla 2"),
+  ).toBeVisible();
 });
