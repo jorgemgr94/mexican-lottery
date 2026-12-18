@@ -98,3 +98,20 @@
 }
 
 .tableHeading h4 { margin: 0; font: var(--heading); }
+
+.welcome { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; min-height: min(70vh,620px); padding:1.5rem 2rem; }
+.welcomeCopy { display:grid; gap:1.5rem; max-width:35rem; }
+.welcomeCopy h2 { font:700 clamp(3rem,5.5vw,5rem)/1 Georgia,serif; color:var(--ink); }
+.welcomeCopy > p:not(.eyebrow) { font-size:1.125rem; }
+.eyebrow { text-transform:uppercase; font:700 .8rem system-ui; letter-spacing:.14em; color:var(--action); }
+.fan { position:relative; isolation:isolate; height:390px; }
+.fan::before { content:""; position:absolute; inset:5%; border-radius:50%; background:var(--gold); z-index:-1; }
+.fan > div { position:absolute; left:30%; top:8%; width:40%; height:320px; transform:rotate(-5deg); filter:drop-shadow(0 8px 8px #40351e44); }
+.fan > div:first-child { left:4%; top:12%; transform:rotate(-23deg); }
+.fan > div:nth-child(2) { left:55%; top:15%; transform:rotate(18deg); }
+.fan [data-card-picture] { width:100%; height:100%; }
+.panel { box-shadow:0 3px #e9dfca; }
+.historyItem { padding:1.5rem; border-left:4px solid var(--mark); }
+.winner { color:var(--feria-ink); background:var(--gold); font:700 1.8rem Georgia,serif; border:0; padding:1.25rem; }
+.summary h3 { color:var(--mark); }
+@media(max-width:800px) { .welcome { grid-template-columns:1fr; gap:1rem; padding:1rem; }.fan { grid-row:1; height:300px; width:min(100%,450px); justify-self:center; }.fan > div { height:245px; }.welcomeCopy { max-width:none; text-align:center; }.welcomeCopy .actions { justify-content:center; } }

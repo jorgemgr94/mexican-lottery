@@ -1,5 +1,6 @@
 "use client";
 
+import { CardIllustration } from "@/components/CardFace";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
@@ -74,6 +75,20 @@ function RoundSelection({ active, tables, cards, reload }: Awaited<ReturnType<ty
       </div>
     </section>
   );
+
+  if (tables.length === 0) return <section className={styles.welcome}>
+    <div className={styles.welcomeCopy}>
+      <p className={styles.eyebrow}>{t("welcomeEyebrow")}</p>
+      <h2>{t("welcomeTitle")}</h2>
+      <p>{t("welcomeHelp")}</p>
+      <p className={styles.muted}>{t("startNeedsTables", { count: missing })}</p>
+      <div className={styles.actions}>
+        <CollectionLink className={collectionStyles.primaryLink} href="/tables/new/photo">{t("photoStart")}</CollectionLink>
+        <CollectionLink className={collectionStyles.outlineLink} href="/tables/new" aria-label={t("addTable")}>{t("pickCards")}</CollectionLink>
+      </div>
+    </div>
+    <div className={styles.fan} aria-hidden="true">{[23, 54, 1].map((number) => <div key={number}><CardIllustration number={number} /></div>)}</div>
+  </section>;
 
   return (
     <>
