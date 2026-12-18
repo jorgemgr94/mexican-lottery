@@ -109,7 +109,7 @@ test("supports keyboard focus, marked cards and live announcements in English an
   const prompt = page.getByRole("dialog");
   await expect(prompt).toHaveAccessibleDescription(/partida 1.*2 tablas/);
   await expect(prompt.getByRole("button", { name: "Seguir jugando" })).toBeFocused();
-  await prompt.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
+  await page.getByRole("banner").getByRole("combobox").selectOption("en-US");
   await expect(prompt).toHaveAccessibleDescription(/Round 1.*2 tables/);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Cancel round" })).toBeFocused();
@@ -120,10 +120,14 @@ test("supports keyboard focus, marked cards and live announcements in English an
   const picker = page.getByRole("dialog", { name: "Choose a card" });
   await expect(picker.getByRole("button", { name: "Close" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("banner").getByRole("combobox")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
   await expect(picker.getByRole("button", { name: "Card 54, La Rana", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("banner").getByRole("combobox")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(picker.getByRole("button", { name: "Close" })).toBeFocused();
-  await picker.getByRole("combobox").selectOption("es-MX");
+  await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(page.getByRole("dialog")).toHaveAccessibleName("Elige una carta");
   await page.getByRole("dialog").getByRole("button", { name: "Carta 1, El Gallo", exact: true }).press("Enter");
   const first = page.getByRole("list", { name: "Diseño de la tabla" }).getByRole("button").first();

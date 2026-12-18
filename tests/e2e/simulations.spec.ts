@@ -117,7 +117,7 @@ test("runs both modes at maximum size and reopens the original snapshots without
       });
     } finally { db.close(); }
   }, late);
-  await dialog.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
+  await page.getByRole("banner").getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
   await expect(dialog).toHaveAccessibleDescription(/2 saved comparisons/);
   await dialog.getByRole("button", { name: "Delete all comparisons" }).click();
   const remaining = page.getByRole("list", { name: "Simulation history" }).getByRole("listitem");

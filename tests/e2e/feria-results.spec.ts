@@ -21,7 +21,7 @@ test("shows every shared finisher and original illustrated layouts in the round 
   await expect(original.getByRole("listitem")).toHaveCount(16);
   const grid = await original.boundingBox();
   expect(grid!.width / grid!.height).toBeCloseTo(.6, 1);
-  await result.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Completaron juntas — Tabla 1 y Tabla 2" })).toBeVisible();
   await expect(page.getByRole("dialog").getByText("Gana la tabla 2", { exact: true })).toBeVisible();
 });

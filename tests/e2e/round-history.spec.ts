@@ -41,7 +41,7 @@ test("reopens snapshots and deletes only confirmed round numbers through languag
   await page.getByRole("button", { name: "Delete all rounds" }).click();
   await expect(prompt).toHaveAccessibleDescription(/2 finished rounds/);
   await writeRoundFixtures(other, { rounds: [finishedFixture(4)] });
-  await prompt.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(prompt).toHaveAccessibleDescription(/2 partidas terminadas/);
   await prompt.getByRole("button", { name: "Eliminar todas las partidas" }).click();
   await expect(page.getByRole("button", { name: "Ver partida 4" })).toBeVisible();

@@ -83,7 +83,7 @@ for (const scenario of [
     } else {
       await historyRecords(other, { removeComparison: simulations[0].id, simulations: [lateComparison] });
     }
-    await prompt.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+    await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
     await expect(prompt).toHaveAccessibleDescription(scenario.translated);
     await prompt.getByRole("button", { name: scenario.confirm }).click();
     await expect(prompt).toHaveCount(0);

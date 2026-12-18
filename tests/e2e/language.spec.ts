@@ -72,10 +72,10 @@ test("keeps a card draft and dialog focus when switching languages", async ({ pa
   await card.press("Enter");
   const drawer = page.getByRole("dialog");
   await drawer.getByRole("textbox", { name: "Card name" }).fill("Blue Moon");
-  const selector = drawer.getByRole("combobox", { name: "Language" });
+  const selector = page.getByRole("banner").getByRole("combobox");
   await selector.focus();
   await page.keyboard.type("esp");
-  await expect(drawer.getByRole("combobox", { name: "Idioma" })).toBeFocused();
+  await expect(page.getByRole("banner").getByRole("combobox")).toBeFocused();
   await expect(drawer.getByRole("textbox", { name: "Nombre de la carta" })).toHaveValue("Blue Moon");
   await expectLanguage(page, "es-MX");
   await expect.poll(() => committedLanguage(page)).toBe("es-MX");

@@ -104,7 +104,7 @@ pictureTest("shows the full local deck in fresh and upgraded profiles and preser
   await expect(cell.locator("img")).toHaveAttribute("src", /\/cards\/07\.webp$/);
   await cell.press("Enter");
   const picker = page.getByRole("dialog");
-  await picker.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(picker.getByRole("button", { name: "Carta 7, Evening Moon" }).locator("img")).toHaveAttribute("src", /\/cards\/07\.webp$/);
   await expect.poll(() => committedLanguage(page)).toBe("es-MX");
 

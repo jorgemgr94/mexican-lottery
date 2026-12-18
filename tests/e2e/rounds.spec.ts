@@ -174,6 +174,6 @@ test("retries the final save and shows the deterministic winner and ordered draw
     drawn: interactiveRound.regular.slice(0, 17), finishers: [1, 2],
     winnerId: 2, tiebreak: interactiveRound.expected.tiebreak,
   });
-  await summary.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(page.getByRole("dialog", { name: "Resultado de la partida 1" }).getByText("Gana la tabla 2")).toBeVisible();
 });

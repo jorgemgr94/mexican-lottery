@@ -1,0 +1,60 @@
+# La Feria refinements
+
+The round board no longer displays the ranking hint. Ranking still updates by
+marked-card count after every draw. The navbar contains the sole language
+selector, styled as a compact globe with EN and ES. Drawers leave that control
+available, preserve drafts across language changes, contain keyboard focus in
+the drawer and language control, and restore focus on dismissal. Nested
+confirmations temporarily hide the underlying dialog from accessibility tools.
+
+The table editor's continuous card chooser has no search field. Individual-cell
+drawers retain search by number and name. The card library retains its search.
+Fixed-group simulations offer select all, subject to the existing 54-table
+limit. Random sampling continues to use the full saved pool.
+
+An original SVG mark depicts a rooster on a fan of cards in the La Feria palette.
+It replaces the rosette in the navbar, empty states and deck back. The app serves
+an SVG browser icon and a 180-pixel Apple touch icon through Next metadata routes.
+
+The speaker button beside Draw card enables browser speech synthesis. It starts
+off each time the play screen mounts. Enabling it does not replay previous cards.
+Only a successfully committed new draw is spoken. Double activations, failed
+saves, retries, reloads and language changes do not produce duplicate speech.
+Canonical Spanish names use es-MX; custom names use the current UI language.
+A new utterance cancels the previous owned utterance, and leaving the screen or
+turning voice off cancels it. Missing speech support disables the toggle while
+keeping draws available. Audio failures never turn successful saves into errors.
+
+## Verification
+
+- Typecheck, ESLint, production build and all 70 Vitest tests pass.
+- Playwright covers 168 cases across Chromium laptop and WebKit laptop,
+  landscape tablet and portrait tablet. The full production-build run passed
+  161 cases and skipped the three existing synthetic-camera cases in WebKit.
+  Four simulation-history cases timed out at an obsolete drawer-scoped language
+  locator. After updating that locator to the navbar, all four passed in a
+  targeted rerun (12.7 seconds). Final coverage is 165 passing cases and three
+  expected skips, with no unresolved failures.
+- Commands used were npm run typecheck, npm run lint, npm test, npm run build,
+  PLAYWRIGHT_PRODUCTION=1 npx playwright test --workers=3 and then the same
+  Playwright command with --last-failed.
+- Existing suites cover collection persistence, bilingual drafts and photo
+  requests, immutable results, captured deletion scope, deterministic rules,
+  responsive layouts, keyboard operation and simulation recovery.
+- New coverage checks the sole navbar selector during a card drawer, preserved
+  drawer search, absent inline search, simulation bulk selection and app metadata.
+- Speech is mocked deterministically to verify default off, single announcements,
+  language changes without replay, reload, failed-save retry, unsupported APIs
+  and synchronous audio failures. Audible quality and physical-device speech
+  availability were not tested.
+
+## Visual evidence
+
+Screenshots in [refinements](refinements/) cover the play screen in English and
+Spanish at 1366×768 Chromium laptop, 1024×768 WebKit landscape tablet and
+768×1024 WebKit portrait tablet. Additional Spanish drawer screenshots show the
+single navbar selector above the drawer. Tablet checks use browser emulation.
+The compact selector has an explicit 44-pixel height and custom native-select
+appearance after WebKit exposed its default 20-pixel popup height. The recent
+history link reads View all / Ver todas to avoid overlapping the section heading;
+its accessible name retains the draw count.
