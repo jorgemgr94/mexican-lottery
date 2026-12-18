@@ -20,12 +20,27 @@ The speaker button beside Draw card enables browser speech synthesis. It starts
 off each time the play screen mounts. Enabling it does not replay previous cards.
 Only a successfully committed new draw is spoken. Double activations, failed
 saves, retries, reloads and language changes do not produce duplicate speech.
-Canonical Spanish names use es-MX; custom names use the current UI language.
-A new utterance cancels the previous owned utterance, and leaving the screen or
-turning voice off cancels it. Missing speech support disables the toggle while
-keeping draws available. Audio failures never turn successful saves into errors.
+Canonical Spanish names use es-MX and custom names use the current UI language.
+While the name plays, Draw retains keyboard focus and ignores further presses
+and taps. Muting cancels the current name and releases Draw immediately.
+Leaving the screen cancels speech. A playback error or missing completion
+event turns voice off so the operator can keep playing. The timeout is eight
+seconds for standard names and allows more time for long custom names.
+The winning card still triggers the celebration immediately, and View result
+remains available during speech. Missing speech support leaves drawing available.
 
-## Verification
+## Optional voice checks
+
+All 32 cases in `tests/e2e/voice.spec.ts` passed against the production build
+with mocked speech in Chromium and WebKit at 1366 × 768 and WebKit tablet
+emulation at 1024 × 768 and 768 × 1024. The English and Spanish controls
+kept rapid taps and key presses from advancing the deck during speech. Muting,
+normal completion, asynchronous errors and a stalled browser all released
+Draw. A late callback from a canceled name could not release the next draw.
+The final card still showed the winner during speech. These checks cover
+playback events and controls. Audible quality on a physical device is unverified.
+
+## Original refinement verification
 
 - Typecheck, ESLint, production build and all 70 Vitest tests pass.
 - Playwright covers 168 cases across Chromium laptop and WebKit laptop,

@@ -4,55 +4,86 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 const subscribe = () => () => {};
 function available() {
-  try { return typeof window !== "undefined" && Boolean(window.speechSynthesis) && typeof window.SpeechSynthesisUtterance === "function"; }
-  catch { return false; }
+  try {
+    return (
+      typeof window !== "undefined" &&
+      Boolean(window.speechSynthesis) &&
+      typeof window.SpeechSynthesisUtterance === "function"
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function useCardVoice() {
   const supported = useSyncExternalStore(subscribe, available, () => false);
   const [enabled, setEnabled] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<"idle" | "speaking" | "failed">("idle");
   const on = useRef(false);
-  const current = useRef<SpeechSynthesisUtterance | null>(null);
+  const current = useRef<{ utterance: SpeechSynthesisUtterance; timer: number } | null>(null);
 
   const stop = useCallback(() => {
     if (!current.current) return;
+    window.clearTimeout(current.current.timer);
     current.current = null;
-    try { window.speechSynthesis.cancel(); } catch { /* Drawing remains available. */ }
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      /* Drawing remains available. */
+    }
   }, []);
-  useEffect(() => stop, [stop]);
+  useEffect(
+    () => () => {
+      on.current = false;
+      stop();
+    },
+    [stop],
+  );
 
   function toggle() {
     if (!supported) return;
     on.current = !on.current;
     setEnabled(on.current);
-    setFailed(false);
+    setStatus("idle");
     if (!on.current) stop();
   }
 
-  function speak(name: string, language: string) {
-    if (!on.current || !available()) return;
+  function fail() {
     stop();
+    on.current = false;
+    setEnabled(false);
+    setStatus("failed");
+  }
+
+  function speak(name: string, language: string) {
+    if (!on.current || current.current || !available()) return;
     try {
       const utterance = new SpeechSynthesisUtterance(name);
       utterance.lang = language;
       const voices = window.speechSynthesis.getVoices();
-      utterance.voice = voices.find((voice) => voice.lang === language && voice.localService)
-        ?? voices.find((voice) => voice.lang === language)
-        ?? voices.find((voice) => voice.lang.split("-")[0] === language.split("-")[0])
-        ?? null;
-      utterance.onend = () => { if (current.current === utterance) current.current = null; };
-      utterance.onerror = () => {
-        if (current.current !== utterance) return;
+      utterance.voice =
+        voices.find((voice) => voice.lang === language && voice.localService) ??
+        voices.find((voice) => voice.lang === language) ??
+        voices.find((voice) => voice.lang.split("-")[0] === language.split("-")[0]) ??
+        null;
+      utterance.onend = () => {
+        if (current.current?.utterance !== utterance) return;
+        window.clearTimeout(current.current.timer);
         current.current = null;
-        setFailed(true);
+        setStatus("idle");
       };
-      current.current = utterance;
+      const playbackFailed = () => {
+        if (current.current?.utterance === utterance) fail();
+      };
+      utterance.onerror = playbackFailed;
+      // Recover if the browser never reports completion. Allow extra time for custom names.
+      const timer = window.setTimeout(playbackFailed, Math.max(8000, name.length * 150));
+      current.current = { utterance, timer };
+      setStatus("speaking");
       window.speechSynthesis.speak(utterance);
     } catch {
-      current.current = null;
-      setFailed(true);
+      fail();
     }
   }
-  return { supported, enabled, failed, toggle, speak };
+  return { supported, enabled, failed: status === "failed", speaking: status === "speaking", toggle, speak };
 }

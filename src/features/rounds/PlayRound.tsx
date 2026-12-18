@@ -78,7 +78,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   }, [locale, t]);
 
   async function draw() {
-    if (!database || writing.current || finished || stale || cancelTarget) return;
+    if (!database || writing.current || voice.speaking || finished || stale || cancelTarget) return;
     const now = performance.now();
     if (failure !== "draw" && now - lastAccepted.current < 400) return;
     lastAccepted.current = now;
@@ -226,7 +226,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
               <Button
                 variant="primary"
                 label={failure === "draw" ? "retryDraw" : "draw"}
-                pending={pending === "draw" ? "drawing" : undefined}
+                pending={pending === "draw" ? "drawing" : voice.speaking ? "callingCard" : undefined}
                 onKeyDown={ignoreKeyRepeat}
                 onClick={(event) => {
                   event.currentTarget.focus({ preventScroll: true });
