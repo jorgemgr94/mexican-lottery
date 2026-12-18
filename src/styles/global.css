@@ -77,3 +77,9 @@ button:disabled { cursor: default; }
 }
 .rosette { isolation: isolate; }
 .rosette::before, .rosette::after, .rosette > span::before, .rosette > span::after { z-index: -1; }
+
+h1, h2, h3 { letter-spacing: -.035em; }
+main { min-width: 0; }
+main > :first-child:has(h1) { margin-bottom: .5rem; }
+details > summary { cursor: pointer; min-height:44px; padding-block:10px; }
+::selection { color:#123d32; background:#ffdc8c; }

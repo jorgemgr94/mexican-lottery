@@ -52,3 +52,11 @@
   .feria .switcher { margin-left:auto; }
 }
 .feria .nav a { min-width:44px; justify-content:center; }
+.header { min-height:76px; }
+.feria .brand { letter-spacing:-.05em; }
+.feria .nav a { text-decoration:none; }
+.feria .nav a[aria-current] { box-shadow:inset 0 -3px var(--action); }
+@media(max-width:700px) {
+ .feria .nav { flex-basis:100%; order:2; justify-content:space-between; }
+ .feria .switcher { order:1; flex:none; }
+}

@@ -25,7 +25,7 @@ export function Navigation() {
       <title>{title}</title>
       <div className="content-frame">
         <a href="#main-content" className="skip-link">{t("skip")}</a>
-        <header className={`${styles.header} ${pathname === "/rounds/play" ? styles.feria : ""}`}>
+        <header className={`${styles.header} ${styles.feria}`}>
           <CollectionLink className={styles.brand} href="/rounds" aria-label={t("app")}>
             <Rosette />
             <span>Lotería</span> <small>4×4</small>

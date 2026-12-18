@@ -60,3 +60,8 @@
 .error, .hint { font: var(--label); overflow-wrap: anywhere; }
 .error { color: var(--danger); }
 .hint { color: var(--muted); }
+
+.primary { background:var(--action); color:#fffdf4; border-color:var(--action); box-shadow:0 3px #7e291b; }
+.button { transition:background-color var(--motion), box-shadow var(--motion); }
+.secondary { background:var(--surface); border-color:var(--line); }
+.input:focus-visible { outline-color:#165e49; }
