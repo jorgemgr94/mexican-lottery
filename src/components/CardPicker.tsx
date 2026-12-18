@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { matchesCard } from "@/domain/cardSearch";
+import { TextInput } from "./Controls";
 import { cardDisplayName } from "@/domain/deckNames";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import styles from "@/features/collection.module.css";
@@ -16,13 +19,15 @@ export function CardPicker({ cards, used, position, current, onChoose, onDismiss
   onDismiss: () => void;
 }) {
   const { t } = useLanguage();
+  const [search, setSearch] = useState("");
   const cell = t("cellPosition", { row: Math.floor(position / 4) + 1, column: position % 4 + 1 });
 
   return (
     <Dialog title={t("chooseCard")} description={t("pickerHelp", { position: cell })}
       languageSelector={<LanguageSwitcher />} onDismiss={onDismiss}>
+      <TextInput label="searchCards" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
       <ul className={styles.picker} aria-label={t("cardLibrary")} role="list">
-        {[...cards.values()].map((card) => {
+        {[...cards.values()].filter((card) => matchesCard(card.number, card.name, search)).map((card) => {
           const numberLabel = t("card", { number: card.number });
           const name = cardDisplayName(card.number, card.name);
           const label = name ? `${numberLabel}, ${name}` : numberLabel;

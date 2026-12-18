@@ -82,10 +82,10 @@ function StorageContent({ children, state, onRetry }: {
   const { ready, t } = useLanguage();
 
   return (
-    <>
+    <div className={styles.boundary}>
       {(!ready || state.phase !== "ready" || state.created) && (
-        <div className="content-frame">
-          <div className={styles.notice}>
+        <div className={`content-frame ${ready && state.phase === "ready" && state.created ? styles.firstUse : ""}`}>
+          <div className={`${styles.notice} ${ready && state.phase === "ready" && state.created ? styles.firstUse : ""}`}>
             {state.phase === "blocked" && <Status error>{t("storageBlocked")}</Status>}
             {state.phase === "unavailable" && (
               <>
@@ -107,6 +107,6 @@ function StorageContent({ children, state, onRetry }: {
         </div>
       )}
       <div hidden={!ready}>{children}</div>
-    </>
+    </div>
   );
 }

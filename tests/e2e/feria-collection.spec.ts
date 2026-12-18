@@ -30,7 +30,7 @@ test("searches the deck by original name after a local rename", async ({ page })
   await page.getByRole("textbox", { name: "Card name" }).fill("Ranita");
   await page.getByRole("button", { name: "Save card", exact: true }).click();
   await page.getByRole("button", { name: "Close", exact: true }).click();
-  await page.getByRole("searchbox", { name: "Find a card by number or name" }).fill("rana");
+  await page.getByRole("searchbox", { name: "Find a card by number or name" }).fill("la rana");
   await expect(page.getByRole("list", { name: "Card library" }).getByRole("button")).toHaveCount(1);
   await page.getByRole("button", { name: "Card 54, Ranita" }).click();
   await page.getByRole("button", { name: "Restore original name" }).click();

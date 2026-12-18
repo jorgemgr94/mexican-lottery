@@ -153,3 +153,12 @@
 .historyTabs { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line); padding-bottom:12px; }
 .historyTabs a { min-height:48px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; padding:0 20px; color:var(--ink); text-decoration:none; font-weight:650; }
 .historyTabs a[aria-current] { background:var(--feria-green); color:#fff7dd; border-color:var(--feria-green); }
+.page:has(.editorWorkspace) { padding-top:12px; gap:10px; }
+.page:has(.editorWorkspace) > .heading { gap:4px; }
+.page:has(.editorWorkspace) h1 { font-size:2rem; }
+.tableEditor { max-width:290px; }
+@media(max-width:800px) {
+ .photoWorkspace .entryTools { grid-row:1; }
+ .photoWorkspace .tableEditor { grid-row:2; }
+ .entryTools .reference { grid-template-columns:35% 1fr; }
+}

@@ -223,7 +223,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
         <h1>{baseline ? t("editTable", { number: baseline.id }) : t("emptyTable")}</h1>
         <p>{t("emptyHint")}</p>
       </div>
-      <div className={styles.editorWorkspace}>
+      <div className={`${styles.editorWorkspace} ${photoOpen ? styles.photoWorkspace : ""}`}>
       <aside className={styles.entryTools}>
       {photoOpen ? (
         <PhotoPrefill hasDraft={filled > 0} onApply={applySuggestion}
@@ -288,7 +288,6 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
       </div>
       </div>
       {baseline && !dirty && <div className={styles.savedNext}>
-        <p>{t("tableSaved")}</p>
         <div className={styles.actions}>
           <CollectionLink className={styles.primaryLink} href="/tables/new">{t("addAnotherTable")}</CollectionLink>
           <CollectionLink className={styles.outlineLink} href="/rounds">{t("readyToPlay")}</CollectionLink>
