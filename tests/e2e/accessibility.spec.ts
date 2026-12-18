@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./empty-collection";
 import { interactiveRound } from "../fixtures/loteria";
 import { comparisonFixture, historyRecords } from "./history-fixtures";
 import { activeFixture, finishedFixture, roundTables, writeRoundFixtures } from "./round-fixtures";

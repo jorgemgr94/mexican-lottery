@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 
 test("fills a table continuously, undoes, switches language and saves explicitly", async ({ page }) => {
   await page.goto("/tables/new");

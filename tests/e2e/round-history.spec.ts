@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 import { readRoundFixtures, finishedFixture, roundTables, writeRoundFixtures } from "./round-fixtures";
 
 test("reopens snapshots and deletes only confirmed round numbers through language changes", async ({ page, context }) => {

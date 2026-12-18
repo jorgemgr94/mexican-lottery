@@ -1,4 +1,5 @@
-import { expect, test, webkit, type Page } from "@playwright/test";
+import { expect, webkit, type Page } from "@playwright/test";
+import { test } from "./empty-collection";
 import { committedLanguage } from "./storage-helpers";
 import { comparisonFixture, historyRecords } from "./history-fixtures";
 import { activeFixture, finishedFixture, readRoundFixtures, roundTables, writeRoundFixtures } from "./round-fixtures";

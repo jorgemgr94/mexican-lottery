@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 import { interactiveRound, reloadRound } from "../fixtures/loteria";
 import { activeFixture, readRoundFixtures, roundTables, writeRoundFixtures } from "./round-fixtures";
 

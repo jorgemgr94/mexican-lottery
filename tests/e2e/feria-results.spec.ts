@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 import { finishedFixture, roundTables, writeRoundFixtures } from "./round-fixtures";
 
 test("shows every shared finisher and original illustrated layouts in the round seven result", async ({ page }) => {

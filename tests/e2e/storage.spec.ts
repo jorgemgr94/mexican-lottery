@@ -32,7 +32,7 @@ test("renders a neutral shell and initializes browser-local data after hydration
         resolve({ cards: cards.result, tables: tables.result, next: counter.result.nextNumber, preferences: preferences.result });
       };
     };
-  }))).toEqual({ cards: 54, tables: 0, next: 1, preferences: 0 });
+  }))).toEqual({ cards: 54, tables: 26, next: 1, preferences: 0 });
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Rounds" })).toBeVisible();

@@ -1,4 +1,5 @@
-import { test, expect } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 import { activeFixture, writeRoundFixtures } from "./round-fixtures";
 import { rankTables } from "../../src/domain/rankTables";
 

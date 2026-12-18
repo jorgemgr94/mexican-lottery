@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./empty-collection";
 import { comparisonFixture, historyRecords } from "./history-fixtures";
 import { finishedFixture, roundTables, writeRoundFixtures } from "./round-fixtures";
 import { committedLanguage } from "./storage-helpers";
@@ -41,7 +42,7 @@ test("keeps both saved results immutable across collection edits, stale tabs and
   isolated.hostname = isolated.hostname === "localhost" ? "127.0.0.1" : "localhost";
   isolated.pathname = "/tables";
   await other.goto(isolated.href);
-  await expect(other.getByText("No saved tables yet.")).toBeVisible();
+  await expect(other.getByText("26 saved tables", { exact: true })).toBeVisible();
   expect(await historyRecords(other)).toEqual({ rounds: [], simulations: [] });
   await page.reload();
   await expect(page.getByRole("button", { name: "View comparison" })).toBeVisible();

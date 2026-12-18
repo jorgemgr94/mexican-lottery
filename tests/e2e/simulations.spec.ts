@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./empty-collection";
 import { committedLanguage } from "./storage-helpers";
 import { finishedFixture, roundTables, writeRoundFixtures } from "./round-fixtures";
 import { layouts } from "../fixtures/loteria";
