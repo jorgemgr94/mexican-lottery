@@ -59,7 +59,7 @@ Ranking is a temporary view and never changes participant identity or storage.
 - SC-002 Laptop and tablet display upright boards at least 160px wide.
 - SC-003 Draw stays at the same position before/after first draw and table scrolling.
 - SC-004 Deterministic A/B round finishes on draw 17, B wins 42 to 8.
-- SC-005 Regression, typecheck, lint and production build pass.
+- SC-005 All regression and release quality checks pass.
 
 ## Assumptions
 

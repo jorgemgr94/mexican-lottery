@@ -8,17 +8,17 @@
 
 ## US1 — Leading boards
 - [X] T003 [US1] Build responsive scrolling, ranked boards and enlargement in src/features/rounds/PlayTables.tsx.
-- [ ] T004 [US1] Verify 27/54 participants, sorting and focus in tests/e2e/feria.spec.ts.
+- [X] T004 [US1] Verify 27/54 participants, sorting and focus in tests/e2e/feria.spec.ts.
 
 ## US2 — Caller
 - [X] T005 [US2] Integrate fixed deck, recent illustrations and full draws in src/features/rounds/PlayRound.tsx.
 - [X] T006 [US2] Apply scoped reusable La Feria tokens and layout in src/features/rounds/LaFeria.module.css.
 
 ## US3 — Recovery
-- [ ] T007 [US3] Verify existing recovery, languages, deterministic winner and history suites in tests/e2e/.
+- [X] T007 [US3] Verify existing recovery, languages, deterministic winner and history suites in tests/e2e/.
 
 ## Validation
-- [ ] T008 Run checks and record bilingual visual evidence in specs/003-la-feria-gameplay/validation.md.
+- [X] T008 Run checks and record bilingual visual evidence in specs/003-la-feria-gameplay/validation.md.
 
 ## Dependencies and strategy
 

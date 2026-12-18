@@ -165,9 +165,9 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
               setCancelTarget({ roundNumber: round.roundNumber, revision: round.revision });
             }} />}
         </header>
-        <section className={feria.deck} aria-label={t("currentCard")}>
+        <section className={feria.deck}>
           <h2>{t("currentCard")}</h2>
-          <div className={feria.current}>
+          <div className={feria.current} role="region" aria-label={t("currentCard")}>
           {lastCard === undefined ? (
             <div className={styles.ready}><Rosette /> <p>{t("drawReady")}</p></div>
           ) : <CardFace {...(faces.get(lastCard) ?? { number: lastCard })} />}

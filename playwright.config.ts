@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3100";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -12,8 +12,8 @@ export default defineConfig({
     { name: "webkit-tablet-portrait", use: { browserName: "webkit", hasTouch: true, isMobile: true, viewport: { width: 768, height: 1024 } } },
   ],
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
+    command: process.env.PLAYWRIGHT_PRODUCTION ? "npx next start --hostname 0.0.0.0 --port 3100" : "npm run dev -- --hostname localhost --port 3100",
     url: baseURL,
-    reuseExistingServer: false,
+    reuseExistingServer: Boolean(process.env.PLAYWRIGHT_REUSE_SERVER),
   },
 });
