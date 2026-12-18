@@ -27,12 +27,12 @@ records an earlier iteration with different colors, ordering and language contro
 
 | Screen | Operator task and interaction |
 | --- | --- |
-| Rounds | Select the 26 starter tables in one action or resume existing play. Keep the primary action visible. |
+| Rounds | Select or deselect by clicking/tapping anywhere on a table card. Show a checked box and green selected surface. Select the 26 starter tables in one action or resume existing play. Keep the primary action visible. |
 | Live board | Keep 3:5 upright tables at least 160 px wide. Fit columns to available space and scroll continuously. Rank by marked count after a saved draw, then table number. Keep the leading tables visible. |
 | Deck | Keep Draw stationary at the right on wide screens. In portrait keep it reachable below the boards. Reserve the card area, show the latest three and offer full chronological history. Start voice off. |
 | Tables and cards | Use continuous card entry with undo. Keep search in the individual-cell drawer and card library. Keep card numbers and illustrations fixed while names remain editable. |
 | Photo entry | Preview locally, analyze explicitly, review uncertain cells, confirm draft replacement and save explicitly. Keep manual entry available after failure. |
-| Simulations | Offer select all for a fixed group within the 54-table limit. Random sampling uses the full pool. Keep progress, cancellation and unsaved results clear. |
+| Simulations | Use the same selectable table cards and offer select all for a fixed group within the 54-table limit. Random sampling uses the full pool. Keep progress, cancellation and unsaved results clear. |
 | History and results | Show every simultaneous finisher and identify the tiebreak winner separately. Preserve illustrated draw order and starting layouts. Confirm the precise deletion scope and keep the two histories separate. |
 
 ## Review a change

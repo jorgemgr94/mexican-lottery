@@ -16,9 +16,14 @@ import { useCardFaces, useCollectionResource } from "../collectionState";
 import collectionStyles from "../collection.module.css";
 import { RoundLoading } from "./RoundLoading";
 import styles from "./Rounds.module.css";
+import setupStyles from "./RoundSetup.module.css";
 
 async function loadSetup(database: LoteriaDatabase) {
-  const [active, tables, cards] = await Promise.all([readActiveRound(database), listTables(database), listCards(database)]);
+  const [active, tables, cards] = await Promise.all([
+    readActiveRound(database),
+    listTables(database),
+    listCards(database),
+  ]);
   return { active, tables, cards };
 }
 
@@ -30,15 +35,25 @@ export function RoundSetup() {
     <main id="main-content" tabIndex={-1} className={`content-frame ${styles.page}`}>
       <div className={styles.heading}>
         <h1>{t("roundsTitle")}</h1>
-        <CollectionLink className={collectionStyles.textLink} href="/rounds/history">{t("historyTitle")}</CollectionLink>
+        <CollectionLink className={collectionStyles.textLink} href="/rounds/history">
+          {t("historyTitle")}
+        </CollectionLink>
       </div>
-      {resource.status === "ready" ? <RoundSelection {...resource.data} reload={retry} />
-        : <RoundLoading error={resource.status === "error"} retry={retry} />}
+      {resource.status === "ready" ? (
+        <RoundSelection {...resource.data} reload={retry} />
+      ) : (
+        <RoundLoading error={resource.status === "error"} retry={retry} />
+      )}
     </main>
   );
 }
 
-function RoundSelection({ active, tables, cards, reload }: Awaited<ReturnType<typeof loadSetup>> & { reload: () => void }) {
+function RoundSelection({
+  active,
+  tables,
+  cards,
+  reload,
+}: Awaited<ReturnType<typeof loadSetup>> & { reload: () => void }) {
   const { t } = useLanguage();
   const router = useRouter();
   const database = useLocalDatabase();
@@ -66,56 +81,107 @@ function RoundSelection({ active, tables, cards, reload }: Awaited<ReturnType<ty
     }
   }
 
-  if (active) return (
-    <section className={styles.panel}>
-      <h2>{t("round", { number: active.roundNumber })}</h2>
-      <p>{t("tablesInPlay", { count: active.participants.length })} · {t("drawn", { count: active.drawn.length })}</p>
-      <div className={styles.actions}>
-        <CollectionLink className={collectionStyles.primaryLink} href="/rounds/play">{t("resumeRound")}</CollectionLink>
-      </div>
-    </section>
-  );
+  if (active)
+    return (
+      <section className={styles.panel}>
+        <h2>{t("round", { number: active.roundNumber })}</h2>
+        <p>
+          {t("tablesInPlay", { count: active.participants.length })} ·{" "}
+          {t("drawn", { count: active.drawn.length })}
+        </p>
+        <div className={styles.actions}>
+          <CollectionLink className={collectionStyles.primaryLink} href="/rounds/play">
+            {t("resumeRound")}
+          </CollectionLink>
+        </div>
+      </section>
+    );
 
-  if (tables.length === 0) return <section className={styles.welcome}>
-    <div className={styles.welcomeCopy}>
-      <p className={styles.eyebrow}>{t("welcomeEyebrow")}</p>
-      <h2>{t("welcomeTitle")}</h2>
-      <p>{t("welcomeHelp")}</p>
-      <p className={styles.muted}>{t("startNeedsTables", { count: missing })}</p>
-      <div className={styles.actions}>
-        <CollectionLink className={collectionStyles.primaryLink} href="/tables/new/photo">{t("photoStart")}</CollectionLink>
-        <CollectionLink className={collectionStyles.outlineLink} href="/tables/new" aria-label={t("addTable")}>{t("pickCards")}</CollectionLink>
-      </div>
-    </div>
-    <div className={styles.fan} aria-hidden="true">{[23, 54, 1].map((number) => <div key={number}><CardIllustration number={number} /></div>)}</div>
-  </section>;
+  if (tables.length === 0)
+    return (
+      <section className={styles.welcome}>
+        <div className={styles.welcomeCopy}>
+          <p className={styles.eyebrow}>{t("welcomeEyebrow")}</p>
+          <h2>{t("welcomeTitle")}</h2>
+          <p>{t("welcomeHelp")}</p>
+          <p className={styles.muted}>{t("startNeedsTables", { count: missing })}</p>
+          <div className={styles.actions}>
+            <CollectionLink className={collectionStyles.primaryLink} href="/tables/new/photo">
+              {t("photoStart")}
+            </CollectionLink>
+            <CollectionLink
+              className={collectionStyles.outlineLink}
+              href="/tables/new"
+              aria-label={t("addTable")}
+            >
+              {t("pickCards")}
+            </CollectionLink>
+          </div>
+        </div>
+        <div className={styles.fan} aria-hidden="true">
+          {[23, 54, 1].map((number) => (
+            <div key={number}>
+              <CardIllustration number={number} />
+            </div>
+          ))}
+        </div>
+      </section>
+    );
 
   return (
     <>
-      <section className={styles.panel}>
-        <p>{missing ? t("startNeedsTables", { count: missing }) : t("selectTablesToPlay")}</p>
+      <section className={setupStyles.toolbar}>
+        <div className={setupStyles.info}>
+          <p>{missing ? t("startNeedsTables", { count: missing }) : t("selectTablesToPlay")}</p>
+          {tables.length > 0 && <Status>{t("selectedRoundTables", { count: selected.size })}</Status>}
+        </div>
         <div className={styles.actions}>
-          {missing > 0 && <CollectionLink className={collectionStyles.primaryLink} href="/tables/new">{t("addTable")}</CollectionLink>}
-          {tables.length >= 2 && <Button disabled={pending} onClick={() => setSelected(new Set(tables.slice(0, 54).map(({ id }) => id)))}>
-            {t("selectAllTables", { count: Math.min(tables.length, 54) })}
-          </Button>}
+          {missing > 0 && (
+            <CollectionLink className={collectionStyles.primaryLink} href="/tables/new">
+              {t("addTable")}
+            </CollectionLink>
+          )}
           {tables.length >= 2 && (
-            <Button variant="primary" label="startRound" pending={pending ? "startingRound" : undefined}
+            <Button
+              disabled={pending}
+              onClick={() => setSelected(new Set(tables.slice(0, 54).map(({ id }) => id)))}
+            >
+              {t("selectAllTables", { count: Math.min(tables.length, 54) })}
+            </Button>
+          )}
+          {tables.length >= 2 && (
+            <Button
+              variant="primary"
+              label="startRound"
+              pending={pending ? "startingRound" : undefined}
               disabled={selected.size < 2 || error === "roundSelectionChanged"}
               disabledReason={selected.size < 2 ? "selectAtLeastTwo" : undefined}
-              onClick={() => void start()} />
+              onClick={() => void start()}
+            />
           )}
         </div>
-        {tables.length > 0 && <Status>{t("selectedRoundTables", { count: selected.size })}</Status>}
         {selected.size === 54 && <Status>{t("selectionLimit")}</Status>}
         {error && <Status error>{t(error)}</Status>}
-        {error === "roundSelectionChanged" && <div className={styles.actions}><Button label="retry" onClick={reload} /></div>}
+        {error === "roundSelectionChanged" && (
+          <div className={styles.actions}>
+            <Button label="retry" onClick={reload} />
+          </div>
+        )}
       </section>
       {tables.length > 0 && (
         <div className={styles.selection}>
-          <TableSelector tables={tables} cards={faces} selection={{
-            selected, limit: 54, onChange: (next) => { if (!starting.current) setSelected(next); },
-          }} />
+          <TableSelector
+            tables={tables}
+            cards={faces}
+            selection={{
+              selected,
+              limit: 54,
+              disabled: pending,
+              onChange: (next) => {
+                if (!starting.current) setSelected(next);
+              },
+            }}
+          />
         </div>
       )}
     </>
