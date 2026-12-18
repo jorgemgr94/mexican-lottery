@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Feria · Lotería 4×4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf4e2;color:#163f35;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--green:#104b3d;--red:#af3723;--white:#fffdf4;--line:#d4c7aa;--gold:#ffd16b;--paper:#fbf4e2;--sp:clamp(11px,1vw,17px);--nav:66px;--head:78px;--bottom:20px;--h:max(568px,calc(100dvh - var(--nav) - var(--head) - var(--bottom)))}h1,h2,p{margin:0}h1,h2,.logo{font-family:Georgia,serif;font-weight:800;letter-spacing:-.043em}button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button{padding:0;background:none;border:0;min-height:44px;min-width:44px}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #1d6dda;outline-offset:3px}.caller button:focus-visible{outline-color:white}img,svg{display:block}img{object-fit:contain}svg{flex-shrink:0}.wrap{width:min(95.6%,1700px);margin:auto}header{border-bottom:1px solid var(--line)}.row,.bar,.logo,.tabs,.between,.lang,.name,.summary,.draw,.status,.label,.counter,.recents,.art,.mid,.topline{display:flex;align-items:center;gap:12px}.between,.bar,.topline{justify-content:space-between}.bar{height:calc(var(--nav) - 1px)}.logo{font-size:31px;text-decoration:none;gap:9px}.tabs{gap:clamp(16px,3.4vw,55px);font-size:15px;font-weight:620}.tabs span{line-height:44px}.tabs span:first-child{color:#b13722;box-shadow:inset 0 -3px}.lang{font-size:14px;font-weight:700;gap:7px;min-width:74px;justify-content:center}.lang:hover{border-radius:9px;background:#efdfc0}.topline{height:var(--head)}h1{font-size:34px}.status{color:#185440;background:#deebd9;border-radius:30px;padding:6px 12px;font-size:14px;font-weight:660;gap:7px}.status:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}.exit{color:#a03622;font-weight:650;font-size:14px}.exit:hover{text-decoration:underline}.layout{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(290px,26vw,394px);gap:clamp(16px,1.7vw,28px);height:var(--h);margin-bottom:var(--bottom)}.board{display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid #cebea0;border-radius:12px;padding:8px;box-shadow:0 3px 0 #e7d9b9;text-align:left;min-height:0;min-width:0}.board:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 3px 0 #dfd1ad}.summary{width:100%;justify-content:space-between;padding:1px 2px 0;gap:3px;height:25px}.summary strong{font:700 clamp(16px,1.35vw,22px)/1 Georgia;letter-spacing:-.04em}.counter{gap:2px;color:#245846;font-variant-numeric:tabular-nums;font-size:14px;font-weight:750;letter-spacing:-.03em}.counter span{color:#5f7264;font-weight:550;font-size:13px}.summary strong,.counter{white-space:nowrap}.table{flex:1;display:grid;width:100%;min-height:0;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3px}.cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;background:#f2e8ce;border-radius:3px;overflow:hidden}.cell img{position:absolute;width:100%;height:100%;object-fit:contain}.hit:before{content:"";position:absolute;inset:0;background:#144c3d88;border:1px solid #205140;border-radius:3px;z-index:1}.hit i{position:relative;width:clamp(19px,1.7vw,26px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:white;background:#10513e;border:1.5px solid #fff9dd;box-shadow:0 1px 3px #0005;z-index:2}.hit svg{width:82%;height:82%}.cell.new:before{border:2px solid #f4b02d;background:#6743082b}.new i{background:#ffd76e;color:#153e32;border-color:#163e34}.caller{isolation:isolate;position:relative;background:#114c3e;color:#fff7dd;min-height:0;padding:18px clamp(15px,1.7vw,32px);border-radius:20px;display:grid;grid-template-rows:25px minmax(0,1fr) 82px 60px 150px;box-shadow:0 4px #0b3129;overflow:hidden}.caller:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-conic-gradient(at 50% 30%,#fcf3d30a 0deg 8deg,transparent 8deg 16deg);mask-image:radial-gradient(ellipse 77% 48% at 50% 30%,#000,transparent)}.label{font-size:12px;letter-spacing:1.7px;font-weight:750;color:#ffda81;justify-content:center;text-transform:uppercase}.label span{font-size:21px}.art{justify-content:center;position:relative;margin:13px 0 8px}.art img,.back{position:absolute;height:100%;width:auto;max-width:96%;border-radius:7px;border:5px solid #fff7d8;box-shadow:0 6px 15px #071d1777;transform:rotate(-3deg)}.back{display:grid;place-items:center;aspect-ratio:0.57;background:repeating-linear-gradient(45deg,#983c2c 0 4px,#ae452d 4px 8px);outline:2px solid #ffdb7c;outline-offset:-12px}.mid{flex-direction:column;gap:5px;justify-content:center;padding-bottom:7px}.name{justify-content:center;gap:10px}.name b{color:var(--green);background:#fff4d5;padding:5px 8px;border-radius:8px;font-size:20px;line-height:1}.name h2{font-size:clamp(26px,2.4vw,36px);white-space:nowrap}.name.long h2{font-size:clamp(21px,1.85vw,28px)}.mid p{font-size:15px;color:#f1edd9;font-weight:520}.draw{background:var(--gold);color:#12372e;font-weight:750;font-size:20px;border-radius:13px;justify-content:center;box-shadow:0 4px #c98630;width:100%}.draw:hover{background:#ffda83}.draw:active{transform:translateY(2px);box-shadow:0 2px #c98630}.history{border-top:1px solid #ffffff45;margin-top:22px;display:grid;grid-template-rows:44px 1fr;min-height:0}.history .between{font-size:15px;font-weight:680}.all{display:flex;align-items:center;gap:5px;color:#ffdd90;font-weight:650;font-size:14px}.all:hover{text-decoration:underline}.recents{justify-content:space-evenly;gap:10px}.recent{position:relative;display:grid;justify-items:center;padding:1px;min-width:51px}.recent img{height:77px;border:2px solid #fff4cf;border-radius:4px;box-shadow:0 3px 5px #09221b88}.recent b{position:absolute;bottom:2px;right:-9px;min-width:23px;padding:3px 4px;background:#fff3cf;font-size:14px;line-height:1;color:#183e34;border-radius:6px;box-shadow:0 0 0 1.5px #104b3d}.recent:last-child b{background:var(--gold)}.empty{color:#e5e7d0;font-size:14px}.spacer{flex:1}dialog{border:0;background:#fff9e9;color:var(--green);border-radius:20px;max-height:94dvh;max-width:94vw;padding:22px;width:710px}dialog::backdrop{background:#0b261fde;backdrop-filter:blur(4px)}dialog h2{font-size:27px}.close{border:1px solid var(--line);border-radius:10px;font-size:24px}.detail{display:flex;flex-direction:column;align-items:center;margin:14px auto 0}.detail .table{flex:none;aspect-ratio:.666;width:min(55dvh,78vw);gap:6px}.detail .hit i{width:40%}.detail .cell small{position:absolute;bottom:3px;left:3px;background:var(--white);border-radius:4px;padding:2px 4px;font-size:13px;z-index:3;font-weight:730}.decklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:14px 8px;padding:0;list-style:none;align-items:start}.decklist li{display:grid;gap:5px;justify-items:center;text-align:center;font-size:13px}.decklist img{height:104px}.decklist b{font-size:14px}.message{margin:18px 0;line-height:1.5}.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px;min-height:46px;background:var(--green);border-radius:10px;color:#fff8dd;font-weight:650}.alt{background:none;color:#923120}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.topline{pointer-events:none}.topline button{pointer-events:auto;z-index:1}
+@media(max-width:1170px){.layout{grid-template-columns:minmax(0,1fr) 27vw;gap:14px}.board{padding:6px;gap:6px}.summary{padding:0;height:22px}.table{gap:2px}.counter,.counter span{font-size:12px}.wrap{width:96%}.caller{padding-inline:15px}.history .between{font-size:14px}.name.long h2{font-size:20px}.name b{font-size:17px}.summary strong{font-size:16px}h1{font-size:28px}.status{font-size:12px}.logo{font-size:28px}.topline .row{gap:8px}}
+@media(min-width:901px) and (max-width:1080px){.status{display:none}.summary strong{font-size:15px}.board{padding:5px}.history .between{gap:4px}.mid p{font-size:14px}.caller{grid-template-rows:25px minmax(0,1fr) 78px 58px 147px}.tabs{gap:26px}.name{gap:7px}.name.long h2{font-size:19px}}
+@media(min-width:901px) and (min-height:850px){.caller{grid-template-rows:30px minmax(0,1fr) 95px 66px 180px}.recent img{height:99px}.board{padding:9px}.summary{height:29px}.wrap{max-width:1660px}}
+@media(max-width:900px){body{--nav:64px;--head:70px;--bottom:18px;--h:max(745px,calc(100dvh - 152px))}.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(268px,27vh,300px);gap:16px}.status{display:none}.tabs{gap:16px;font-size:14px}.lang{min-width:55px}.logo{font-size:25px;gap:4px}.logo svg{width:33px}.caller{grid-template-columns:35% 1fr;grid-template-rows:1fr 56px 128px;column-gap:15px;padding:14px 28px 14px 16px}.caller:before{background:repeating-conic-gradient(at 19% 50%,#fcf3d30a 0deg 8deg,transparent 8deg 16deg);mask-image:radial-gradient(ellipse 38% 88% at 19% 50%,#000,transparent)}.art{grid-column:1;grid-row:1/4;margin:15px 0}.mid,.draw,.history{grid-column:2}.label{display:none}.name h2{font-size:30px}.name.long h2{font-size:25px}.name b{font-size:19px}.mid{padding:0 0 10px}.history{margin-top:14px}.recent img{height:66px}.summary strong{font-size:16px}.history .between{font-size:16px}.recents{justify-content:center;gap:45px}.caller .mid p{font-size:14px}.board{padding:6px}.table{gap:3px}.detail .table{max-height:71dvh;width:min(47dvh,75vw)}}
+@media(max-width:710px){.tabs{display:none}.layout{height:max(480px,calc(100dvh - 152px));grid-template-rows:250px 1fr}.caller{grid-row:1;grid-template-columns:30% 1fr;padding:12px;grid-template-rows:74px 50px 120px;gap:4px 10px}.art{margin:0}.art img,.back{height:auto;max-height:100%}.back{width:90%}.name h2{font-size:22px}.name.long h2{font-size:16px}.mid p,.all,.history .between{font-size:12px}.draw{font-size:17px}.recents{gap:14px}.recent img{height:53px}.recent b{right:-2px;font-size:12px}.summary strong{font-size:17px}}
+@media(min-width:901px) and (max-height:732px){body{--nav:56px;--head:60px;--bottom:14px;--h:max(487px,calc(100dvh - 130px))}.caller{grid-template-rows:22px minmax(0,1fr) 72px 54px 130px;padding-block:12px}.history{margin-top:14px}.recent img{height:66px}.name h2{font-size:28px}.name.long h2{font-size:20px}.board{gap:5px;padding:6px}.summary{height:21px}.summary strong{font-size:16px}}
+@media(min-width:901px) and (max-width:1169px) and (min-height:821px){.layout{grid-template-columns:1fr 26vw}.table{gap:3px}.board{padding:6px}}
+@media(min-width:711px) and (max-width:900px) and (max-height:910px){body{--nav:54px;--head:56px;--bottom:16px;--h:max(622px,calc(100dvh - 126px))}.layout{grid-template-rows:1fr 244px;gap:10px}.caller{grid-template-rows:57px 48px 115px;padding-block:12px}.mid{gap:2px;padding-bottom:5px}.name h2{font-size:23px}.history{margin-top:9px}.recent img{height:55px}.table{gap:2px}.board{gap:4px;padding:4px}}
+
+.left{min-height:0;min-width:0;display:grid;grid-template-rows:var(--head) minmax(0,1fr);margin-top:calc(-1 * var(--head))}
+.ranking{display:flex;align-items:center;justify-content:flex-end;gap:14px;color:#405c50;font-size:14px;font-weight:560;padding-right:4px}
+.ranking strong{font-size:15px;color:var(--green);border-right:1px solid #cabd9f;padding-right:14px}
+.sort{display:flex;align-items:center;gap:7px}
+.matrix{--min:160px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min)),1fr));grid-auto-rows:max-content;align-content:start;justify-items:center;gap:var(--sp);overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable;scroll-padding-block:6px;padding:2px 9px 5px 2px;margin:-2px 0 -4px -2px;min-height:0;scrollbar-width:auto}
+.matrix::-webkit-scrollbar{width:7px}.matrix::-webkit-scrollbar-thumb:hover{background:#245846}.matrix::-webkit-scrollbar-track{background:#eae1ca;border-radius:9px}.matrix::-webkit-scrollbar-thumb{background:#74907d;border-radius:9px}
+.matrix:focus-visible{outline:2px solid #1d6dda;outline-offset:2px}
+.board{min-width:0;width:100%;max-width:194px;aspect-ratio:0.6;align-self:start;position:relative;overflow:hidden}
+.board:focus-visible{outline-offset:-3px}
+.board .summary{flex-shrink:0}
+.board .table{height:0}
+@media(min-width:901px) and (max-width:1170px){.matrix{--sp:10px;padding-right:6px}.ranking{gap:10px}.ranking strong{padding-right:10px}.board{padding:7px;gap:7px}.summary strong{font-size:17px}.summary .counter{font-size:14px}.summary .counter span{font-size:13px}}
+@media(min-width:711px) and (max-width:900px){.ranking{justify-content:center;padding-left:36px;font-size:13px;gap:10px}.ranking strong{font-size:14px;padding-right:10px}.matrix{--sp:10px}.caller{grid-template-rows:minmax(0,1fr) 54px 120px}.history{margin-top:11px}.name h2{font-size:27px}.mid{padding-bottom:7px}}
+@media(min-width:711px) and (max-width:900px) and (max-height:910px){.caller{grid-template-rows:57px 48px 115px}.name h2{font-size:23px}}
+@media(max-width:710px){.left{grid-template-rows:44px minmax(0,1fr);margin:0}.ranking{justify-content:space-between;font-size:12px;gap:6px}.ranking strong{font-size:13px;border:0;padding:0}.matrix{--sp:10px}.layout{gap:12px}.caller{grid-template-rows:70px 48px 100px}.history{margin-top:6px}.matrix{padding-right:5px}}
+@media(min-width:711px) and (max-width:900px){.board{max-width:170px}.layout{gap:13px}.matrix{padding-right:10px}}
+@media(min-width:901px) and (max-width:1170px){.matrix{padding-right:5px}}
+@media(min-width:1171px){.matrix{row-gap:clamp(16px,1.28vw,20px)}}
+</style>
+</head><body>
+<header><div class="wrap bar"><a href="index.html" class="logo"></a><div class="tabs"></div><button class="lang"></button></div></header>
+<main class="wrap">
+<div class="topline"><div class="row"><h1></h1><div class="status"></div></div><button class="exit"></button></div>
+<div class="layout">
+<section class="left"><div class="ranking"><strong></strong><span class="sort"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h7m-7 5h5m-5 5h3M5 3v14m-3-3 3 3 3-3"/></svg><span></span></span></div><div class="matrix" role="region" tabindex="0"></div></section>
+<aside class="caller"><div class="label"></div><div class="art"></div><div class="mid"><div class="name"></div><p></p></div><button class="draw"></button><section class="history"><div class="between"><strong></strong><button class="all"></button></div><div class="recents"></div></section><div class="sr" role="status"></div></aside>
+</div>
+</main>
+<dialog><div class="between"><h2 id="heading"></h2><button class="close">×</button></div><div id="content"></div></dialog>
+<script>
+const icons={cards:'M7 5h12v16H7z M4 17L2 3l12-1 M11 10h4m-2-2v4',camera:'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',play:'M6 3l14 9-14 9z',stats:'M4 20V10m8 10V4m8 16V7',history:'M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v6l4 2',arrow:'M3 12h18m-7-7 7 7-7 7',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',down:'M6 9l6 6 6-6',undo:'M3 10h11a5 5 0 1 1 0 10H8M8 5l-5 5 5 5'};
+const icon=(n,w=21)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>';
+const names=[
+  "El Gallo", "El Diablito", "La Dama", "El Catrín", "El Paraguas", "La Sirena",
+  "La Escalera", "La Botella", "El Barril", "El Árbol", "El Melón", "El Valiente",
+  "El Gorrito", "La Muerte", "La Pera", "La Bandera", "El Bandolón", "El Violoncello",
+  "La Garza", "El Pájaro", "La Mano", "La Bota", "La Luna", "El Cotorro",
+  "El Borracho", "El Negrito", "El Corazón", "La Sandía", "El Tambor", "El Camarón",
+  "Las Jaras", "El Músico", "La Araña", "El Soldado", "La Estrella", "El Cazo",
+  "El Mundo", "El Apache", "El Nopal", "El Alacrán", "La Rosa", "La Calavera",
+  "La Campana", "El Cantarito", "El Venado", "El Sol", "La Corona", "La Chalupa",
+  "El Pino", "El Pescado", "La Palma", "La Maceta", "El Arpa", "La Rana",
+];
+const qp=new URLSearchParams(location.search),$=s=>document.querySelector(s),dialog=$('dialog'),t=(en,mx)=>es?mx:en;
+let es=qp.get('lang')!=='en',draws=qp.has('ready')?0:19,accepted=-1000;
+const {tables,order,last,win}={"tables": [[1, 42, 6, 16, 23, 35, 54, 28, 39, 47, 46, 3, 27, 20, 45, 14], [5, 21, 7, 27, 41, 48, 1, 23, 17, 2, 22, 54, 46, 30, 10, 36], [35, 12, 8, 18, 20, 28, 2, 44, 32, 24, 50, 49, 39, 51, 54, 48], [28, 1, 48, 54, 23, 30, 50, 14, 43, 3, 27, 49, 42, 11, 17, 9], [6, 43, 20, 31, 45, 18, 5, 24, 28, 41, 23, 3, 35, 2, 49, 15], [3, 29, 22, 16, 17, 11, 4, 49, 44, 31, 37, 14, 45, 2, 43, 36], [47, 33, 7, 42, 54, 44, 50, 39, 48, 19, 3, 9, 51, 36, 43, 14], [52, 13, 3, 27, 38, 40, 49, 45, 11, 47, 15, 46, 44, 31, 43, 33], [43, 28, 14, 22, 24, 42, 27, 10, 33, 44, 39, 9, 40, 21, 53, 54], [30, 53, 10, 36, 22, 21, 20, 33, 4, 41, 49, 50, 13, 40, 1, 47], [14, 10, 13, 41, 45, 38, 53, 9, 20, 32, 29, 54, 2, 44, 26, 25], [7, 1, 9, 40, 10, 23, 16, 26, 6, 4, 54, 44, 45, 29, 46, 41], [18, 7, 20, 36, 28, 42, 24, 29, 2, 12, 49, 39, 40, 31, 19, 27], [22, 2, 37, 36, 6, 48, 50, 35, 16, 34, 46, 19, 33, 31, 32, 54], [51, 31, 49, 6, 30, 8, 19, 16, 2, 4, 17, 36, 54, 14, 11, 43], [52, 25, 17, 13, 48, 53, 38, 39, 22, 9, 19, 24, 34, 15, 45, 44], [45, 43, 31, 38, 14, 25, 36, 32, 23, 42, 33, 15, 4, 39, 53, 10], [28, 19, 43, 11, 10, 21, 8, 40, 7, 14, 29, 33, 36, 13, 20, 2], [42, 25, 41, 45, 32, 3, 27, 6, 50, 7, 52, 39, 30, 26, 48, 36], [51, 25, 52, 13, 35, 46, 31, 10, 48, 34, 24, 11, 6, 7, 26, 47], [17, 30, 32, 52, 27, 5, 22, 36, 54, 4, 39, 11, 7, 15, 41, 53], [2, 29, 27, 51, 11, 23, 14, 40, 24, 25, 43, 39, 34, 37, 49, 54], [35, 31, 44, 13, 17, 11, 25, 50, 3, 15, 36, 12, 34, 24, 46, 6], [21, 35, 7, 6, 37, 26, 38, 14, 25, 20, 41, 28, 13, 5, 33, 23], [38, 45, 6, 23, 26, 37, 52, 39, 48, 16, 20, 11, 9, 40, 2, 17], [9, 19, 29, 12, 8, 37, 44, 28, 38, 26, 14, 20, 47, 3, 46, 10], [5, 26, 37, 48, 49, 36, 4, 15, 29, 22, 39, 24, 3, 46, 20, 2]], "order": [16, 3, 5, 6, 2, 27, 45, 47, 21, 30, 35, 10, 15, 32, 20, 28, 54, 42, 1, 49, 50, 14, 51, 26, 31, 8, 37, 23, 12, 39, 18, 4, 17, 48, 53, 34, 13, 33, 7, 11, 25, 40, 46, 22, 19, 24, 36, 9, 52, 38, 29, 41, 43, 44], "last": 43, "win": 1};
+const pic=n=>'<img src="cards/'+String(n).padStart(2,'0')+'.webp" alt="'+names[n-1]+'">';
+const range=(start,len)=>Array.from({length:len},(_,i)=>start+i);
+const flower='<svg width="39" height="39" viewBox="-23 -23 46 46">'+range(0,10).map(i=>'<ellipse rx="4.7" ry="10" cy="-12" fill="#c4442c" transform="rotate('+(i*36)+')"/>').join('')+'<circle r="7" fill="#f3ba46"/><circle r="3" fill="#124f43"/></svg>';
+function cells(a,zoom=false){return '<span class="table">'+a.map(n=>'<span class="cell'+(marked(n)?' hit':'')+(order[draws-1]===n?' new':'')+'">'+pic(n)+(marked(n)?'<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></i>':'')+(zoom?'<small>'+n+'</small>':'')+'</span>').join('')+'</span>'}
+const marked=n=>order.indexOf(n)<draws;
+const tableName=i=>t('Table ','Tabla ')+(i+1);
+
+const matrix=$('.matrix');
+const boards=tables.map((cards,id)=>{
+  const node=document.createElement('button');
+  node.className='board';
+  node.dataset.id=id;
+  node.innerHTML='<span class="summary"><strong></strong><span class="counter"><b></b><span>/16</span></span></span>'+cells(cards);
+  return {node,cards,id,score:0};
+});
+function rankTables(returnToTop){
+  const offset=matrix.scrollTop;
+  for(const board of boards){
+    const {cards,id,node}=board;
+    board.score=cards.filter(marked).length;
+    node.querySelector('strong').textContent=tableName(id);
+    node.querySelector('.counter b').textContent=board.score;
+    node.setAttribute('aria-label',tableName(id)+', '+board.score+t(' of 16 marked. Enlarge',' de 16 marcadas. Ampliar'));
+    const grid=node.querySelector('.table');
+    if(draws===0 || cards.includes(order[draws-1]) || grid.querySelector('.new')){
+      grid.outerHTML=cells(cards);
+    }
+  }
+  const ranked=boards.slice().sort((a,b)=>b.score-a.score||a.id-b.id);
+  matrix.replaceChildren(...ranked.map(item=>item.node));
+  matrix.scrollTop=returnToTop?0:offset;
+  $('.sr').textContent+='. '+tableName(ranked[0].id)+', '+ranked[0].score+t(' of 16 marked',' de 16 marcadas');
+}
+function display(returnToTop=true){
+let n=order[draws-1],word=n?names[n-1]:t('Ready to play','Todo listo');
+$('.art').innerHTML=n?pic(n):'<div class="back">'+flower+'</div>';
+$('.name').className='name'+(word.length>10?' long':'');
+$('.name').innerHTML=(n?'<b>'+n+'</b>':'')+'<h2>'+word+'</h2>';
+$('.mid p').textContent=t(draws+' drawn · '+(54-draws)+' left','Han salido '+draws+' · Quedan '+(54-draws));
+$('.draw').innerHTML=icon('cards',24)+(draws===last?t('View result','Ver resultado'):t('Draw card','Sacar carta'));
+$('.history strong').textContent=t('Recent draws','Últimas cartas');
+$('.all').innerHTML=t('View all','Ver todas')+icon('arrow',17);
+$('.all').disabled=!draws;$('.all').style.visibility=draws?'visible':'hidden';
+$('.recents').innerHTML=draws?order.slice(Math.max(0,draws-3),draws).map(x=>'<span class="recent" title="'+names[x-1]+'">'+pic(x)+'<b>'+x+'</b></span>').join(''):'<p class="empty">'+t('No cards drawn yet','Aún no ha salido ninguna carta')+'</p>';
+$('.sr').textContent=word+' · '+$('.mid p').textContent;
+$('.status').textContent=draws===last?t('Complete','Terminada'):t('In play','En curso');rankTables(returnToTop);
+}
+function render(){
+document.documentElement.lang=es?'es-MX':'en-US';
+$('.logo').innerHTML=flower+' Lotería';$('.logo').title=t('Design review','Ver propuestas');
+$('.tabs').innerHTML=(es?['Jugar','Tablas','Cartas','Simular','Historial']:['Play','Tables','Cards','Simulate','History']).map(s=>'<span>'+s+'</span>').join('');
+$('.lang').innerHTML=icon('globe',18)+(es?'ES':'EN')+icon('down',16);$('.lang').setAttribute('aria-label',t('Cambiar a español','Switch to English'));
+$('h1').textContent=t('Round 12','Partida 12');$('.exit').textContent=t('Cancel round','Cancelar partida');
+$('.ranking strong').textContent=tables.length+t(' tables',' tablas');
+$('.sort span').textContent=t('Most marks first','Más marcas primero');
+matrix.setAttribute('aria-label',t('Tables by marked cards','Tablas por número de cartas marcadas'));
+$('.label').innerHTML='<span>✦</span>'+t('Current card','Carta actual')+'<span>✦</span>';
+$('.close').setAttribute('aria-label',t('Close','Cerrar'));dialog.setAttribute('aria-labelledby','heading');display(false)
+}
+function open(title,content){$('#heading').textContent=title;$('#content').innerHTML=content;dialog.showModal();dialog.scrollTop=0}
+function result(){open(t('Table ','Tabla ')+win+t(' wins',' gana'),'<p class="message">'+t('Demo complete after '+last+' draws.','Fin de la demostración tras '+last+' cartas.')+'</p><button class="action" data-reset>'+t('Restart preview','Reiniciar vista previa')+'</button>')}
+$('.lang').onclick=()=>{es=!es;render()};
+
+$('.matrix').onclick=e=>{const b=e.target.closest('button');if(b){let i=Number(b.dataset.id);open(tableName(i)+' · '+tables[i].filter(marked).length+'/16','<div class="detail">'+cells(tables[i],true)+'</div>')}};
+$('.all').onclick=()=>open(t('Draw order','Orden de salida')+' · '+draws,'<ol class="decklist">'+order.slice(0,draws).map((n,i)=>'<li><span>'+t('Draw ','Salida ')+(i+1)+'</span>'+pic(n)+'<b>'+n+' · '+names[n-1]+'</b></li>').join('')+'</ol>');
+$('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target.matches('[data-keep]'))dialog.close();if(e.target.matches('[data-reset]')){draws=0;dialog.close();display()}};
+$('.exit').onclick=()=>open(t('Cancel this sample round?','¿Cancelar esta partida de ejemplo?'),'<p class="message">'+t('This resets the preview. Your saved rounds are unaffected.','Se reiniciará la vista previa. Tus partidas guardadas se conservan.')+'</p><div class="row"><button class="action" data-keep>'+t('Keep playing','Seguir jugando')+'</button><button class="action alt" data-reset>'+t('Cancel round','Cancelar partida')+'</button></div>');
+$('.draw').onkeydown=e=>{if(e.repeat&&[' ','Enter'].includes(e.key))e.preventDefault()};
+$('.draw').onclick=()=>{if(draws===last)return result();let ts=performance.now();if(ts-accepted<400)return;accepted=ts;draws++;display();if(draws===last)result()};
+render()
+</script></body></html>
