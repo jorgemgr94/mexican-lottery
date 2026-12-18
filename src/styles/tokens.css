@@ -45,3 +45,10 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0ms; }
 }
+
+:root {
+  --feria-paper: #fbf4e2;
+  --feria-ink: #163f35;
+  --feria-green: #114c3e;
+  --feria-gold: #ffd16b;
+}

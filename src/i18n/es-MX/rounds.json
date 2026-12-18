@@ -57,5 +57,8 @@
   "roundSnapshotCount": {
     "one": "{count} diseño de tabla",
     "other": "{count} diseños de tablas"
-  }
+  },
+  "mostMarksFirst": "Más marcas primero",
+  "rankedTables": "Tablas por número de cartas marcadas",
+  "enlargeTable": "Ampliar tabla {number}"
 }

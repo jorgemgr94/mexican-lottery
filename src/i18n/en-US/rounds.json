@@ -57,5 +57,8 @@
   "roundSnapshotCount": {
     "one": "{count} table layout",
     "other": "{count} table layouts"
-  }
+  },
+  "mostMarksFirst": "Most marks first",
+  "rankedTables": "Tables by marked cards",
+  "enlargeTable": "Enlarge table {number}"
 }

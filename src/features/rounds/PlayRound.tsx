@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { CardFace, Rosette } from "@/components/CardFace";
+import { CardFace, CardIllustration, Rosette } from "@/components/CardFace";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
@@ -18,8 +18,10 @@ import type { ActiveRoundRecord, CardRecord, LoteriaDatabase, RoundRecord } from
 import { useCardFaces, useCollectionResource } from "../collectionState";
 import collectionStyles from "../collection.module.css";
 import { RoundLoading } from "./RoundLoading";
-import { DrawSequence, RoundSummary, RoundTables } from "./RoundSummary";
+import { RoundSummary } from "./RoundSummary";
 import styles from "./Rounds.module.css";
+import feria from "./LaFeria.module.css";
+import { PlayTables } from "./PlayTables";
 
 async function loadPlay(database: LoteriaDatabase) {
   const [active, cards] = await Promise.all([readActiveRound(database), listCards(database)]);
@@ -146,12 +148,12 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className={`content-frame ${styles.page}`}>
+    <main id="main-content" tabIndex={-1} className={`content-frame ${feria.page}`}>
       <div className={styles.heading}>
         <CollectionLink className={collectionStyles.textLink} href="/rounds">{t("backToRounds")}</CollectionLink>
         <CollectionLink className={collectionStyles.textLink} href="/rounds/history">{t("historyTitle")}</CollectionLink>
       </div>
-      <div className={styles.round}>
+      <div className={feria.round}>
         <header className={styles.heading}>
           <div>
             <h1>{t("round", { number: shown.roundNumber })}</h1>
@@ -163,11 +165,13 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
               setCancelTarget({ roundNumber: round.roundNumber, revision: round.revision });
             }} />}
         </header>
-        <section className={styles.deck} aria-label={t("currentCard")}>
+        <section className={feria.deck} aria-label={t("currentCard")}>
           <h2>{t("currentCard")}</h2>
+          <div className={feria.current}>
           {lastCard === undefined ? (
             <div className={styles.ready}><Rosette /> <p>{t("drawReady")}</p></div>
           ) : <CardFace {...(faces.get(lastCard) ?? { number: lastCard })} />}
+          </div>
           <p className={styles.counts}>
             <span>{t("drawn", { count: shown.drawn.length })}</span>
             <span>{t("remaining", { count: deckSize - shown.drawn.length })}</span>
@@ -190,13 +194,11 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
           <span role="status" className="visually-hidden">
             {announcement && <span lang={announcement.locale}>{announcement.message}</span>}
           </span>
-        </section>
-        <RoundTables participants={shown.participants} drawn={shown.drawn} cards={faces} />
-        <section className={`${styles.panel} ${styles.recent}`}>
+        <section className={feria.recent}>
           <div className={styles.stack}>
             <h2>{t("recentDraws")}</h2>
             {shown.drawn.length
-              ? <DrawSequence numbers={shown.drawn.slice(-3)} label={t("recentDraws")} />
+              ? <IllustratedDraws numbers={shown.drawn.slice(-3)} label={t("recentDraws")} />
               : <p className={styles.muted}>{t("noRecentDraws")}</p>}
           </div>
           {shown.drawn.length > 0 && (
@@ -205,10 +207,12 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
             </Button>
           )}
         </section>
+        </section>
+        <PlayTables participants={shown.participants} drawn={shown.drawn} cards={faces} />
       </div>
       {prompt === "draws" && (
         <Dialog title={t("orderedDraws")} languageSelector={<LanguageSwitcher />} onDismiss={() => setPrompt(null)}>
-          <DrawSequence label={t("orderedDraws")} numbers={shown.drawn} />
+          <IllustratedDraws numbers={shown.drawn} />
         </Dialog>
       )}
       {prompt === "result" && finished && (
@@ -231,4 +235,14 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
       )}
     </main>
   );
+}
+
+function IllustratedDraws({ numbers, label }: { numbers: readonly number[]; label?: string }) {
+  const { t } = useLanguage();
+  return <ol className={feria.draws} aria-label={label ?? t("orderedDraws")}>
+    {numbers.map((number) => <li key={number}>
+      <CardIllustration number={number} compact />
+      <span aria-label={t("card", { number })}>{number}</span>
+    </li>)}
+  </ol>;
 }

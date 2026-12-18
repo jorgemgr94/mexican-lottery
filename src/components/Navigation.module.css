@@ -38,3 +38,17 @@
   .switcher { flex: 1 1 auto; }
   .nav { flex: 0 1 auto; }
 }
+
+.feria { --ink:var(--feria-ink); --action:#a73822; --muted:#496054; border-bottom:1px solid #d4c7aa; }
+.feria .brand { color:var(--feria-ink); }
+.feria .nav { justify-content:center; order:0; gap:clamp(12px,2vw,32px); }
+.feria .switcher { order:1; }
+.feria .nav a { font-size:.875rem; }
+@media(max-width:900px) {
+  .feria { gap:8px; }
+  .feria .brand { font-size:1.5rem; }
+  .feria .brand small { display:none; }
+  .feria .nav { gap:12px; }
+  .feria .switcher { margin-left:auto; }
+}
+.feria .nav a { min-width:44px; justify-content:center; }
