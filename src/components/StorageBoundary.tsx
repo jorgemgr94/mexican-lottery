@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
 import { installStarterTables } from "@/storage/starterTables";
@@ -48,7 +49,10 @@ export function StorageBoundary({ children }: { children: ReactNode }) {
         }
         connection = database;
         await installStarterTables(database);
-        if (!active) { database.close(); return; }
+        if (!active) {
+          database.close();
+          return;
+        }
         setState({ phase: "ready", database, created });
       } catch (cause) {
         connection?.close();
@@ -72,24 +76,33 @@ export function StorageBoundary({ children }: { children: ReactNode }) {
   return (
     <DatabaseContext.Provider value={database}>
       <LanguageProvider database={database} opening={state.phase === "opening"}>
-        <StorageContent state={state} onRetry={retryConnection}>{children}</StorageContent>
+        <StorageContent state={state} onRetry={retryConnection}>
+          {children}
+        </StorageContent>
       </LanguageProvider>
     </DatabaseContext.Provider>
   );
 }
 
-function StorageContent({ children, state, onRetry }: {
+function StorageContent({
+  children,
+  state,
+  onRetry,
+}: {
   children: ReactNode;
   state: StorageState;
   onRetry: () => void;
 }) {
   const { ready, t } = useLanguage();
+  const pathname = usePathname();
+  const inRounds = pathname === "/" || pathname === "/rounds" || pathname.startsWith("/rounds/");
+  const showFirstUse = ready && state.phase === "ready" && state.created && !inRounds;
 
   return (
     <div className={styles.boundary}>
-      {(!ready || state.phase !== "ready" || state.created) && (
-        <div className={`content-frame ${ready && state.phase === "ready" && state.created ? styles.firstUse : ""}`}>
-          <div className={`${styles.notice} ${ready && state.phase === "ready" && state.created ? styles.firstUse : ""}`}>
+      {(!ready || state.phase !== "ready" || showFirstUse) && (
+        <div className={`content-frame ${showFirstUse ? styles.firstUse : ""}`}>
+          <div className={`${styles.notice} ${showFirstUse ? styles.firstUse : ""}`}>
             {state.phase === "blocked" && <Status error>{t("storageBlocked")}</Status>}
             {state.phase === "unavailable" && (
               <>
@@ -106,7 +119,7 @@ function StorageContent({ children, state, onRetry }: {
             {(state.phase === "opening" || (!ready && state.phase === "ready")) && (
               <Status>{t("storageOpening")}</Status>
             )}
-            {ready && state.phase === "ready" && state.created && <p>{t("storageFirstUse")}</p>}
+            {showFirstUse && <p>{t("storageFirstUse")}</p>}
           </div>
         </div>
       )}

@@ -32,7 +32,7 @@ export function RoundSetup() {
   const { resource, retry } = useCollectionResource(loadSetup);
 
   return (
-    <main id="main-content" tabIndex={-1} className={`content-frame ${styles.page}`}>
+    <main id="main-content" tabIndex={-1} className={`content-frame ${styles.page} ${setupStyles.page}`}>
       <div className={styles.heading}>
         <h1>{t("roundsTitle")}</h1>
         <CollectionLink className={collectionStyles.textLink} href="/rounds/history">
@@ -155,7 +155,6 @@ function RoundSelection({
               label="startRound"
               pending={pending ? "startingRound" : undefined}
               disabled={selected.size < 2 || error === "roundSelectionChanged"}
-              disabledReason={selected.size < 2 ? "selectAtLeastTwo" : undefined}
               onClick={() => void start()}
             />
           )}
@@ -169,7 +168,7 @@ function RoundSelection({
         )}
       </section>
       {tables.length > 0 && (
-        <div className={styles.selection}>
+        <div className={`${styles.selection} ${setupStyles.selection}`}>
           <TableSelector
             tables={tables}
             cards={faces}

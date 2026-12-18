@@ -17,3 +17,14 @@
 .toolbar > [role="status"] {
   flex-basis: 100%;
 }
+
+.page:has(.selection) {
+  height: max(34rem, calc(100dvh - var(--navbar-height, 76px)));
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding-block-end: var(--space-3);
+}
+
+.page .selection {
+  max-block-size: none;
+  min-block-size: 0;
+}
