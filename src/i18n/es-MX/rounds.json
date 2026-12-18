@@ -68,6 +68,8 @@
   "drawPosition": "Salida {number}",
   "snapshotHelp": "Diseños originales al inicio de la partida. El sombreado verde muestra las cartas que salieron durante la partida.",
   "finisherBadge": "Completa",
+  "winnerBadge": "Ganadora",
+  "winsTiebreak": "{table} gana el desempate",
   "namedWinner": "Gana {table}",
   "viewAllDraws": "Ver todas",
   "readCardNames": "Leer nombres de las cartas",

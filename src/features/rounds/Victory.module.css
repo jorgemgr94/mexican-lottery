@@ -1,0 +1,59 @@
+section.boards {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.announcement {
+  z-index: 6;
+  justify-self: start;
+  background: var(--feria-paper);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.625rem;
+  padding: 0 4px 6px;
+  font:
+    700 1.25rem/1.25 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+
+.announcement strong {
+  color: #a73822;
+  font-style: italic;
+}
+
+section.finisher {
+  z-index: 6;
+  background: linear-gradient(135deg, #fff2b6, var(--feria-gold) 55%, #efa32d);
+  border-color: #a66a10;
+  box-shadow:
+    0 3px #aa721d,
+    inset 0 0 0 2px #fff1b8;
+}
+
+.finisher[data-winner] {
+  box-shadow:
+    0 0 0 2px #a66a10,
+    0 4px #8c580c,
+    inset 0 0 0 2px #fff1b8;
+}
+
+.ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  background: #fff4cf;
+  color: #67400a;
+  font:
+    800 0.75rem/1.7 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-winner] > .ribbon {
+  background: var(--feria-green);
+  color: #ffe28a;
+}

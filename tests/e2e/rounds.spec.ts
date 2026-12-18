@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import { test } from "./empty-collection";
-import { interactiveRound, reloadRound } from "../fixtures/loteria";
+import { comparison, interactiveRound, reloadRound } from "../fixtures/loteria";
 import { activeFixture, readRoundFixtures, roundTables, writeRoundFixtures } from "./round-fixtures";
 
 test("requires two participants and offers resume after a normal start", async ({ page, context }) => {
@@ -190,6 +190,20 @@ test("retries the final save and shows the deterministic winner and ordered draw
   await expect(page.getByRole("button", { name: "Final card", exact: true })).toBeDisabled();
   const summary = page.getByRole("dialog", { name: "Round 1 result" });
   await expect(summary).toHaveCount(0);
+  const boards = page.getByRole("region", { name: "Tables by marked cards" });
+  await expect(boards.getByText("Winner", { exact: true })).toHaveCount(0);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Table 2 wins the tiebreak" })).toBeVisible();
+  await expect(boards.getByRole("region", { name: "Table 1" })).toContainText("Completed");
+  await expect(boards.getByRole("region", { name: "Table 2" })).toContainText("Winner");
+  for (const table of await boards.getByRole("region").all()) {
+    await expect(table).toHaveCSS("background-image", /linear-gradient/);
+  }
+  const confetti = page.locator("canvas");
+  await expect(confetti).toBeVisible();
+  await expect(confetti).toHaveCSS("pointer-events", "none");
+  await expect(summary).toHaveCount(0);
+  await page.getByRole("button", { name: "View result" }).click();
   await expect(summary.getByText("Table 2 wins")).toBeVisible();
   await expect(summary.getByText("Table 1 · 8")).toBeVisible();
   await expect(summary.getByText("Table 2 · 42")).toBeVisible();
@@ -203,4 +217,34 @@ test("retries the final save and shows the deterministic winner and ordered draw
   await expect(
     page.getByRole("dialog", { name: "Resultado de la partida 1" }).getByText("Gana la tabla 2"),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Ver resultado" })).toBeFocused();
+  await expect(page.getByText("Tabla 2 gana el desempate")).toBeVisible();
+  await expect(confetti).toHaveCount(0, { timeout: 10000 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("combobox", { name: "Idioma" }).selectOption("en-US");
+  await expect(page.getByText("Table 2 wins the tiebreak")).toBeVisible();
+  await expect(confetti).toHaveCount(0);
+});
+
+test("celebrates a single named winner in Spanish without motion and keeps results optional", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/rounds");
+  await expect(page.getByText("Add 2 more tables to start a round.")).toBeVisible();
+  const active = activeFixture(comparison.rounds[0].regular, 39);
+  active.participants[0].name = "Las Flores";
+  await writeRoundFixtures(page, { active });
+  await page.goto("/rounds/play");
+  await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
+  await page.getByRole("button", { name: "Sacar carta" }).click();
+  await expect(page.getByRole("button", { name: "Última carta" })).toBeDisabled();
+  await expect(page.getByText("Gana Las Flores")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Las Flores" })).toContainText("Ganadora");
+  await expect(page.getByRole("region", { name: "Tabla 2" })).not.toContainText(/Ganadora|Completa/);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Ver resultado" }).click();
+  await expect(page.getByRole("dialog").getByText("Gana Las Flores")).toBeVisible();
 });

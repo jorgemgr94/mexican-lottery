@@ -68,6 +68,8 @@
   "drawPosition": "Draw {number}",
   "snapshotHelp": "Original layouts preserved from the start of this round. Green shading shows the cards called during the round.",
   "finisherBadge": "Completed",
+  "winnerBadge": "Winner",
+  "winsTiebreak": "{table} wins the tiebreak",
   "namedWinner": "{table} wins",
   "viewAllDraws": "View all",
   "readCardNames": "Read card names",

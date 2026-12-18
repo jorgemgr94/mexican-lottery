@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Confetti from "react-confetti";
 import { CardFace, CardIllustration, Rosette } from "@/components/CardFace";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
@@ -79,10 +80,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
 
   useEffect(() => {
     if (!revealing) return;
-    const timer = window.setTimeout(() => {
-      setRevealing(false);
-      setPrompt("result");
-    }, 2000);
+    const timer = window.setTimeout(() => setRevealing(false), 2000);
     return () => window.clearTimeout(timer);
   }, [revealing]);
 
@@ -305,8 +303,14 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
             )}
           </section>
         </section>
-        <PlayTables participants={shown.participants} drawn={shown.drawn} cards={faces} />
+        <PlayTables
+          participants={shown.participants}
+          drawn={shown.drawn}
+          cards={faces}
+          result={revealing ? undefined : finished}
+        />
       </div>
+      {finished && !revealing && <VictoryConfetti />}
       {prompt === "draws" && (
         <Dialog title={t("orderedDraws")} onDismiss={() => setPrompt(null)}>
           <IllustratedDraws numbers={shown.drawn} />
@@ -350,6 +354,26 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
         </Dialog>
       )}
     </main>
+  );
+}
+
+function VictoryConfetti() {
+  const [visible, setVisible] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  if (!visible) return null;
+  return (
+    <Confetti
+      aria-hidden="true"
+      style={{ position: "fixed", width: "100%", height: "100%", zIndex: 5, pointerEvents: "none" }}
+      colors={["#e39c19", "#ffd16b", "#d34b32", "#158267", "#2988af", "#ec6580"]}
+      recycle={false}
+      numberOfPieces={160}
+      tweenDuration={700}
+      gravity={0.22}
+      initialVelocityY={5}
+      onConfettiComplete={() => setVisible(false)}
+    />
   );
 }
 

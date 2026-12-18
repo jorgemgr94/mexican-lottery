@@ -58,3 +58,18 @@ The compact selector has an explicit 44-pixel height and custom native-select
 appearance after WebKit exposed its default 20-pixel popup height. The recent
 history link reads View all / Ver todas to avoid overlapping the section heading;
 its accessible name retains the draw count.
+
+## Round celebration
+
+The production build passed the English and Spanish finish checks in Chromium
+and WebKit at 1366 × 768 and in emulated WebKit tablets at 1024 × 768 and
+768 × 1024. The two-table fixture finished on draw 17 after a save retry.
+Both tables turned gold and Table 2 won the tiebreak 42 to 8. Confetti
+cleared without opening results. Opening the drawer manually and pressing
+Escape restored focus to the result button. The single-winner fixture showed
+Las Flores on draw 40 with reduced motion enabled and no confetti. A separate
+26-table visual check covered the final card and highlighted boards at all
+three sizes.
+
+Repeat the finish checks after building with
+`PLAYWRIGHT_PRODUCTION=1 npm run test:e2e -- tests/e2e/rounds.spec.ts -g "retries the final save|celebrates a single"`.
