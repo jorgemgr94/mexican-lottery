@@ -7,7 +7,7 @@ import styles from "./Dialog.module.css";
 type DialogProps = {
   title: string;
   description?: string;
-  variant?: "drawer" | "confirmation";
+  variant?: "drawer" | "confirmation" | "result";
   languageSelector?: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
@@ -60,7 +60,7 @@ export function Dialog({
     >
       <header className={styles.header}>
         <h2 id={`${id}-title`}>{title}</h2>
-        {variant === "drawer" && <Button label="close" data-initial-focus onClick={onDismiss} />}
+        {variant !== "confirmation" && <Button label="close" data-initial-focus onClick={onDismiss} />}
       </header>
       {languageSelector && <div className={styles.language}>{languageSelector}</div>}
       {description && <p id={`${id}-scope`}>{description}</p>}

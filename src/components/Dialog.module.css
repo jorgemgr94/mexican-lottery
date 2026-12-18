@@ -1,4 +1,4 @@
-.drawer, .confirmation {
+.drawer, .confirmation, .result {
   --dialog-gutter: clamp(.875rem, 3vw, 1.5rem);
   color: var(--ink);
   background: var(--surface);
@@ -8,7 +8,7 @@
   max-height: calc(100dvh - 1.5rem);
   padding: var(--dialog-gutter);
 }
-.drawer[open], .confirmation[open] { display: grid; gap: var(--space-5); align-content: start; }
+.drawer[open], .confirmation[open], .result[open] { display: grid; gap: var(--space-5); align-content: start; }
 .drawer {
   inset: 0 0 0 auto;
   margin: 0;
@@ -18,7 +18,7 @@
   border-radius: var(--panel-radius) 0 0 var(--panel-radius);
   overscroll-behavior: contain;
 }
-.drawer::backdrop, .confirmation::backdrop { background: rgb(22 46 66 / 54%); }
+.drawer::backdrop, .confirmation::backdrop, .result::backdrop { background: rgb(22 46 66 / 54%); }
 .header, .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .language { padding-block-end: var(--space-3); border-bottom: var(--border); }
 .actions { justify-content: flex-end; }
@@ -26,6 +26,8 @@
   .actions > button { flex: 1 1 100%; }
 }
 
-.drawer, .confirmation { box-shadow:0 16px 60px #12372e33; }
-.drawer::backdrop, .confirmation::backdrop { background:rgb(12 45 35 / 65%); }
+.drawer, .confirmation, .result { box-shadow:0 16px 60px #12372e33; }
+.drawer::backdrop, .confirmation::backdrop, .result::backdrop { background:rgb(12 45 35 / 65%); }
 .header h2 { font-size:1.8rem; }
+
+.result { inset:0 0 0 auto; margin:0; width:min(100%,70rem); height:100dvh; max-height:100dvh; border-radius:20px 0 0 20px; overflow:auto; overscroll-behavior:contain; }

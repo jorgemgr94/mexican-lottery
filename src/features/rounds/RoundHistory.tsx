@@ -142,6 +142,9 @@ function HistoryList({ rounds: initial, cards }: Awaited<ReturnType<typeof loadH
                 <div>
                   <h2>{t("round", { number: round.roundNumber })}</h2>
                   <p>{t("winner", { number: round.winnerId })}</p>
+                  {round.finishers.length > 1 && <p className={styles.sharedFinishLine}>{t("sharedFinishers", {
+                    tables: new Intl.ListFormat(locale).format(round.finishers.map((number) => t("table", { number }))),
+                  })}</p>}
                   <p>
                     <time dateTime={round.finishedAt}>{formatDate(locale, round.finishedAt) + " · " + new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(new Date(round.finishedAt))}</time>
                     {" · "}{t("roundSnapshotCount", { count: round.participants.length })}

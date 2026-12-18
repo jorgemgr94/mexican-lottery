@@ -60,5 +60,11 @@
   },
   "mostMarksFirst": "Most marks first",
   "rankedTables": "Tables by marked cards",
-  "enlargeTable": "Enlarge table {number}"
+  "enlargeTable": "Enlarge table {number}",
+  "sharedFinishers": "Completed together — {tables}",
+  "tiebreakExplanation": "These tables completed on the same draw. The highest tiebreak card decides the final winner.",
+  "finalWinner": "Winner after tiebreak",
+  "drawPosition": "Draw {number}",
+  "snapshotHelp": "Original layouts preserved from the start of this round. Check marks show the cards called during the round.",
+  "finisherBadge": "Completed"
 }

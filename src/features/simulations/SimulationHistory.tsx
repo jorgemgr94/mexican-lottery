@@ -139,7 +139,7 @@ function HistoryList({ records: initial, cards }: Awaited<ReturnType<typeof load
         </>
       ) : <p>{t("noSavedSimulations")}</p>}
       {opened && (
-        <Dialog title={t("viewComparison")} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
+        <Dialog variant="result" title={t("viewComparison")} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
           <Results comparison={opened} cards={faces} />
         </Dialog>
       )}

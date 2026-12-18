@@ -60,5 +60,11 @@
   },
   "mostMarksFirst": "Más marcas primero",
   "rankedTables": "Tablas por número de cartas marcadas",
-  "enlargeTable": "Ampliar tabla {number}"
+  "enlargeTable": "Ampliar tabla {number}",
+  "sharedFinishers": "Completaron juntas — {tables}",
+  "tiebreakExplanation": "Estas tablas se completaron con la misma carta. La carta de desempate más alta decide la ganadora final.",
+  "finalWinner": "Ganadora después del desempate",
+  "drawPosition": "Salida {number}",
+  "snapshotHelp": "Diseños originales al inicio de la partida. Las marcas muestran las cartas que salieron durante la partida.",
+  "finisherBadge": "Completa"
 }

@@ -115,3 +115,22 @@
 .winner { color:var(--feria-ink); background:var(--gold); font:700 1.8rem Georgia,serif; border:0; padding:1.25rem; }
 .summary h3 { color:var(--mark); }
 @media(max-width:800px) { .welcome { grid-template-columns:1fr; gap:1rem; padding:1rem; }.fan { grid-row:1; height:300px; width:min(100%,450px); justify-self:center; }.fan > div { height:245px; }.welcomeCopy { max-width:none; text-align:center; }.welcomeCopy .actions { justify-content:center; } }
+
+.resultDraws { list-style:none; padding:4px; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(95px,1fr)); gap:12px; max-height:440px; overflow:auto; }
+.resultDraws li { display:grid; grid-template-rows:22px 132px auto; gap:7px; background:#faf4e3; border:1px solid var(--line); border-radius:12px; padding:8px; text-align:center; font-size:.75rem; }
+.resultDraws li > div { min-height:0; }
+.resultDraws [data-card-picture] { width:100%; height:100%; }
+.drawPosition { color:var(--muted); font-weight:650; }
+.sharedFinish { background:#e0ecd8; border:1px solid #9eb48e; padding:1.25rem; border-radius:16px; display:grid; gap:8px; }
+.sharedFinish h3 { font-size:1.65rem; }
+.sharedFinishLine { color:var(--mark) !important; font-weight:650; }
+.tiebreakCards { display:flex; flex-wrap:wrap; gap:16px; list-style:none; padding:0; margin:0; }
+.tiebreakCards li { width:150px; display:grid; gap:10px; justify-items:center; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.tiebreakCards li[data-winner] { background:#ffdf91; border-color:#96712b; }
+.tiebreakCards li > div { height:148px; width:100%; }
+.tiebreakCards [data-card-picture] { height:100%; width:100%; }
+.summary .tables { grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr)); max-height:640px; overflow:auto; padding:4px; }
+.summary .table { padding:8px; gap:8px; max-width:240px; }
+.summary .table :global(ul) { aspect-ratio:3/5; grid-template-rows:repeat(4,minmax(0,1fr)); gap:3px; }
+.summary .table :global(li > div) { height:100%; aspect-ratio:auto; min-height:0; }
+.finisherBadge { padding:4px 8px; border-radius:20px; font-size:.75rem; font-weight:700; color:#174a38; background:#e1ebd4; }

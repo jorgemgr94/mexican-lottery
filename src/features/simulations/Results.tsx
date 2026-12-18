@@ -41,6 +41,23 @@ export function Results({ comparison, cards, actions }: {
         })}</p>
       </div>
       <section className={styles.stack}>
+        <h3>{t("perTableResults")}</h3>
+        <div className={styles.scroll} role="region" tabIndex={0} aria-label={t("perTableResults")}>
+          <table className={styles.data}>
+            <thead><tr>
+              <th scope="col">{t("tableColumn")}</th><th scope="col">{t("appearances")}</th>
+              <th scope="col">{t("wins")}</th><th scope="col">{t("ties")}</th>
+            </tr></thead>
+            <tbody>{tableTotals.map((row) => (
+              <tr key={row.tableId}>
+                <th scope="row">{table(row.tableId)}</th><td>{formatNumber(locale, row.appearances)}</td>
+                <td>{countRate(row.wins, row.appearances)}</td><td>{countRate(row.ties, row.appearances)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </section>
+      <section className={styles.stack}>
         <h3>{t("completionGroups")}</h3>
         <dl className={styles.metrics}>
           {groups.map(([label, value]) => (
@@ -59,23 +76,6 @@ export function Results({ comparison, cards, actions }: {
             </div>
           ))}
         </dl>
-      </section>
-      <section className={styles.stack}>
-        <h3>{t("perTableResults")}</h3>
-        <div className={styles.scroll} role="region" tabIndex={0} aria-label={t("perTableResults")}>
-          <table className={styles.data}>
-            <thead><tr>
-              <th scope="col">{t("tableColumn")}</th><th scope="col">{t("appearances")}</th>
-              <th scope="col">{t("wins")}</th><th scope="col">{t("ties")}</th>
-            </tr></thead>
-            <tbody>{tableTotals.map((row) => (
-              <tr key={row.tableId}>
-                <th scope="row">{table(row.tableId)}</th><td>{formatNumber(locale, row.appearances)}</td>
-                <td>{countRate(row.wins, row.appearances)}</td><td>{countRate(row.ties, row.appearances)}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
       </section>
       <section className={styles.stack}>
         <h3>{t("tiedPairs")}</h3>
