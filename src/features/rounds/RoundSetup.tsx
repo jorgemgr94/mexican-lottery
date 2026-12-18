@@ -96,6 +96,9 @@ function RoundSelection({ active, tables, cards, reload }: Awaited<ReturnType<ty
         <p>{missing ? t("startNeedsTables", { count: missing }) : t("selectTablesToPlay")}</p>
         <div className={styles.actions}>
           {missing > 0 && <CollectionLink className={collectionStyles.primaryLink} href="/tables/new">{t("addTable")}</CollectionLink>}
+          {tables.length >= 2 && <Button disabled={pending} onClick={() => setSelected(new Set(tables.slice(0, 54).map(({ id }) => id)))}>
+            {t("selectAllTables", { count: Math.min(tables.length, 54) })}
+          </Button>}
           {tables.length >= 2 && (
             <Button variant="primary" label="startRound" pending={pending ? "startingRound" : undefined}
               disabled={selected.size < 2 || error === "roundSelectionChanged"}

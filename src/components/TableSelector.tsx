@@ -1,5 +1,7 @@
 "use client";
 
+import { tableDisplayName } from "@/domain/tableNames";
+
 import { useId } from "react";
 import { toggleSelection } from "@/domain/snapshots";
 import styles from "@/features/collection.module.css";
@@ -21,7 +23,7 @@ export function TableSelector({ tables, cards, selection, readOnly }: {
   return (
     <ul className={styles.tables} role="list" aria-label={t("tablesTitle")}>
       {tables.map((table) => {
-        const title = t("table", { number: table.id });
+        const title = tableDisplayName(table, t("table", { number: table.id }));
         const input = `${group}-${table.id}`;
         const selected = selection?.selected.has(table.id);
         const disabled = Boolean(selection?.disabled || (selection?.limit && !selected && selection.selected.size >= selection.limit));
@@ -37,7 +39,7 @@ export function TableSelector({ tables, cards, selection, readOnly }: {
             <TableGrid label={title} cells={table.cells.map((number) => cards.get(number) ?? { number })} />
             {!selection && !readOnly && (
               <CollectionLink className={styles.textLink} href={`/tables/${table.id}`}>
-                {t("editTable", { number: table.id })}
+                {table.name ? t("editNamedTable", { table: table.name }) : t("editTable", { number: table.id })}
               </CollectionLink>
             )}
           </li>

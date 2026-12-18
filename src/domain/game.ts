@@ -15,7 +15,7 @@ type GameStep =
   | { status: "finished"; state: GameState; result: FinishResult };
 
 export function startGame(
-  tables: readonly { id: number; cells: readonly number[] }[],
+  tables: readonly { id: number; cells: readonly number[]; name?: string }[],
   deck: readonly number[],
 ): GameState {
   if (!isDeck(deck)) throw new RangeError("Invalid round deck");

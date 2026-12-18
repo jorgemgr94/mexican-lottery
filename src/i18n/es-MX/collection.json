@@ -49,5 +49,7 @@
   "keepEditing": "Seguir editando",
   "collectionIntro": "Organiza tu baraja y las tablas de 4×4 que usas con ella.",
   "deletingTable": "Eliminando tabla…",
-  "deleteUnsaved": "Se perderán los cambios sin guardar de esta tabla."
+  "deleteUnsaved": "Se perderán los cambios sin guardar de esta tabla.",
+  "editNamedTable": "Editar {table}",
+  "selectAllTables": "Seleccionar las {count} tablas"
 }

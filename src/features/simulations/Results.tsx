@@ -1,5 +1,7 @@
 "use client";
 
+import { tableDisplayName } from "@/domain/tableNames";
+
 import type { ReactNode } from "react";
 import type { DisplayCard } from "@/components/CardFace";
 import { TableGrid } from "@/components/TableGrid";
@@ -18,7 +20,7 @@ export function Results({ comparison, cards, actions }: {
 }) {
   const { locale, t } = useLanguage();
   const { settings, eligibleTables, completionCounts, regularDraws, tableTotals, pairTotals } = comparison;
-  const table = (id: number) => t("table", { number: id });
+  const table = (id: number) => tableDisplayName(eligibleTables.find((item) => item.id === id) ?? { id }, t("table", { number: id }));
   const countRate = (count: number, denominator: number) => denominator
     ? t("rate", { count, rate: formatPercent(locale, count / denominator) })
     : t("noAppearances");
@@ -98,9 +100,9 @@ export function Results({ comparison, cards, actions }: {
       <details>
         <summary>{t("simulationOriginalTables")}</summary>
         <div className={styles.layouts}>
-          {eligibleTables.map(({ id, cells }) => (
+          {eligibleTables.map(({ id, cells, name }) => (
             <section className={styles.panel} key={id}>
-              <h3>{table(id)}</h3>
+              <h3>{tableDisplayName({ id, name }, table(id))}</h3>
               <TableGrid label={table(id)} cells={cells.map((number) => cards.get(number) ?? { number })} />
             </section>
           ))}

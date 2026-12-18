@@ -1,5 +1,7 @@
 "use client";
 
+import { tableDisplayName } from "@/domain/tableNames";
+
 import { CardIllustration, type DisplayCard } from "@/components/CardFace";
 import { Dialog } from "@/components/Dialog";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -37,7 +39,7 @@ export function RoundTables({ participants, drawn, cards, inSummary = false, fin
   return (
     <div className={styles.tables}>
       {participants.map((table) => {
-        const title = t("table", { number: table.id });
+        const title = tableDisplayName(table, t("table", { number: table.id }));
         const marks = deriveMarks(table, allDrawn);
         return (
           <section key={table.id} className={styles.table} aria-label={title}>
@@ -60,7 +62,7 @@ export function RoundSummary({ round, cards, onDismiss }: {
   onDismiss: () => void;
 }) {
   const { locale, t } = useLanguage();
-  const tableName = (id: number) => t("table", { number: id });
+  const tableName = (id: number) => tableDisplayName(round.participants.find((table) => table.id === id) ?? { id }, t("table", { number: id }));
 
   return (
     <Dialog variant="result" title={t("roundResult", { number: round.roundNumber })} languageSelector={<LanguageSwitcher />} onDismiss={onDismiss}>
@@ -70,7 +72,7 @@ export function RoundSummary({ round, cards, onDismiss }: {
           <p>{t("tiebreakExplanation")}</p>
         </div>}
         {round.tiebreak.length > 0 && <p className={styles.eyebrow}>{t("finalWinner")}</p>}
-        <p className={styles.winner}>{t("winner", { number: round.winnerId })}</p>
+        <p className={styles.winner}>{round.participants.find((table) => table.id === round.winnerId)?.name ? t("namedWinner", { table: tableName(round.winnerId) }) : t("winner", { number: round.winnerId })}</p>
         <p className={styles.muted}>
           <time dateTime={round.finishedAt}>{formatDate(locale, round.finishedAt)}</time>
           {" · "}{t("roundSnapshotCount", { count: round.participants.length })}

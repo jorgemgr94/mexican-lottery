@@ -1,5 +1,6 @@
 "use client";
 
+import { tableDisplayName } from "@/domain/tableNames";
 import { HistoryTabs } from "@/components/HistoryTabs";
 import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
@@ -141,9 +142,9 @@ function HistoryList({ rounds: initial, cards }: Awaited<ReturnType<typeof loadH
               <li key={round.roundNumber} className={`${styles.panel} ${styles.historyItem}`}>
                 <div>
                   <h2>{t("round", { number: round.roundNumber })}</h2>
-                  <p>{t("winner", { number: round.winnerId })}</p>
+                  <p>{round.participants.find((table) => table.id === round.winnerId)?.name ? t("namedWinner", { table: round.participants.find((table) => table.id === round.winnerId)!.name! }) : t("winner", { number: round.winnerId })}</p>
                   {round.finishers.length > 1 && <p className={styles.sharedFinishLine}>{t("sharedFinishers", {
-                    tables: new Intl.ListFormat(locale).format(round.finishers.map((number) => t("table", { number }))),
+                    tables: new Intl.ListFormat(locale).format(round.finishers.map((number) => tableDisplayName(round.participants.find((item) => item.id === number) ?? { id: number }, t("table", { number })))),
                   })}</p>}
                   <p>
                     <time dateTime={round.finishedAt}>{formatDate(locale, round.finishedAt) + " · " + new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(new Date(round.finishedAt))}</time>

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
+import { installStarterTables } from "@/storage/starterTables";
 import { openDatabase } from "@/storage/database";
 import type { LoteriaDatabase } from "@/storage/schema";
 import { StorageError } from "@/storage/transactions";
@@ -46,8 +47,11 @@ export function StorageBoundary({ children }: { children: ReactNode }) {
           return;
         }
         connection = database;
+        await installStarterTables(database);
+        if (!active) { database.close(); return; }
         setState({ phase: "ready", database, created });
       } catch (cause) {
+        connection?.close();
         update({ phase: cause instanceof StorageError && cause.code === "stale" ? "stale" : "unavailable" });
       }
     }

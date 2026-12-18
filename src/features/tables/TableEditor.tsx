@@ -220,7 +220,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
     <main id="main-content" tabIndex={-1} className={`content-frame ${styles.page}`}>
       <CollectionLink className={styles.textLink} href="/tables">{t("backToTables")}</CollectionLink>
       <div className={styles.heading}>
-        <h1>{baseline ? t("editTable", { number: baseline.id }) : t("emptyTable")}</h1>
+        <h1>{baseline ? (baseline.name ? t("editNamedTable", { table: baseline.name }) : t("editTable", { number: baseline.id })) : t("emptyTable")}</h1>
         <p>{t("emptyHint")}</p>
       </div>
       <div className={`${styles.editorWorkspace} ${photoOpen ? styles.photoWorkspace : ""}`}>

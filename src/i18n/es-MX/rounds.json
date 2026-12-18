@@ -66,5 +66,6 @@
   "finalWinner": "Ganadora después del desempate",
   "drawPosition": "Salida {number}",
   "snapshotHelp": "Diseños originales al inicio de la partida. Las marcas muestran las cartas que salieron durante la partida.",
-  "finisherBadge": "Completa"
+  "finisherBadge": "Completa",
+  "namedWinner": "Gana {table}"
 }

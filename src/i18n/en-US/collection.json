@@ -49,5 +49,7 @@
   "keepEditing": "Keep editing",
   "collectionIntro": "Maintain your deck and the 4×4 tables you use with it.",
   "deletingTable": "Deleting table…",
-  "deleteUnsaved": "Unsaved changes to this table will be lost."
+  "deleteUnsaved": "Unsaved changes to this table will be lost.",
+  "editNamedTable": "Edit {table}",
+  "selectAllTables": "Select all {count} tables"
 }

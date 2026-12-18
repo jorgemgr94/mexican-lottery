@@ -1,5 +1,7 @@
 "use client";
 
+import { tableDisplayName } from "@/domain/tableNames";
+
 import { useLayoutEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/Dialog";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -20,6 +22,7 @@ export function PlayTables({ participants, drawn, cards }: {
   const marks = new Set(drawn);
   const selected = participants.find((table) => table.id === opened);
   useLayoutEffect(() => { if (scroll.current) scroll.current.scrollTop = 0; }, [drawn.length]);
+  const title = (table: TableSnapshot) => tableDisplayName(table, t("table", { number: table.id }));
   const cells = (table: TableSnapshot) => table.cells.map((number) => cards.get(number) ?? { number });
 
   return <section className={styles.boards}>
@@ -28,18 +31,18 @@ export function PlayTables({ participants, drawn, cards }: {
       <span>{t("mostMarksFirst")}</span>
     </div>
     <div ref={scroll} className={styles.matrix} role="region" aria-label={t("rankedTables")} tabIndex={0}>
-      {ranked.map(({ table, markedCount }) => <section key={table.id} className={styles.board} aria-label={t("table", { number: table.id })}>
+      {ranked.map(({ table, markedCount }) => <section key={table.id} className={styles.board} aria-label={title(table)}>
         <div className={styles.boardHeading}>
-          <h2>{t("table", { number: table.id })}</h2>
+          <h2>{title(table)}</h2>
           <span aria-label={t("markedCount", { count: markedCount })}>{markedCount}/16</span>
         </div>
-        <TableGrid label={t("table", { number: table.id })} cells={cells(table)} marks={marks} />
+        <TableGrid label={title(table)} cells={cells(table)} marks={marks} />
         <button className={styles.enlarge} aria-label={t("enlargeTable", { number: table.id })}
           onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpened(table.id); }} />
       </section>)}
     </div>
-    {selected && <Dialog title={t("table", { number: selected.id })} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
-      <div className={styles.enlarged}><TableGrid label={t("table", { number: selected.id })} cells={cells(selected)} marks={marks} /></div>
+    {selected && <Dialog title={title(selected)} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
+      <div className={styles.enlarged}><TableGrid label={title(selected)} cells={cells(selected)} marks={marks} /></div>
     </Dialog>}
   </section>;
 }

@@ -66,5 +66,6 @@
   "finalWinner": "Winner after tiebreak",
   "drawPosition": "Draw {number}",
   "snapshotHelp": "Original layouts preserved from the start of this round. Check marks show the cards called during the round.",
-  "finisherBadge": "Completed"
+  "finisherBadge": "Completed",
+  "namedWinner": "{table} wins"
 }

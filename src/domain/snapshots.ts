@@ -1,15 +1,15 @@
 import type { TableSnapshot } from "@/storage/schema";
 import { isTableId, validateLayout } from "./collection";
 
-type SnapshotSource = { id: number; cells: readonly number[] };
+type SnapshotSource = { id: number; cells: readonly number[]; name?: string };
 
 export function makeSnapshots(tables: readonly SnapshotSource[]): TableSnapshot[] {
   const ids = new Set<number>();
-  const snapshots = tables.map(({ id, cells }) => {
+  const snapshots = tables.map(({ id, cells, name }) => {
     const validated = validateLayout(cells);
     if (!isTableId(id) || ids.has(id) || !validated.ok) throw new RangeError("Invalid table snapshot");
     ids.add(id);
-    return { id, cells: validated.cells };
+    return { id, cells: validated.cells, ...(name ? { name } : {}) };
   });
   return snapshots.sort((left, right) => left.id - right.id);
 }
