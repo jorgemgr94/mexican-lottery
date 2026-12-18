@@ -187,7 +187,7 @@ test("supports keyboard focus, marked cards and live announcements in English an
   await expect(
     page.getByRole("status").filter({ hasText: "Salió la carta 3. Han salido 3 en total." }),
   ).toHaveCount(1);
-  await expect(page.locator("[data-marked]").first()).toContainText("✓");
+  await expect(page.locator("[data-marked]").first()).toContainText("marcada");
   const cancel = page.getByRole("button", { name: "Cancelar partida" });
   await cancel.press("Enter");
   const prompt = page.getByRole("dialog");

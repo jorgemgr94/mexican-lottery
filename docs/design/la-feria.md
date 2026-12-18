@@ -20,7 +20,7 @@ records an earlier iteration with different colors, ordering and language contro
   open. Preserve drafts, active runs, pending requests and confirmation scope.
   Escape dismisses the top dialog. Restore focus to its opener.
 - Make each touch target at least 44 × 44 CSS pixels. Show a visible focus
-  indicator. Pair color with a mark or text. Check contrast, keyboard use,
+  indicator. Use a textured green gradient across marked card illustrations, with the number remaining readable and the marked state announced in text. Check contrast, keyboard use,
   zoom, reduced motion and longer Spanish labels.
 
 ## What each screen must make easy
