@@ -137,6 +137,7 @@ function SimulationSetup({ tables, cards, reload }: Awaited<ReturnType<typeof lo
       )}
       {result ? (
         <div className={styles.stack} tabIndex={-1} ref={attempts}>
+          {!state.saved && <p className={styles.unsaved}>{t("unsavedComparison")}</p>}
           <Results comparison={state.comparison} cards={faces} actions={
             <div className={styles.actions}>
               {!state.saved && <Button label="saveComparison" variant="primary"
@@ -152,6 +153,7 @@ function SimulationSetup({ tables, cards, reload }: Awaited<ReturnType<typeof lo
         </div>
       ) : (
         <>
+          <p className={styles.guide}>{t("simulationGuide")}</p>
           <form className={styles.panel} noValidate onSubmit={(event) => { event.preventDefault(); void submit(); }}>
             {missing > 0 && (
               <div className={styles.stack}>

@@ -74,3 +74,21 @@
   .panel { padding: var(--space-3); }
   .formRow > * { min-inline-size: 0; width: 100%; }
 }
+
+.page { gap:1.5rem; }
+.panel { padding:clamp(1.25rem,3vw,2rem); box-shadow:0 3px #e9dfca; }
+.formRow { gap:1.5rem; }
+.option { background:var(--surface); padding:14px 20px; min-height:60px; font-weight:650; }
+.option:has(:checked) { background:#e1ecda; border-color:var(--mark); box-shadow:inset 0 0 0 1px var(--mark); }
+.option:has(:focus-visible) { outline:3px solid var(--mark); outline-offset:2px; }
+.guide { max-width:70ch; font-size:1.1rem; color:var(--muted); }
+.unsaved { width:fit-content; padding:8px 16px; border-radius:20px; background:#ffdf9e; color:#5a3909; font-weight:650; }
+.metric { padding:1.5rem; border:1px solid var(--line); border-radius:16px; box-shadow:0 3px #e9dfca; }
+.metric dd { font:700 clamp(1.4rem,2vw,2rem)/1.25 Georgia,serif; color:var(--feria-green); }
+.progress { padding:2rem; border-top:5px solid var(--mark); box-shadow:0 4px #e9dfca; }
+.historyItem { border-left:4px solid var(--mark); padding:1.5rem; }
+.results { background:var(--surface); padding:clamp(1rem,3vw,2rem); border:1px solid var(--line); border-radius:20px; }
+.data thead th { color:var(--feria-green); }
+.data tbody tr:hover td, .data tbody tr:hover th { background:#f7f1df; }
+.layouts :global(ul) { aspect-ratio:3/5; grid-template-rows:repeat(4,minmax(0,1fr)); }
+.layouts :global(li > div) { height:100%; aspect-ratio:auto; min-height:0; }

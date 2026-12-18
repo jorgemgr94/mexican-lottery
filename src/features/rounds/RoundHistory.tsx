@@ -1,5 +1,6 @@
 "use client";
 
+import { HistoryTabs } from "@/components/HistoryTabs";
 import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
@@ -32,6 +33,7 @@ export function RoundHistory() {
         <h1>{t("historyTitle")}</h1>
         <CollectionLink className={collectionStyles.textLink} href="/rounds">{t("backToRounds")}</CollectionLink>
       </div>
+      <HistoryTabs active="rounds" />
       <p className={styles.muted}>{t("storageFirstUse")}</p>
       {resource.status === "ready" ? <HistoryList {...resource.data} />
         : <RoundLoading error={resource.status === "error"} retry={retry} />}
@@ -129,7 +131,7 @@ function HistoryList({ rounds: initial, cards }: Awaited<ReturnType<typeof loadH
       {rounds.length > 0 ? (
         <>
           <div className={styles.actions}>
-            <Button variant="danger" label="deleteAllRounds" aria-disabled={busy || undefined} onClick={(event) => {
+            <Button variant="text" className={styles.cancel} label="deleteAllRounds" aria-disabled={busy || undefined} onClick={(event) => {
               event.currentTarget.focus();
               void confirm();
             }} />
@@ -141,7 +143,7 @@ function HistoryList({ rounds: initial, cards }: Awaited<ReturnType<typeof loadH
                   <h2>{t("round", { number: round.roundNumber })}</h2>
                   <p>{t("winner", { number: round.winnerId })}</p>
                   <p>
-                    <time dateTime={round.finishedAt}>{formatDate(locale, round.finishedAt)}</time>
+                    <time dateTime={round.finishedAt}>{formatDate(locale, round.finishedAt) + " · " + new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(new Date(round.finishedAt))}</time>
                     {" · "}{t("roundSnapshotCount", { count: round.participants.length })}
                     {" · "}{t("drawn", { count: round.drawn.length })}
                   </p>

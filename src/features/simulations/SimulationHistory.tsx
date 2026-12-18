@@ -1,5 +1,6 @@
 "use client";
 
+import { HistoryTabs } from "@/components/HistoryTabs";
 import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
@@ -30,6 +31,7 @@ export function SimulationHistory() {
         <h1>{t("simulationHistoryTitle")}</h1>
         <CollectionLink className={collectionStyles.textLink} href="/simulations">{t("backToSimulations")}</CollectionLink>
       </div>
+      <HistoryTabs active="simulations" />
       <p className={styles.muted}>{t("storageFirstUse")}</p>
       {resource.status === "ready" ? <HistoryList {...resource.data} /> : resource.status === "loading"
         ? <Status>{t("simulationsLoading")}</Status>
@@ -113,7 +115,7 @@ function HistoryList({ records: initial, cards }: Awaited<ReturnType<typeof load
       {records.length ? (
         <>
           <div className={styles.actions}>
-            <Button label="deleteAllComparisons" variant="danger" aria-disabled={busy || undefined}
+            <Button label="deleteAllComparisons" variant="text" className={styles.cancel} aria-disabled={busy || undefined}
               onClick={(event) => { event.currentTarget.focus(); capture(); }} />
           </div>
           <ul className={styles.history} role="list" aria-label={t("simulationHistoryTitle")}>
@@ -121,7 +123,7 @@ function HistoryList({ records: initial, cards }: Awaited<ReturnType<typeof load
               <li key={record.id} className={`${styles.panel} ${styles.historyItem}`}>
                 <div>
                   <h2>{t("roundsCompared", { count: record.settings.rounds })}</h2>
-                  <p className={styles.muted}>{t("comparisonSavedOn", { date: formatDate(locale, record.savedAt) })}
+                  <p className={styles.muted}>{t("comparisonSavedOn", { date: formatDate(locale, record.savedAt) + " · " + new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(new Date(record.savedAt)) })}
                     {" · "}{t(record.settings.mode === "fixed" ? "fixedGroup" : "randomSampling")}</p>
                 </div>
                 <div className={styles.actions}>
