@@ -26,7 +26,7 @@ type Preview = { jpeg: Blob; url: string };
 
 export function PhotoPrefill({ hasDraft, onApply, onManual }: {
   hasDraft: boolean;
-  onApply: (cells: PhotoSuggestion["cells"]) => void;
+  onApply: (cells: PhotoSuggestion["cells"], photo?: Blob) => void;
   onManual: () => void;
 }) {
   const { t } = useLanguage();
@@ -166,7 +166,7 @@ export function PhotoPrefill({ hasDraft, onApply, onManual }: {
       } else if (hasDraft) {
         setSuggestion(parsed.data);
       } else {
-        onApply(parsed.data.cells);
+        onApply(parsed.data.cells, preview.jpeg);
       }
     } catch {
       if (current.revision === revision) {
@@ -228,7 +228,7 @@ export function PhotoPrefill({ hasDraft, onApply, onManual }: {
           languageSelector={<LanguageSwitcher />} onDismiss={() => setSuggestion(undefined)}
           actions={<>
             <Button label="photoKeepDraft" data-initial-focus onClick={() => setSuggestion(undefined)} />
-            <Button label="photoReplace" variant="primary" onClick={() => onApply(suggestion.cells)} />
+            <Button label="photoReplace" variant="primary" onClick={() => onApply(suggestion.cells, preview?.jpeg)} />
           </>} />
       )}
     </section>

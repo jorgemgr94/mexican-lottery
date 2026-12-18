@@ -94,6 +94,7 @@ export function CardEditor({ card, onSave, onClose }: {
           />
           {message && message !== "cardNameRequired" && <Status error={message !== "cardSaved"}>{t(message)}</Status>}
           <div className={styles.actions}>
+            <Button label="restoreCardName" disabled={pending || name === defaultName} onClick={() => { setName(defaultName ?? ""); setMessage(undefined); }} />
             <Button type="submit" variant="primary" label="saveCard" disabled={!dirty} pending={pending ? "savingCard" : undefined} />
           </div>
         </form>

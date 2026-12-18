@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CardChoices } from "@/components/CardChoices";
 import { CardPicker } from "@/components/CardPicker";
 import { CollectionLink, useDraftGuard } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
@@ -35,6 +36,9 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
     cells: initial ? [...initial.cells] : Array<null>(tableSize).fill(null),
     baseline: initial,
   });
+  const [undo, setUndo] = useState<Cells[]>([]);
+  const [reference, setReference] = useState<string>();
+  const referenceUrl = useRef<string | undefined>(undefined);
   const [photoOpen, setPhotoOpen] = useState(startWithPhoto);
   const [picker, setPicker] = useState<number>();
   const [submitted, setSubmitted] = useState(false);
@@ -76,7 +80,23 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
     requestAnimationFrame(() => grid.current?.querySelector("button")?.focus());
   }
 
-  function applySuggestion(suggestions: Cells) {
+  useEffect(() => () => { if (referenceUrl.current) URL.revokeObjectURL(referenceUrl.current); }, []);
+
+  function quickChoose(number: number) {
+    const destination = cells.findIndex((cell) => cell === null);
+    if (destination < 0 || writing.current) return;
+    setUndo((previous) => [...previous, [...cells]]);
+    setDraft((draft) => ({ ...draft, cells: draft.cells.map((value, index) => index === destination ? number : value) }));
+    setFeedback(undefined);
+  }
+
+  function applySuggestion(suggestions: Cells, photo?: Blob) {
+    setUndo([]);
+    if (photo) {
+      if (referenceUrl.current) URL.revokeObjectURL(referenceUrl.current);
+      referenceUrl.current = URL.createObjectURL(photo);
+      setReference(referenceUrl.current);
+    }
     setDraft({ baseline, cells: suggestions, fromPhoto: true });
     setSubmitted(false);
     setFeedback({ key: "photoReview" });
@@ -85,6 +105,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
   }
 
   function select(number: number) {
+    setUndo((previous) => [...previous, [...cells]]);
     setDraft((draft) => ({ ...draft, cells: draft.cells.map((value, index) => index === picker ? number : value) }));
     setPicker(undefined);
     setFeedback(undefined);
@@ -120,6 +141,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
 
       switch (result.status) {
         case "saved":
+          setUndo([]);
           setDraft({ baseline: result.table, cells: [...result.table.cells] });
           setComparison(undefined);
           setFeedback({ key: "tableSaved" });
@@ -201,6 +223,8 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
         <h1>{baseline ? t("editTable", { number: baseline.id }) : t("emptyTable")}</h1>
         <p>{t("emptyHint")}</p>
       </div>
+      <div className={styles.editorWorkspace}>
+      <aside className={styles.entryTools}>
       {photoOpen ? (
         <PhotoPrefill hasDraft={filled > 0} onApply={applySuggestion}
           onManual={() => { closePhoto(); reviewCells(); }} />
@@ -210,6 +234,24 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
             onClick={() => setPhotoOpen(true)} />
         </div>
       )}
+      {reference && !photoOpen && <figure className={styles.reference}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={reference} alt={t("photoReference")} />
+        <figcaption>{t("photoReference")}</figcaption>
+        <p role="status">{t("reviewIssueCount", { count: Object.keys(issues).length })}</p>
+      </figure>}
+      {!photoOpen && <>
+        <div className={styles.headingRow}>
+          <p role="status">{filled === 16 ? t("allCellsFilled") : `${t("nextCell")} · ${t("cellPosition", { row: Math.floor(cells.indexOf(null) / 4) + 1, column: cells.indexOf(null) % 4 + 1 })}`}</p>
+          <Button label="undoCard" disabled={!undo.length || pending !== undefined} onClick={() => {
+            const previous = undo.at(-1);
+            if (previous) { setDraft((draft) => ({ ...draft, cells: previous })); setUndo((history) => history.slice(0, -1)); }
+          }} />
+        </div>
+        <CardChoices cards={faces} used={new Set(cells.filter((cell): cell is number => cell !== null))}
+          onChoose={quickChoose} disabled={filled === 16 || pending !== undefined || missing || Boolean(latest)} />
+      </>}
+      </aside>
       <div className={`${styles.panel} ${styles.tableEditor}`}>
         <Status>{t("tableProgress", { count: filled })}</Status>
         <div ref={grid}>
@@ -244,6 +286,14 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
             onClick={(event) => { closePhoto(); event.currentTarget.focus(); setPrompt({ kind: "delete", table: baseline }); }} />}
         </div>
       </div>
+      </div>
+      {baseline && !dirty && <div className={styles.savedNext}>
+        <p>{t("tableSaved")}</p>
+        <div className={styles.actions}>
+          <CollectionLink className={styles.primaryLink} href="/tables/new">{t("addAnotherTable")}</CollectionLink>
+          <CollectionLink className={styles.outlineLink} href="/rounds">{t("readyToPlay")}</CollectionLink>
+        </div>
+      </div>}
       {picker !== undefined && (
         <CardPicker cards={faces} used={new Set(cells.filter((cell): cell is number => cell !== null))}
           position={picker} current={cells[picker]}

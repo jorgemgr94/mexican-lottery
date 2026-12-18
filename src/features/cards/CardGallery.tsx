@@ -2,6 +2,8 @@
 
 import { cardDisplayName } from "@/domain/deckNames";
 import { useMemo, useState } from "react";
+import { TextInput } from "@/components/Controls";
+import { matchesCard } from "@/domain/cardSearch";
 import { CardFace } from "@/components/CardFace";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { listCards } from "@/storage/cards";
@@ -29,6 +31,7 @@ export function CardGallery() {
 
 function CardList({ records }: { records: readonly CardRecord[] }) {
   const { t } = useLanguage();
+  const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<number>();
   const [updates, setUpdates] = useState<Record<number, CardRecord>>({});
   const cards = useMemo(() => records.map((card) => updates[card.number] ?? card), [records, updates]);
@@ -38,8 +41,9 @@ function CardList({ records }: { records: readonly CardRecord[] }) {
   return (
     <>
       <p className={styles.secondaryText}>{t("deckCount", { count: cards.length })}</p>
+      <TextInput label="searchCards" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
       <ul role="list" aria-label={t("cardLibrary")} className={styles.gallery}>
-        {cards.map((card) => {
+        {cards.filter((card) => matchesCard(card.number, card.name, search)).map((card) => {
           const numberLabel = t("card", { number: card.number });
           const name = cardDisplayName(card.number, card.name);
           const label = name ? `${numberLabel}, ${name}` : numberLabel;
