@@ -1,0 +1,10396 @@
+{
+ "entry": {
+  "path": "/rounds",
+  "body": [
+   1366,
+   844,
+   0
+  ],
+  "text": "Rounds\nRound history\n\nYOUR FIRST ROUND\n\nLet’s play Lotería!\n\nAdd two 4×4 tables to start. Use a photo of each paper table or pick its 16 cards by hand.\n\nAdd 2 more tables to start a round.\n\nStart from photo\nPick cards",
+  "controls": [
+   [
+    "Rounds",
+    32,
+    108,
+    154,
+    49
+   ],
+   [
+    "Round history",
+    1240,
+    108,
+    94,
+    48
+   ],
+   [
+    "Let’s play Lotería!",
+    64,
+    301,
+    560,
+    150
+   ],
+   [
+    "Start from photo",
+    64,
+    605,
+    144,
+    48
+   ],
+   [
+    "Add table",
+    220,
+    605,
+    122,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "editor": {
+  "path": "/tables/new",
+  "body": [
+   1366,
+   1120,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nNext cell · Row 1, column 1\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n18\nCard 18 ·\nEl Violoncello\n19\nCard 19 ·\nLa Garza\n20\nCard 20 ·\nEl Pájaro\n21\nCard 21 ·\nLa Mano\n22\nCard 22 ·\nLa Bota\n23\nCard 23 ·\nLa Luna\n24\nCard 24 ·\nEl Cotorro\n25\nCard 25 ·\nEl Borracho\n26\nCard 26 ·\nEl Negrito\n27\nCard 27 ·\nEl Corazón\n28\nCard 28 ·\nLa Sa",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "Next cell · Row 1, column 1",
+    490,
+    310,
+    196,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    146
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    146
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    146
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    146
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    146
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    599,
+    113,
+    146
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    599,
+    113,
+    146
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    599,
+    113,
+    146
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    599,
+    113,
+    146
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    599,
+    113,
+    146
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    599,
+    113,
+    146
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    599,
+    113,
+    146
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    753,
+    113,
+    146
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    753,
+    113,
+    146
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    753,
+    113,
+    146
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    753,
+    113,
+    162
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    758,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    753,
+    113,
+    146
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    753,
+    113,
+    146
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    753,
+    113,
+    146
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    923,
+    113,
+    146
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    923,
+    113,
+    146
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    923,
+    113,
+    146
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    923,
+    113,
+    146
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    923,
+    113,
+    146
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    923,
+    113,
+    146
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    923,
+    113,
+    146
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    928,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1077,
+    113,
+    146
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1077,
+    113,
+    146
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1077,
+    113,
+    146
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1077,
+    113,
+    146
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1077,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1077,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1077,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1082,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1231,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1231,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1231,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1231,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1231,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1231,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1231,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1236,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1385,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1385,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1385,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1385,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1385,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1385,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1385,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1390,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1539,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1544,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1539,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1544,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1539,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1544,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1539,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1544,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1539,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1544,
+    103,
+    132
+   ],
+   [
+    "0 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Add card",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Add card",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1246
+   ]
+  ]
+ },
+ "picker": {
+  "path": "/tables/new",
+  "body": [
+   1366,
+   1120,
+   0
+  ],
+  "text": "Choose a card\nClose\nLanguage\nEnglish\nEspañol\n\nChoose a card for Row 1, column 1.\n\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n18\nCard 18 ·\nEl Violoncello\n19\nCard 19 ·\nLa Garza\n20\nCard 20 ·\nEl Pájaro\n21\nCard 21 ·\nLa Mano\n22\nCard 22 ·\nLa Bota\n23\nCard 23 ·\nLa Luna\n24\nCard 24 ·\nEl Cotorro\n25\nCard 25 ·\nEl Borracho\n26\nCard 26 ·\nEl Negrito\n27\nCard 27 ·\nEl Corazón\n28\nCard 28 ·\nLa Sandía\n29\nCard 29 ·\nEl Tambor\n30\nCard 30 ·\nEl Camarón\n31\nCar",
+  "controls": [
+   [
+    "Choose a card",
+    831,
+    30,
+    193,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "search",
+    831,
+    258,
+    510,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    831,
+    330,
+    122,
+    142
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    836,
+    335,
+    112,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    961,
+    330,
+    122,
+    142
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    966,
+    335,
+    112,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    1090,
+    330,
+    122,
+    142
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    1095,
+    335,
+    112,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    1220,
+    330,
+    122,
+    142
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    1225,
+    335,
+    112,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    831,
+    480,
+    122,
+    142
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    836,
+    485,
+    112,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    961,
+    480,
+    122,
+    142
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    966,
+    485,
+    112,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1090,
+    480,
+    122,
+    142
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1095,
+    485,
+    112,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    1220,
+    480,
+    122,
+    142
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    1225,
+    485,
+    112,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    831,
+    630,
+    122,
+    142
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    836,
+    635,
+    112,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    961,
+    630,
+    122,
+    142
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    966,
+    635,
+    112,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    1090,
+    630,
+    122,
+    142
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    1095,
+    635,
+    112,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    1220,
+    630,
+    122,
+    142
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    1225,
+    635,
+    112,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    831,
+    780,
+    122,
+    142
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    836,
+    785,
+    112,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    961,
+    780,
+    122,
+    142
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    966,
+    785,
+    112,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    1090,
+    780,
+    122,
+    142
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    1095,
+    785,
+    112,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    1220,
+    780,
+    122,
+    142
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    1225,
+    785,
+    112,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    831,
+    930,
+    122,
+    142
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    836,
+    935,
+    112,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    961,
+    930,
+    122,
+    142
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    966,
+    935,
+    112,
+    132
+   ],
+   [
+    "Card 19, La Garza",
+    1090,
+    930,
+    122,
+    142
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    1095,
+    935,
+    112,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1220,
+    930,
+    122,
+    142
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1225,
+    935,
+    112,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    831,
+    1080,
+    122,
+    142
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    836,
+    1085,
+    112,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    961,
+    1080,
+    122,
+    142
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    966,
+    1085,
+    112,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    1090,
+    1080,
+    122,
+    142
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    1095,
+    1085,
+    112,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    1220,
+    1080,
+    122,
+    142
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    1225,
+    1085,
+    112,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    831,
+    1230,
+    122,
+    142
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    836,
+    1235,
+    112,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    961,
+    1230,
+    122,
+    142
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    966,
+    1235,
+    112,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1090,
+    1230,
+    122,
+    142
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1095,
+    1235,
+    112,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1220,
+    1230,
+    122,
+    142
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1225,
+    1235,
+    112,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    831,
+    1380,
+    122,
+    142
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    836,
+    1385,
+    112,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    961,
+    1380,
+    122,
+    142
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    966,
+    1385,
+    112,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    1090,
+    1380,
+    122,
+    142
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    1095,
+    1385,
+    112,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    1220,
+    1380,
+    122,
+    142
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    1225,
+    1385,
+    112,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    831,
+    1530,
+    122,
+    142
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    836,
+    1535,
+    112,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    961,
+    1530,
+    122,
+    142
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    966,
+    1535,
+    112,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1090,
+    1530,
+    122,
+    142
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1095,
+    1535,
+    112,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    1220,
+    1530,
+    122,
+    142
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    1225,
+    1535,
+    112,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    831,
+    1680,
+    122,
+    142
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    836,
+    1685,
+    112,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    961,
+    1680,
+    122,
+    142
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    966,
+    1685,
+    112,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    1090,
+    1680,
+    122,
+    142
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    1095,
+    1685,
+    112,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    1220,
+    1680,
+    122,
+    142
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    1225,
+    1685,
+    112,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    831,
+    1830,
+    122,
+    142
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    836,
+    1835,
+    112,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    961,
+    1830,
+    122,
+    142
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    966,
+    1835,
+    112,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    1090,
+    1830,
+    122,
+    142
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    1095,
+    1835,
+    112,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    1220,
+    1830,
+    122,
+    142
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    1225,
+    1835,
+    112,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    831,
+    1980,
+    122,
+    142
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    836,
+    1985,
+    112,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    961,
+    1980,
+    122,
+    142
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    966,
+    1985,
+    112,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    1090,
+    1980,
+    122,
+    142
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    1095,
+    1985,
+    112,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1220,
+    1980,
+    122,
+    142
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1225,
+    1985,
+    112,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    831,
+    2130,
+    122,
+    142
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    836,
+    2135,
+    112,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    961,
+    2130,
+    122,
+    142
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    966,
+    2135,
+    112,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    1090,
+    2130,
+    122,
+    142
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    1095,
+    2135,
+    112,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    1220,
+    2130,
+    122,
+    142
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    1225,
+    2135,
+    112,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    831,
+    2280,
+    122,
+    142
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    836,
+    2285,
+    112,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    961,
+    2280,
+    122,
+    142
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    966,
+    2285,
+    112,
+    132
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1246
+   ],
+   [
+    "DIALOG",
+    766,
+    2445
+   ]
+  ]
+ },
+ "duplicate": {
+  "path": "/tables/new",
+  "body": [
+   1366,
+   1120,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nNext cell · Row 1, column 3\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n✓ Used in this table\n18\nCard 18 ·\nEl Violoncello\n19\nCard 19 ·\nLa Garza\n20\nCard 20 ·\nEl Pájaro\n21\nCard 21 ·\nLa Mano\n22\nCard 22 ·\nLa Bota\n23\nCard 23 ·\nLa Luna\n24\nCard 24 ·\nEl Cotorro\n25\nCard 25 ·\nEl Borracho\n26\nCard 26 ·\nEl Negrito\n27\nCard 27 ·\nEl Coraz",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "Next cell · Row 1, column 3",
+    490,
+    310,
+    196,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    146
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    146
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    146
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    146
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    146
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    599,
+    113,
+    146
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    599,
+    113,
+    146
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    599,
+    113,
+    146
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    599,
+    113,
+    146
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    599,
+    113,
+    146
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    599,
+    113,
+    146
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    599,
+    113,
+    146
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    753,
+    113,
+    146
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    753,
+    113,
+    146
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    753,
+    113,
+    186
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    753,
+    113,
+    162
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    758,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    753,
+    113,
+    146
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    753,
+    113,
+    146
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    753,
+    113,
+    146
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    947,
+    113,
+    146
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    947,
+    113,
+    146
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    947,
+    113,
+    146
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    947,
+    113,
+    146
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    947,
+    113,
+    146
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    947,
+    113,
+    146
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    947,
+    113,
+    146
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1101,
+    113,
+    146
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1101,
+    113,
+    146
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1101,
+    113,
+    146
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1101,
+    113,
+    146
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1101,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1101,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1101,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1255,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1255,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1255,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1255,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1255,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1255,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1255,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1409,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1409,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1409,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1409,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1409,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1409,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1409,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1563,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1563,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1563,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1563,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1563,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1568,
+    103,
+    132
+   ],
+   [
+    "2 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 17, El Bandolón",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 17, El Bandolón",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1270
+   ]
+  ]
+ },
+ "validation": {
+  "path": "/tables/new",
+  "body": [
+   1366,
+   1120,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nNext cell · Row 1, column 3\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n✓ Used in this table\n18\nCard 18 ·\nEl Violoncello\n19\nCard 19 ·\nLa Garza\n20\nCard 20 ·\nEl Pájaro\n21\nCard 21 ·\nLa Mano\n22\nCard 22 ·\nLa Bota\n23\nCard 23 ·\nLa Luna\n24\nCard 24 ·\nEl Cotorro\n25\nCard 25 ·\nEl Borracho\n26\nCard 26 ·\nEl Negrito\n27\nCard 27 ·\nEl Coraz",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "Next cell · Row 1, column 3",
+    490,
+    310,
+    196,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    146
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    146
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    146
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    146
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    146
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    599,
+    113,
+    146
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    599,
+    113,
+    146
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    599,
+    113,
+    146
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    599,
+    113,
+    146
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    599,
+    113,
+    146
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    599,
+    113,
+    146
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    599,
+    113,
+    146
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    753,
+    113,
+    146
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    753,
+    113,
+    146
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    753,
+    113,
+    186
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    753,
+    113,
+    162
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    758,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    753,
+    113,
+    146
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    753,
+    113,
+    146
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    753,
+    113,
+    146
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    947,
+    113,
+    146
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    947,
+    113,
+    146
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    947,
+    113,
+    146
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    947,
+    113,
+    146
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    947,
+    113,
+    146
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    947,
+    113,
+    146
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    947,
+    113,
+    146
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    952,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1101,
+    113,
+    146
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1101,
+    113,
+    146
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1101,
+    113,
+    146
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1101,
+    113,
+    146
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1101,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1101,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1101,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1106,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1255,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1255,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1255,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1255,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1255,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1255,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1255,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1260,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1409,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1409,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1409,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1409,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1409,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1409,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1409,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1414,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1563,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1563,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1563,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1563,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1568,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1563,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1568,
+    103,
+    132
+   ],
+   [
+    "2 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 17, El Bandolón",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 17, El Bandolón",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Fill all 16 cells with different card numbers",
+    112,
+    710,
+    256,
+    40
+   ],
+   [
+    "Save table",
+    112,
+    762,
+    123,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1270
+   ]
+  ]
+ },
+ "filled": {
+  "path": "/tables/new",
+  "body": [
+   1366,
+   1120,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nAll 16 cells are filled. Review and save your table.\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n✓ Used in this table\n18\nCard 18 ·\nEl Violoncello\n✓ Used in this table\n19\nCard 19 ·\nLa Garza\n✓ Used in this table\n20\nCard 20 ·\nEl Pájaro\n✓ Used in this table\n21\nCard 21 ·\nLa Mano\n✓ Used in this table\n22\nCard 22 ·\nLa Bota\n✓ Used",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "All 16 cells are filled. Review and save your",
+    490,
+    310,
+    355,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    146
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    146
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    146
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    146
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    146
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    599,
+    113,
+    146
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    599,
+    113,
+    146
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    599,
+    113,
+    146
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    599,
+    113,
+    146
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    599,
+    113,
+    146
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    599,
+    113,
+    146
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    599,
+    113,
+    146
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    753,
+    113,
+    146
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    753,
+    113,
+    146
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    753,
+    113,
+    186
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    753,
+    113,
+    206
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    758,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    753,
+    113,
+    186
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    753,
+    113,
+    186
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    753,
+    113,
+    186
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    967,
+    113,
+    186
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    967,
+    113,
+    186
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    967,
+    113,
+    186
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    967,
+    113,
+    186
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    967,
+    113,
+    186
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    967,
+    113,
+    186
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    967,
+    113,
+    186
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1161,
+    113,
+    186
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1161,
+    113,
+    186
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1161,
+    113,
+    186
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1161,
+    113,
+    186
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1161,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1161,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1161,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1355,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1355,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1355,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1355,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1355,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1355,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1355,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1509,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1509,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1509,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1509,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1509,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1509,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1509,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1663,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1663,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1663,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1663,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1663,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1668,
+    103,
+    132
+   ],
+   [
+    "16 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 17, El Bandolón",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 18, El Violoncello",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Card 19, La Garza",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Card 20, El Pájaro",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Card 21, La Mano",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Card 22, La Bota",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Card 23, La Luna",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Card 24, El Cotorro",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Card 25, El Borracho",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Card 26, El Negrito",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Card 27, El Corazón",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Card 28, La Sandía",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Card 29, El Tambor",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Card 30, El Camarón",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Card 31, Las Jaras",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Card 32, El Músico",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1370
+   ]
+  ]
+ },
+ "saved": {
+  "path": "/tables/1",
+  "body": [
+   1366,
+   1210,
+   0
+  ],
+  "text": "Back to tables\nEdit table 1\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nAll 16 cells are filled. Review and save your table.\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n✓ Used in this table\n18\nCard 18 ·\nEl Violoncello\n✓ Used in this table\n19\nCard 19 ·\nLa Garza\n✓ Used in this table\n20\nCard 20 ·\nEl Pájaro\n✓ Used in this table\n21\nCard 21 ·\nLa Mano\n✓ Used in this table\n22\nCard 22 ·\nLa Bota\n✓ U",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "Edit table 1",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "All 16 cells are filled. Review and save your",
+    490,
+    310,
+    355,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    146
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    146
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    146
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    146
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    146
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    599,
+    113,
+    146
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    599,
+    113,
+    146
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    599,
+    113,
+    146
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    599,
+    113,
+    146
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    599,
+    113,
+    146
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    599,
+    113,
+    146
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    599,
+    113,
+    146
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    604,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    753,
+    113,
+    146
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    753,
+    113,
+    146
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    753,
+    113,
+    186
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    753,
+    113,
+    206
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    758,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    753,
+    113,
+    186
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    753,
+    113,
+    186
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    753,
+    113,
+    186
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    758,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    967,
+    113,
+    186
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    967,
+    113,
+    186
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    967,
+    113,
+    186
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    967,
+    113,
+    186
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    967,
+    113,
+    186
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    967,
+    113,
+    186
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    967,
+    113,
+    186
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    972,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1161,
+    113,
+    186
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1161,
+    113,
+    186
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1161,
+    113,
+    186
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1161,
+    113,
+    186
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1161,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1161,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1161,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1166,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1355,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1355,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1355,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1355,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1355,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1355,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1355,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1360,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1509,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1509,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1509,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1509,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1509,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1509,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1509,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1514,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1663,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1663,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1663,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1663,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1668,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1663,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1668,
+    103,
+    132
+   ],
+   [
+    "16 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 17, El Bandolón",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 18, El Violoncello",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Card 19, La Garza",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Card 20, El Pájaro",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Card 21, La Mano",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Card 22, La Bota",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Card 23, La Luna",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Card 24, El Cotorro",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Card 25, El Borracho",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Card 26, El Negrito",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Card 27, El Corazón",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Card 28, La Sandía",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Card 29, El Tambor",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Card 30, El Camarón",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Card 31, Las Jaras",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Card 32, El Músico",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ],
+   [
+    "Delete table",
+    112,
+    770,
+    137,
+    48
+   ],
+   [
+    "Add another table",
+    48,
+    1028,
+    153,
+    48
+   ],
+   [
+    "Choose tables to play",
+    213,
+    1028,
+    207,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1370
+   ]
+  ]
+ },
+ "one": {
+  "path": "/tables",
+  "body": [
+   1366,
+   830,
+   0
+  ],
+  "text": "Tables\nAdd table\nStart from photo\n\n1 saved table\n\nTable 1\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La Sandía\n28\nRow 4, column 1: Card 29, El Tambor\n29\nRow 4, column 2: Card 30, El Camarón\n30\nRow 4, column 3: Card 31, Las Jaras\n31\nRow 4, column 4: Card 32, El Músico\n32\nEdit table 1",
+  "controls": [
+   [
+    "Tables",
+    32,
+    108,
+    129,
+    49
+   ],
+   [
+    "Add table",
+    1113,
+    109,
+    97,
+    48
+   ],
+   [
+    "Start from photo",
+    1222,
+    109,
+    112,
+    48
+   ],
+   [
+    "Table 1",
+    57,
+    262,
+    194,
+    29
+   ],
+   [
+    "Edit table 1",
+    57,
+    639,
+    74,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "photo": {
+  "path": "/tables/new/photo",
+  "body": [
+   1366,
+   893,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nPhoto prefill\nUpload photo\nOpen camera\nContinue manually\n\n0 of 16 cells filled\n\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\nSave table",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Photo prefill",
+    515,
+    247,
+    794,
+    29
+   ],
+   [
+    "Upload photo",
+    515,
+    288,
+    150,
+    48
+   ],
+   [
+    "Open camera",
+    676,
+    288,
+    148,
+    48
+   ],
+   [
+    "Continue manually",
+    515,
+    348,
+    143,
+    48
+   ],
+   [
+    "0 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Add card",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Add card",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "denied": {
+  "path": "/tables/new/photo",
+  "body": [
+   1366,
+   893,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nPhoto prefill\nUpload photo\nOpen camera\n\nOpening camera…\n\nContinue manually\n\n0 of 16 cells filled\n\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\nSave table",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Photo prefill",
+    515,
+    247,
+    794,
+    29
+   ],
+   [
+    "Upload photo",
+    515,
+    288,
+    150,
+    48
+   ],
+   [
+    "Open camera",
+    676,
+    288,
+    148,
+    48
+   ],
+   [
+    "Opening camera…",
+    515,
+    348,
+    794,
+    20
+   ],
+   [
+    "Continue manually",
+    515,
+    380,
+    143,
+    48
+   ],
+   [
+    "0 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Add card",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Add card",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "preview": {
+  "path": "/tables/new/photo",
+  "body": [
+   1366,
+   1011,
+   0
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nPhoto prefill\nUpload photo\nOpen camera\n\nAnalyzing sends only the selected photo to an external recognition provider. The provider may retain it under its data policy.\n\nRead the provider’s data policy\nAnalyze photo\nContinue manually\n\n0 of 16 cells filled\n\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\nSave table",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Photo prefill",
+    515,
+    247,
+    794,
+    29
+   ],
+   [
+    "Upload photo",
+    515,
+    288,
+    150,
+    48
+   ],
+   [
+    "Open camera",
+    676,
+    288,
+    148,
+    48
+   ],
+   [
+    "Read the provider’s data policy",
+    515,
+    760,
+    209,
+    48
+   ],
+   [
+    "Analyze photo",
+    515,
+    820,
+    157,
+    48
+   ],
+   [
+    "Continue manually",
+    684,
+    820,
+    143,
+    48
+   ],
+   [
+    "0 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Add card",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Add card",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "timeout": {
+  "path": "/tables/new/photo",
+  "body": [
+   1366,
+   1043,
+   275
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nPhoto prefill\nUpload photo\nOpen camera\n\nAnalyzing sends only the selected photo to an external recognition provider. The provider may retain it under its data policy.\n\nRead the provider’s data policy\n\nPhoto analysis failed. Retry or continue manually.\n\nRetry analysis\nContinue manually\n\n0 of 16 cells filled\n\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\nSave table",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    -187,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    -129,
+    1302,
+    38
+   ],
+   [
+    "Photo prefill",
+    515,
+    -28,
+    794,
+    29
+   ],
+   [
+    "Upload photo",
+    515,
+    13,
+    150,
+    48
+   ],
+   [
+    "Open camera",
+    676,
+    13,
+    148,
+    48
+   ],
+   [
+    "Read the provider’s data policy",
+    515,
+    485,
+    209,
+    48
+   ],
+   [
+    "Photo analysis failed. Retry or continue manu",
+    515,
+    545,
+    794,
+    20
+   ],
+   [
+    "Retry analysis",
+    515,
+    577,
+    155,
+    48
+   ],
+   [
+    "Continue manually",
+    682,
+    577,
+    143,
+    48
+   ],
+   [
+    "0 of 16 cells filled",
+    112,
+    33,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Add card",
+    112,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Add card",
+    178,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Add card",
+    243,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Add card",
+    112,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Add card",
+    178,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Add card",
+    243,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Add card",
+    308,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Add card",
+    112,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Add card",
+    178,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Add card",
+    243,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Add card",
+    308,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Add card",
+    112,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Add card",
+    178,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Add card",
+    243,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Add card",
+    308,
+    389,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    504,
+    123,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "review": {
+  "path": "/tables/new/photo",
+  "body": [
+   1366,
+   1470,
+   275
+  ],
+  "text": "Back to tables\nNew table\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\nOriginal photo for review\n\n3 cells need review. Select a marked cell to correct it.\n\nNext cell · Row 1, column 4\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n✓ Used in this table\n2\nCard 2 ·\nEl Diablito\n✓ Used in this table\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n✓ Used in this table\n6\nCard 6 ·\nLa Sirena\n✓ Used in this table\n7\nCard 7 ·\nLa Escalera\n✓ Used in this table\n8\nCard 8 ·\nLa Botella\n✓ Used in this table\n9\nCard 9 ·\nEl Barril\n✓ Used in this table\n10\nCard 10 ·\nEl Árbol\n✓ Used in this table\n11\nCard 11 ·\nEl Melón\n✓ Used in this table\n12\nCard 12 ·\nEl Valiente\n✓ Used in this table\n13\nCard 13 ·\nEl Gorrito\n✓ Used in this table\n14\nCard 14 ·\nLa Muerte\n✓ Used",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    -187,
+    96,
+    48
+   ],
+   [
+    "New table",
+    32,
+    -129,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    -53,
+    177,
+    48
+   ],
+   [
+    "3 cells need review. Select a marked cell to ",
+    802,
+    245,
+    515,
+    24
+   ],
+   [
+    "Next cell · Row 1, column 4",
+    490,
+    385,
+    196,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    361,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    453,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    520,
+    113,
+    186
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    520,
+    113,
+    186
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    520,
+    113,
+    146
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    520,
+    113,
+    146
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    520,
+    113,
+    186
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    520,
+    113,
+    186
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    520,
+    113,
+    186
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    525,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    714,
+    113,
+    186
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    714,
+    113,
+    186
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    714,
+    113,
+    186
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    714,
+    113,
+    186
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    714,
+    113,
+    186
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    714,
+    113,
+    186
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    714,
+    113,
+    186
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    719,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    908,
+    113,
+    186
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    908,
+    113,
+    186
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    908,
+    113,
+    146
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    908,
+    113,
+    162
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    913,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    908,
+    113,
+    146
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    908,
+    113,
+    146
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    908,
+    113,
+    146
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    913,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    1102,
+    113,
+    146
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    1102,
+    113,
+    146
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    1102,
+    113,
+    146
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    1102,
+    113,
+    146
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    1102,
+    113,
+    146
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    1102,
+    113,
+    146
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    1102,
+    113,
+    146
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    1107,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1256,
+    113,
+    146
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1256,
+    113,
+    146
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1256,
+    113,
+    146
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1256,
+    113,
+    146
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1256,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1256,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1256,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1261,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1410,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1410,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1410,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1410,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1410,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1410,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1410,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1415,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1564,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1564,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1564,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1564,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1564,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1564,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1564,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1569,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1718,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1723,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1718,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1723,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1718,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1723,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1718,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1723,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1718,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1723,
+    103,
+    132
+   ],
+   [
+    "15 of 16 cells filled",
+    112,
+    33,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 1, El Gallo",
+    112,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 2, El Diablito",
+    178,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Card 2, El Diablito",
+    243,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Add card",
+    308,
+    65,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Card 5, El Paraguas",
+    112,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Card 6, La Sirena",
+    178,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Card 7, La Escalera",
+    243,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Card 8, La Botella",
+    308,
+    173,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Card 9, El Barril",
+    112,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Card 10, El Árbol",
+    178,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Card 11, El Melón",
+    243,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Card 12, El Valiente",
+    308,
+    281,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Card 13, El Gorrito",
+    112,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Card 14, La Muerte",
+    178,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Card 15, La Pera",
+    243,
+    389,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Card 16, La Bandera",
+    308,
+    389,
+    60,
+    103
+   ],
+   [
+    "Review the suggestions, correct any mistakes,",
+    112,
+    504,
+    256,
+    60
+   ],
+   [
+    "Save table",
+    112,
+    576,
+    123,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1350
+   ]
+  ]
+ },
+ "second": {
+  "path": "/tables/2",
+  "body": [
+   1366,
+   1210,
+   0
+  ],
+  "text": "Back to tables\nEdit table 2\n\nAdd a different card to each of the 16 cells.\n\nStart from photo\n\nAll 16 cells are filled. Review and save your table.\n\nUndo last selection\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n✓ Used in this table\n2\nCard 2 ·\nEl Diablito\n✓ Used in this table\n3\nCard 3 ·\nLa Dama\n✓ Used in this table\n4\nCard 4 ·\nEl Catrín\n✓ Used in this table\n5\nCard 5 ·\nEl Paraguas\n✓ Used in this table\n6\nCard 6 ·\nLa Sirena\n✓ Used in this table\n7\nCard 7 ·\nLa Escalera\n✓ Used in this table\n8\nCard 8 ·\nLa Botella\n✓ Used in this table\n9\nCard 9 ·\nEl Barril\n✓ Used in this table\n10\nCard 10 ·\nEl Árbol\n✓ Used in this table\n11\nCard 11 ·\nEl Melón\n✓ Used in this table\n12\nCard 12 ·\nEl Valiente\n✓ Used in this table\n13\nCard 13 ·\nEl Gorrito\n✓ Used in this table\n14\nCard 14 ·\nLa Muerte\n✓ Used in this table",
+  "controls": [
+   [
+    "Back to tables",
+    32,
+    88,
+    96,
+    48
+   ],
+   [
+    "Edit table 2",
+    32,
+    146,
+    1302,
+    38
+   ],
+   [
+    "Start from photo",
+    490,
+    222,
+    177,
+    48
+   ],
+   [
+    "All 16 cells are filled. Review and save your",
+    490,
+    310,
+    355,
+    24
+   ],
+   [
+    "Undo last selection",
+    1136,
+    286,
+    198,
+    48
+   ],
+   [
+    "search",
+    490,
+    378,
+    844,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    493,
+    445,
+    113,
+    186
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    498,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 2, El Diablito",
+    614,
+    445,
+    113,
+    186
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    619,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 3, La Dama",
+    734,
+    445,
+    113,
+    186
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    739,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 4, El Catrín",
+    855,
+    445,
+    113,
+    186
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    860,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 5, El Paraguas",
+    976,
+    445,
+    113,
+    186
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    981,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 6, La Sirena",
+    1097,
+    445,
+    113,
+    186
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    1102,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 7, La Escalera",
+    1218,
+    445,
+    113,
+    186
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1223,
+    450,
+    103,
+    132
+   ],
+   [
+    "Card 8, La Botella",
+    493,
+    639,
+    113,
+    186
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    498,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 9, El Barril",
+    614,
+    639,
+    113,
+    186
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    619,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 10, El Árbol",
+    734,
+    639,
+    113,
+    186
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    739,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 11, El Melón",
+    855,
+    639,
+    113,
+    186
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    860,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 12, El Valiente",
+    976,
+    639,
+    113,
+    186
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    981,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 13, El Gorrito",
+    1097,
+    639,
+    113,
+    186
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    1102,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 14, La Muerte",
+    1218,
+    639,
+    113,
+    186
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    1223,
+    644,
+    103,
+    132
+   ],
+   [
+    "Card 15, La Pera",
+    493,
+    833,
+    113,
+    186
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    498,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 16, La Bandera",
+    614,
+    833,
+    113,
+    186
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    619,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 17, El Bandolón",
+    734,
+    833,
+    113,
+    146
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    739,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 18, El Violoncello",
+    855,
+    833,
+    113,
+    162
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    860,
+    838,
+    103,
+    152
+   ],
+   [
+    "Card 19, La Garza",
+    976,
+    833,
+    113,
+    146
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    981,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 20, El Pájaro",
+    1097,
+    833,
+    113,
+    146
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    1102,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 21, La Mano",
+    1218,
+    833,
+    113,
+    146
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    1223,
+    838,
+    103,
+    132
+   ],
+   [
+    "Card 22, La Bota",
+    493,
+    1027,
+    113,
+    146
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    498,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 23, La Luna",
+    614,
+    1027,
+    113,
+    146
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    619,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 24, El Cotorro",
+    734,
+    1027,
+    113,
+    146
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    739,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 25, El Borracho",
+    855,
+    1027,
+    113,
+    146
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    860,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 26, El Negrito",
+    976,
+    1027,
+    113,
+    146
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    981,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 27, El Corazón",
+    1097,
+    1027,
+    113,
+    146
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    1102,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 28, La Sandía",
+    1218,
+    1027,
+    113,
+    146
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    1223,
+    1032,
+    103,
+    132
+   ],
+   [
+    "Card 29, El Tambor",
+    493,
+    1181,
+    113,
+    146
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    498,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 30, El Camarón",
+    614,
+    1181,
+    113,
+    146
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    619,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 31, Las Jaras",
+    734,
+    1181,
+    113,
+    146
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    739,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 32, El Músico",
+    855,
+    1181,
+    113,
+    146
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    860,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 33, La Araña",
+    976,
+    1181,
+    113,
+    146
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    981,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 34, El Soldado",
+    1097,
+    1181,
+    113,
+    146
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    1102,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 35, La Estrella",
+    1218,
+    1181,
+    113,
+    146
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    1223,
+    1186,
+    103,
+    132
+   ],
+   [
+    "Card 36, El Cazo",
+    493,
+    1335,
+    113,
+    146
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    498,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 37, El Mundo",
+    614,
+    1335,
+    113,
+    146
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    619,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 38, El Apache",
+    734,
+    1335,
+    113,
+    146
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    739,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 39, El Nopal",
+    855,
+    1335,
+    113,
+    146
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    860,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 40, El Alacrán",
+    976,
+    1335,
+    113,
+    146
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    981,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 41, La Rosa",
+    1097,
+    1335,
+    113,
+    146
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    1102,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 42, La Calavera",
+    1218,
+    1335,
+    113,
+    146
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    1223,
+    1340,
+    103,
+    132
+   ],
+   [
+    "Card 43, La Campana",
+    493,
+    1489,
+    113,
+    146
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    498,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 44, El Cantarito",
+    614,
+    1489,
+    113,
+    146
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    619,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 45, El Venado",
+    734,
+    1489,
+    113,
+    146
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    739,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 46, El Sol",
+    855,
+    1489,
+    113,
+    146
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    860,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 47, La Corona",
+    976,
+    1489,
+    113,
+    146
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    981,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 48, La Chalupa",
+    1097,
+    1489,
+    113,
+    146
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1102,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 49, El Pino",
+    1218,
+    1489,
+    113,
+    146
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    1223,
+    1494,
+    103,
+    132
+   ],
+   [
+    "Card 50, El Pescado",
+    493,
+    1643,
+    113,
+    146
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    498,
+    1648,
+    103,
+    132
+   ],
+   [
+    "Card 51, La Palma",
+    614,
+    1643,
+    113,
+    146
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    619,
+    1648,
+    103,
+    132
+   ],
+   [
+    "Card 52, La Maceta",
+    734,
+    1643,
+    113,
+    146
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    739,
+    1648,
+    103,
+    132
+   ],
+   [
+    "Card 53, El Arpa",
+    855,
+    1643,
+    113,
+    146
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    860,
+    1648,
+    103,
+    132
+   ],
+   [
+    "Card 54, La Rana",
+    976,
+    1643,
+    113,
+    146
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    981,
+    1648,
+    103,
+    132
+   ],
+   [
+    "16 of 16 cells filled",
+    112,
+    239,
+    256,
+    20
+   ],
+   [
+    "Row 1, column 1: Card 1, El Gallo",
+    112,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 2: Card 2, El Diablito",
+    178,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 3: Card 3, La Dama",
+    243,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 1, column 4: Card 4, El Catrín",
+    308,
+    271,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 1: Card 5, El Paraguas",
+    112,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 2: Card 6, La Sirena",
+    178,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 3: Card 7, La Escalera",
+    243,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 2, column 4: Card 8, La Botella",
+    308,
+    379,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 1: Card 9, El Barril",
+    112,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 2: Card 10, El Árbol",
+    178,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 3: Card 11, El Melón",
+    243,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 3, column 4: Card 12, El Valiente",
+    308,
+    487,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 1: Card 13, El Gorrito",
+    112,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 2: Card 14, La Muerte",
+    178,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 3: Card 15, La Pera",
+    243,
+    595,
+    60,
+    103
+   ],
+   [
+    "Row 4, column 4: Card 16, La Bandera",
+    308,
+    595,
+    60,
+    103
+   ],
+   [
+    "Save table",
+    112,
+    710,
+    123,
+    48
+   ],
+   [
+    "Delete table",
+    112,
+    770,
+    137,
+    48
+   ],
+   [
+    "Add another table",
+    48,
+    1028,
+    153,
+    48
+   ],
+   [
+    "Choose tables to play",
+    213,
+    1028,
+    207,
+    48
+   ]
+  ],
+  "scroll": [
+   [
+    "UL",
+    560,
+    1350
+   ]
+  ]
+ },
+ "library": {
+  "path": "/cards",
+  "body": [
+   1366,
+   2379,
+   0
+  ],
+  "text": "Card library\n\nChoose a card to edit its name.\n\n54 cards in the deck\n\nFind a card by number or name\n1\nCard 1 ·\nEl Gallo\n2\nCard 2 ·\nEl Diablito\n3\nCard 3 ·\nLa Dama\n4\nCard 4 ·\nEl Catrín\n5\nCard 5 ·\nEl Paraguas\n6\nCard 6 ·\nLa Sirena\n7\nCard 7 ·\nLa Escalera\n8\nCard 8 ·\nLa Botella\n9\nCard 9 ·\nEl Barril\n10\nCard 10 ·\nEl Árbol\n11\nCard 11 ·\nEl Melón\n12\nCard 12 ·\nEl Valiente\n13\nCard 13 ·\nEl Gorrito\n14\nCard 14 ·\nLa Muerte\n15\nCard 15 ·\nLa Pera\n16\nCard 16 ·\nLa Bandera\n17\nCard 17 ·\nEl Bandolón\n18\nCard 18 ·\nEl Violoncello\n19\nCard 19 ·\nLa Garza\n20\nCard 20 ·\nEl Pájaro\n21\nCard 21 ·\nLa Mano\n22\nCard 22 ·\nLa Bota\n23\nCard 23 ·\nLa Luna\n24\nCard 24 ·\nEl Cotorro\n25\nCard 25 ·\nEl Borracho\n26\nCard 26 ·\nEl Negrito\n27\nCard 27 ·\nEl Corazón\n28\nCard 28 ·\nLa Sandía\n29\nCard 29 ·\nEl Tambor\n30\nCard 30 ·\nEl Camarón\n31\nCard 31 ·\nLas Ja",
+  "controls": [
+   [
+    "Card library",
+    32,
+    108,
+    1302,
+    49
+   ],
+   [
+    "search",
+    32,
+    301,
+    1302,
+    48
+   ],
+   [
+    "Card 1, El Gallo",
+    32,
+    373,
+    149,
+    256
+   ],
+   [
+    "1\nCard 1 ·\nEl Gallo",
+    41,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 2, El Diablito",
+    197,
+    373,
+    149,
+    256
+   ],
+   [
+    "2\nCard 2 ·\nEl Diablito",
+    206,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 3, La Dama",
+    362,
+    373,
+    149,
+    256
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    371,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 4, El Catrín",
+    526,
+    373,
+    149,
+    256
+   ],
+   [
+    "4\nCard 4 ·\nEl Catrín",
+    535,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 5, El Paraguas",
+    691,
+    373,
+    149,
+    256
+   ],
+   [
+    "5\nCard 5 ·\nEl Paraguas",
+    700,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 6, La Sirena",
+    856,
+    373,
+    149,
+    256
+   ],
+   [
+    "6\nCard 6 ·\nLa Sirena",
+    865,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 7, La Escalera",
+    1021,
+    373,
+    149,
+    256
+   ],
+   [
+    "7\nCard 7 ·\nLa Escalera",
+    1030,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 8, La Botella",
+    1185,
+    373,
+    149,
+    256
+   ],
+   [
+    "8\nCard 8 ·\nLa Botella",
+    1194,
+    390,
+    131,
+    222
+   ],
+   [
+    "Card 9, El Barril",
+    32,
+    645,
+    149,
+    256
+   ],
+   [
+    "9\nCard 9 ·\nEl Barril",
+    41,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 10, El Árbol",
+    197,
+    645,
+    149,
+    256
+   ],
+   [
+    "10\nCard 10 ·\nEl Árbol",
+    206,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 11, El Melón",
+    362,
+    645,
+    149,
+    256
+   ],
+   [
+    "11\nCard 11 ·\nEl Melón",
+    371,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 12, El Valiente",
+    526,
+    645,
+    149,
+    256
+   ],
+   [
+    "12\nCard 12 ·\nEl Valiente",
+    535,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 13, El Gorrito",
+    691,
+    645,
+    149,
+    256
+   ],
+   [
+    "13\nCard 13 ·\nEl Gorrito",
+    700,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 14, La Muerte",
+    856,
+    645,
+    149,
+    256
+   ],
+   [
+    "14\nCard 14 ·\nLa Muerte",
+    865,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 15, La Pera",
+    1021,
+    645,
+    149,
+    256
+   ],
+   [
+    "15\nCard 15 ·\nLa Pera",
+    1030,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 16, La Bandera",
+    1185,
+    645,
+    149,
+    256
+   ],
+   [
+    "16\nCard 16 ·\nLa Bandera",
+    1194,
+    662,
+    131,
+    222
+   ],
+   [
+    "Card 17, El Bandolón",
+    32,
+    917,
+    149,
+    256
+   ],
+   [
+    "17\nCard 17 ·\nEl Bandolón",
+    41,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 18, El Violoncello",
+    197,
+    917,
+    149,
+    256
+   ],
+   [
+    "18\nCard 18 ·\nEl Violoncello",
+    206,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 19, La Garza",
+    362,
+    917,
+    149,
+    256
+   ],
+   [
+    "19\nCard 19 ·\nLa Garza",
+    371,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 20, El Pájaro",
+    526,
+    917,
+    149,
+    256
+   ],
+   [
+    "20\nCard 20 ·\nEl Pájaro",
+    535,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 21, La Mano",
+    691,
+    917,
+    149,
+    256
+   ],
+   [
+    "21\nCard 21 ·\nLa Mano",
+    700,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 22, La Bota",
+    856,
+    917,
+    149,
+    256
+   ],
+   [
+    "22\nCard 22 ·\nLa Bota",
+    865,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 23, La Luna",
+    1021,
+    917,
+    149,
+    256
+   ],
+   [
+    "23\nCard 23 ·\nLa Luna",
+    1030,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 24, El Cotorro",
+    1185,
+    917,
+    149,
+    256
+   ],
+   [
+    "24\nCard 24 ·\nEl Cotorro",
+    1194,
+    934,
+    131,
+    222
+   ],
+   [
+    "Card 25, El Borracho",
+    32,
+    1189,
+    149,
+    256
+   ],
+   [
+    "25\nCard 25 ·\nEl Borracho",
+    41,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 26, El Negrito",
+    197,
+    1189,
+    149,
+    256
+   ],
+   [
+    "26\nCard 26 ·\nEl Negrito",
+    206,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 27, El Corazón",
+    362,
+    1189,
+    149,
+    256
+   ],
+   [
+    "27\nCard 27 ·\nEl Corazón",
+    371,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 28, La Sandía",
+    526,
+    1189,
+    149,
+    256
+   ],
+   [
+    "28\nCard 28 ·\nLa Sandía",
+    535,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 29, El Tambor",
+    691,
+    1189,
+    149,
+    256
+   ],
+   [
+    "29\nCard 29 ·\nEl Tambor",
+    700,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 30, El Camarón",
+    856,
+    1189,
+    149,
+    256
+   ],
+   [
+    "30\nCard 30 ·\nEl Camarón",
+    865,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 31, Las Jaras",
+    1021,
+    1189,
+    149,
+    256
+   ],
+   [
+    "31\nCard 31 ·\nLas Jaras",
+    1030,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 32, El Músico",
+    1185,
+    1189,
+    149,
+    256
+   ],
+   [
+    "32\nCard 32 ·\nEl Músico",
+    1194,
+    1206,
+    131,
+    222
+   ],
+   [
+    "Card 33, La Araña",
+    32,
+    1461,
+    149,
+    256
+   ],
+   [
+    "33\nCard 33 ·\nLa Araña",
+    41,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 34, El Soldado",
+    197,
+    1461,
+    149,
+    256
+   ],
+   [
+    "34\nCard 34 ·\nEl Soldado",
+    206,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 35, La Estrella",
+    362,
+    1461,
+    149,
+    256
+   ],
+   [
+    "35\nCard 35 ·\nLa Estrella",
+    371,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 36, El Cazo",
+    526,
+    1461,
+    149,
+    256
+   ],
+   [
+    "36\nCard 36 ·\nEl Cazo",
+    535,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 37, El Mundo",
+    691,
+    1461,
+    149,
+    256
+   ],
+   [
+    "37\nCard 37 ·\nEl Mundo",
+    700,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 38, El Apache",
+    856,
+    1461,
+    149,
+    256
+   ],
+   [
+    "38\nCard 38 ·\nEl Apache",
+    865,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 39, El Nopal",
+    1021,
+    1461,
+    149,
+    256
+   ],
+   [
+    "39\nCard 39 ·\nEl Nopal",
+    1030,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 40, El Alacrán",
+    1185,
+    1461,
+    149,
+    256
+   ],
+   [
+    "40\nCard 40 ·\nEl Alacrán",
+    1194,
+    1478,
+    131,
+    222
+   ],
+   [
+    "Card 41, La Rosa",
+    32,
+    1733,
+    149,
+    256
+   ],
+   [
+    "41\nCard 41 ·\nLa Rosa",
+    41,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 42, La Calavera",
+    197,
+    1733,
+    149,
+    256
+   ],
+   [
+    "42\nCard 42 ·\nLa Calavera",
+    206,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 43, La Campana",
+    362,
+    1733,
+    149,
+    256
+   ],
+   [
+    "43\nCard 43 ·\nLa Campana",
+    371,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 44, El Cantarito",
+    526,
+    1733,
+    149,
+    256
+   ],
+   [
+    "44\nCard 44 ·\nEl Cantarito",
+    535,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 45, El Venado",
+    691,
+    1733,
+    149,
+    256
+   ],
+   [
+    "45\nCard 45 ·\nEl Venado",
+    700,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 46, El Sol",
+    856,
+    1733,
+    149,
+    256
+   ],
+   [
+    "46\nCard 46 ·\nEl Sol",
+    865,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 47, La Corona",
+    1021,
+    1733,
+    149,
+    256
+   ],
+   [
+    "47\nCard 47 ·\nLa Corona",
+    1030,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 48, La Chalupa",
+    1185,
+    1733,
+    149,
+    256
+   ],
+   [
+    "48\nCard 48 ·\nLa Chalupa",
+    1194,
+    1750,
+    131,
+    222
+   ],
+   [
+    "Card 49, El Pino",
+    32,
+    2005,
+    149,
+    256
+   ],
+   [
+    "49\nCard 49 ·\nEl Pino",
+    41,
+    2022,
+    131,
+    222
+   ],
+   [
+    "Card 50, El Pescado",
+    197,
+    2005,
+    149,
+    256
+   ],
+   [
+    "50\nCard 50 ·\nEl Pescado",
+    206,
+    2022,
+    131,
+    222
+   ],
+   [
+    "Card 51, La Palma",
+    362,
+    2005,
+    149,
+    256
+   ],
+   [
+    "51\nCard 51 ·\nLa Palma",
+    371,
+    2022,
+    131,
+    222
+   ],
+   [
+    "Card 52, La Maceta",
+    526,
+    2005,
+    149,
+    256
+   ],
+   [
+    "52\nCard 52 ·\nLa Maceta",
+    535,
+    2022,
+    131,
+    222
+   ],
+   [
+    "Card 53, El Arpa",
+    691,
+    2005,
+    149,
+    256
+   ],
+   [
+    "53\nCard 53 ·\nEl Arpa",
+    700,
+    2022,
+    131,
+    222
+   ],
+   [
+    "Card 54, La Rana",
+    856,
+    2005,
+    149,
+    256
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    865,
+    2022,
+    131,
+    222
+   ]
+  ],
+  "scroll": []
+ },
+ "rename": {
+  "path": "/cards",
+  "body": [
+   1366,
+   2379,
+   1611
+  ],
+  "text": "Edit La Rana\nClose\nLanguage\nEnglish\nEspañol\n54\nCard 54 ·\nLa Rana\nCard name\nRestore original name\nSave card",
+  "controls": [
+   [
+    "Edit La Rana",
+    831,
+    30,
+    178,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "54\nCard 54 ·\nLa Rana",
+    970,
+    182,
+    232,
+    251
+   ],
+   [
+    "text",
+    831,
+    493,
+    510,
+    48
+   ],
+   [
+    "Restore original name",
+    831,
+    553,
+    221,
+    48
+   ],
+   [
+    "Save card",
+    1064,
+    553,
+    118,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "renamed": {
+  "path": "/cards",
+  "body": [
+   1366,
+   2379,
+   1611
+  ],
+  "text": "Edit Ranita\nClose\nLanguage\nEnglish\nEspañol\n54\nCard 54 ·\nRanita\nCard name\n\nCard saved.\n\nRestore original name\nSave card",
+  "controls": [
+   [
+    "Edit Ranita",
+    831,
+    30,
+    157,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "54\nCard 54 ·\nRanita",
+    970,
+    182,
+    232,
+    251
+   ],
+   [
+    "text",
+    831,
+    493,
+    510,
+    48
+   ],
+   [
+    "Card saved.",
+    831,
+    553,
+    510,
+    20
+   ],
+   [
+    "Restore original name",
+    831,
+    585,
+    221,
+    48
+   ],
+   [
+    "Save card",
+    1064,
+    585,
+    118,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "setup": {
+  "path": "/rounds",
+  "body": [
+   1366,
+   861,
+   0
+  ],
+  "text": "Rounds\nRound history\n\nSelect 2 to 54 tables to play.\n\nStart round\nSelect at least two tables first.\n\n0 tables selected\n\nTable 1\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La Sandía\n28\nRow 4, column 1: Card 29, El Tambor\n29\nRow 4, column 2: Card 30, El Camarón\n30\nRow 4, column 3: Card 31, Las Jaras\n31\nRow 4, column 4: Card 32, El Músico\n32\nTable 2\nRow 1, column 1: Card 1, El Gallo\n",
+  "controls": [
+   [
+    "Rounds",
+    32,
+    108,
+    154,
+    49
+   ],
+   [
+    "Round history",
+    1240,
+    108,
+    94,
+    48
+   ],
+   [
+    "Start round",
+    57,
+    250,
+    132,
+    48
+   ],
+   [
+    "0 tables selected",
+    57,
+    310,
+    1252,
+    20
+   ],
+   [
+    "checkbox",
+    57,
+    406,
+    44,
+    44
+   ],
+   [
+    "checkbox",
+    321,
+    406,
+    44,
+    44
+   ]
+  ],
+  "scroll": []
+ },
+ "selected": {
+  "path": "/rounds",
+  "body": [
+   1366,
+   861,
+   0
+  ],
+  "text": "Rounds\nRound history\n\nSelect 2 to 54 tables to play.\n\nStart round\n\n2 tables selected\n\nTable 1\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La Sandía\n28\nRow 4, column 1: Card 29, El Tambor\n29\nRow 4, column 2: Card 30, El Camarón\n30\nRow 4, column 3: Card 31, Las Jaras\n31\nRow 4, column 4: Card 32, El Músico\n32\nTable 2\nRow 1, column 1: Card 1, El Gallo\n1\nRow 1, column 2: Card 2, El Diab",
+  "controls": [
+   [
+    "Rounds",
+    32,
+    108,
+    154,
+    49
+   ],
+   [
+    "Round history",
+    1240,
+    108,
+    94,
+    48
+   ],
+   [
+    "Start round",
+    57,
+    250,
+    132,
+    48
+   ],
+   [
+    "2 tables selected",
+    57,
+    310,
+    1252,
+    20
+   ],
+   [
+    "checkbox",
+    57,
+    406,
+    44,
+    44
+   ],
+   [
+    "checkbox",
+    321,
+    406,
+    44,
+    44
+   ]
+  ],
+  "scroll": []
+ },
+ "ready": {
+  "path": "/rounds/play",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Back to rounds\nRound history\nRound 1\n\n2 tables in play\n\nCancel round\nCURRENT CARD\n\nReady to draw\n\n0 drawn\n54 remaining\n\nDraw card\nRecent draws\n\nNo cards drawn yet.\n\n2 tables in play\nMost marks first\nTable 1\n0/16\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La Sandía\n28\nRow 4, column 1: Card 29, El Tambor\n29\nRow 4, column 2: Card 30, El Camarón\n30\nRow 4, column 3: Card 31, Las Jaras\n",
+  "controls": [
+   [
+    "Back to rounds",
+    32,
+    80,
+    101,
+    44
+   ],
+   [
+    "Round history",
+    1240,
+    80,
+    94,
+    44
+   ],
+   [
+    "Round 1",
+    32,
+    132,
+    162,
+    49
+   ],
+   [
+    "Cancel round",
+    1227,
+    132,
+    107,
+    48
+   ],
+   [
+    "CURRENT CARD",
+    999,
+    207,
+    315,
+    22
+   ],
+   [
+    "Draw card",
+    999,
+    530,
+    315,
+    56
+   ],
+   [
+    "Recent draws",
+    999,
+    607,
+    315,
+    22
+   ],
+   [
+    "Table 1",
+    44,
+    229,
+    53,
+    21
+   ],
+   [
+    "Enlarge table 1",
+    37,
+    222,
+    171,
+    286
+   ],
+   [
+    "Table 2",
+    229,
+    229,
+    56,
+    21
+   ],
+   [
+    "Enlarge table 2",
+    222,
+    222,
+    171,
+    286
+   ]
+  ],
+  "scroll": []
+ },
+ "play": {
+  "path": "/rounds/play",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Back to rounds\nRound history\nRound 1\n\n2 tables in play\n\nCancel round\nCURRENT CARD\n3\nCard 3 ·\nLa Dama\n\n5 drawn\n49 remaining\n\nDraw card\nCard 3 drawn. 5 drawn in total.\nRecent draws\n26\n16\n3\nView all 5 draws\n2 tables in play\nMost marks first\nTable 2\n2/16\nRow 1, column 1: Card 1, El Gallo\n1\nRow 1, column 2: Card 2, El Diablito\n2\nRow 1, column 3: Card 3, La Dama, marked\n3\n✓\nRow 1, column 4: Card 4, El Catrín\n4\nRow 2, column 1: Card 5, El Paraguas\n5\nRow 2, column 2: Card 6, La Sirena\n6\nRow 2, column 3: Card 7, La Escalera\n7\nRow 2, column 4: Card 8, La Botella\n8\nRow 3, column 1: Card 9, El Barril\n9\nRow 3, column 2: Card 10, El Árbol\n10\nRow 3, column 3: Card 11, El Melón\n11\nRow 3, column 4: Card 12, El Valiente\n12\nRow 4, column 1: Card 13, El Gorrito\n13\nRow 4, column 2: Card 14, La Muerte\n14\nRow 4,",
+  "controls": [
+   [
+    "Back to rounds",
+    32,
+    80,
+    101,
+    44
+   ],
+   [
+    "Round history",
+    1240,
+    80,
+    94,
+    44
+   ],
+   [
+    "Round 1",
+    32,
+    132,
+    162,
+    49
+   ],
+   [
+    "Cancel round",
+    1227,
+    132,
+    107,
+    48
+   ],
+   [
+    "CURRENT CARD",
+    999,
+    207,
+    315,
+    22
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    999,
+    237,
+    315,
+    253
+   ],
+   [
+    "Draw card",
+    999,
+    530,
+    315,
+    56
+   ],
+   [
+    "Recent draws",
+    999,
+    607,
+    315,
+    22
+   ],
+   [
+    "View all 5 draws",
+    1211,
+    599,
+    103,
+    44
+   ],
+   [
+    "Table 2",
+    44,
+    229,
+    56,
+    21
+   ],
+   [
+    "Enlarge table 2",
+    37,
+    222,
+    171,
+    286
+   ],
+   [
+    "Table 1",
+    229,
+    229,
+    53,
+    21
+   ],
+   [
+    "Enlarge table 1",
+    222,
+    222,
+    171,
+    286
+   ]
+  ],
+  "scroll": []
+ },
+ "cancel": {
+  "path": "/rounds/play",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Cancel round\nLanguage\nEnglish\nEspañol\n\nCancel Round 1 and discard its current draws for these 2 tables?\n\nKeep playing\nCancel round",
+  "controls": [
+   [
+    "Cancel round",
+    436,
+    263,
+    186,
+    37
+   ],
+   [
+    "Keep playing",
+    626,
+    457,
+    144,
+    48
+   ],
+   [
+    "Cancel round",
+    782,
+    457,
+    148,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "resume": {
+  "path": "/rounds",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Rounds\nRound history\nRound 1\n\n2 tables in play · 5 drawn\n\nResume round",
+  "controls": [
+   [
+    "Rounds",
+    32,
+    108,
+    154,
+    49
+   ],
+   [
+    "Round history",
+    1240,
+    108,
+    94,
+    48
+   ],
+   [
+    "Round 1",
+    57,
+    214,
+    1252,
+    29
+   ],
+   [
+    "Resume round",
+    57,
+    291,
+    129,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "resumed": {
+  "path": "/rounds/play",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Back to rounds\nRound history\nRound 1\n\n2 tables in play\n\nCancel round\nCURRENT CARD\n3\nCard 3 ·\nLa Dama\n\n5 drawn\n49 remaining\n\nDraw card\nRecent draws\n26\n16\n3\nView all 5 draws\n2 tables in play\nMost marks first\nTable 2\n2/16\nRow 1, column 1: Card 1, El Gallo\n1\nRow 1, column 2: Card 2, El Diablito\n2\nRow 1, column 3: Card 3, La Dama, marked\n3\n✓\nRow 1, column 4: Card 4, El Catrín\n4\nRow 2, column 1: Card 5, El Paraguas\n5\nRow 2, column 2: Card 6, La Sirena\n6\nRow 2, column 3: Card 7, La Escalera\n7\nRow 2, column 4: Card 8, La Botella\n8\nRow 3, column 1: Card 9, El Barril\n9\nRow 3, column 2: Card 10, El Árbol\n10\nRow 3, column 3: Card 11, El Melón\n11\nRow 3, column 4: Card 12, El Valiente\n12\nRow 4, column 1: Card 13, El Gorrito\n13\nRow 4, column 2: Card 14, La Muerte\n14\nRow 4, column 3: Card 15, La Pera\n15\nR",
+  "controls": [
+   [
+    "Back to rounds",
+    32,
+    80,
+    101,
+    44
+   ],
+   [
+    "Round history",
+    1240,
+    80,
+    94,
+    44
+   ],
+   [
+    "Round 1",
+    32,
+    132,
+    162,
+    49
+   ],
+   [
+    "Cancel round",
+    1227,
+    132,
+    107,
+    48
+   ],
+   [
+    "CURRENT CARD",
+    999,
+    207,
+    315,
+    22
+   ],
+   [
+    "3\nCard 3 ·\nLa Dama",
+    999,
+    237,
+    315,
+    253
+   ],
+   [
+    "Draw card",
+    999,
+    530,
+    315,
+    56
+   ],
+   [
+    "Recent draws",
+    999,
+    607,
+    315,
+    22
+   ],
+   [
+    "View all 5 draws",
+    1211,
+    599,
+    103,
+    44
+   ],
+   [
+    "Table 2",
+    44,
+    229,
+    56,
+    21
+   ],
+   [
+    "Enlarge table 2",
+    37,
+    222,
+    171,
+    286
+   ],
+   [
+    "Table 1",
+    229,
+    229,
+    53,
+    21
+   ],
+   [
+    "Enlarge table 1",
+    222,
+    222,
+    171,
+    286
+   ]
+  ],
+  "scroll": []
+ },
+ "winner": {
+  "path": "/rounds/play",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Round 1 result\nClose\nLanguage\nEnglish\nEspañol\n\nTable 2 wins\n\nDec 18, 2026 · 2 table layouts · 49 drawn\n\nFinishing tables\n\nTable 2\n\nCards in draw order\nDraw 1\n54 · Ranita\nDraw 2\n51 · La Palma\nDraw 3\n26 · El Negrito\nDraw 4\n16 · La Bandera\nDraw 5\n3 · La Dama\nDraw 6\n1 · El Gallo\nDraw 7\n49 · El Pino\nDraw 8\n10 · El Árbol\nDraw 9\n30 · El Camarón\nDraw 10\n5 · El Paraguas\nDraw 11\n21 · La Mano\nDraw 12\n39 · El Nopal\nDraw 13\n19 · La Garza\nDraw 14\n47 · La Corona\nDraw 15\n52 · La Maceta\nDraw 16\n38 · El Apache\nDraw 17\n4 · El Catrín\nDraw 18\n14 · La Muerte\nDraw 19\n11 · El Melón\nDraw 20\n23 · La Luna\nDraw 21\n45 · El Venado\nDraw 22\n12 · El Valiente\nDraw 23\n33 · La Araña\nDraw 24\n35 · La Estrella\nDraw 25\n43 · La Campana\nDraw 26\n42 · La Calavera\nDraw 27\n9 · El Barril\nDraw 28\n34 · El Soldado\nDraw 29\n41 · La Rosa\nDra",
+  "controls": [
+   [
+    "Round 1 result",
+    271,
+    30,
+    201,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "Finishing tables",
+    271,
+    326,
+    1070,
+    29
+   ],
+   [
+    "Cards in draw order",
+    271,
+    415,
+    1070,
+    29
+   ],
+   [
+    "Table layouts at the start",
+    271,
+    920,
+    1070,
+    29
+   ]
+  ],
+  "scroll": [
+   [
+    "DIALOG",
+    766,
+    1456
+   ],
+   [
+    "OL",
+    440,
+    1166
+   ]
+  ]
+ },
+ "history": {
+  "path": "/rounds/history",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Round history\nBack to rounds\nRound history\nSimulation history\n\nThis browser saves your Lotería data for this site. Clearing site data or browser eviction removes it. Other browsers and site addresses have separate storage.\n\nDelete all rounds\nRound 1\n\nTable 2 wins\n\nDec 18, 2026 · 7:47 PM · 2 table layouts · 49 drawn\n\nView round 1\nDelete round 1",
+  "controls": [
+   [
+    "Round history",
+    32,
+    108,
+    284,
+    49
+   ],
+   [
+    "Back to rounds",
+    1233,
+    108,
+    101,
+    48
+   ],
+   [
+    "Round history",
+    32,
+    189,
+    149,
+    48
+   ],
+   [
+    "Simulation history",
+    189,
+    189,
+    181,
+    48
+   ],
+   [
+    "Delete all rounds",
+    32,
+    322,
+    131,
+    48
+   ],
+   [
+    "Round 1",
+    60,
+    407,
+    374,
+    29
+   ],
+   [
+    "View round 1",
+    60,
+    504,
+    144,
+    48
+   ],
+   [
+    "Delete round 1",
+    216,
+    504,
+    115,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "reopen": {
+  "path": "/rounds/history",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Round 1 result\nClose\nLanguage\nEnglish\nEspañol\n\nTable 2 wins\n\nDec 18, 2026 · 2 table layouts · 49 drawn\n\nFinishing tables\n\nTable 2\n\nCards in draw order\nDraw 1\n54 · Ranita\nDraw 2\n51 · La Palma\nDraw 3\n26 · El Negrito\nDraw 4\n16 · La Bandera\nDraw 5\n3 · La Dama\nDraw 6\n1 · El Gallo\nDraw 7\n49 · El Pino\nDraw 8\n10 · El Árbol\nDraw 9\n30 · El Camarón\nDraw 10\n5 · El Paraguas\nDraw 11\n21 · La Mano\nDraw 12\n39 · El Nopal\nDraw 13\n19 · La Garza\nDraw 14\n47 · La Corona\nDraw 15\n52 · La Maceta\nDraw 16\n38 · El Apache\nDraw 17\n4 · El Catrín\nDraw 18\n14 · La Muerte\nDraw 19\n11 · El Melón\nDraw 20\n23 · La Luna\nDraw 21\n45 · El Venado\nDraw 22\n12 · El Valiente\nDraw 23\n33 · La Araña\nDraw 24\n35 · La Estrella\nDraw 25\n43 · La Campana\nDraw 26\n42 · La Calavera\nDraw 27\n9 · El Barril\nDraw 28\n34 · El Soldado\nDraw 29\n41 · La Rosa\nDra",
+  "controls": [
+   [
+    "Round 1 result",
+    271,
+    30,
+    201,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "Finishing tables",
+    271,
+    326,
+    1070,
+    29
+   ],
+   [
+    "Cards in draw order",
+    271,
+    415,
+    1070,
+    29
+   ],
+   [
+    "Table layouts at the start",
+    271,
+    920,
+    1070,
+    29
+   ]
+  ],
+  "scroll": [
+   [
+    "DIALOG",
+    766,
+    1456
+   ],
+   [
+    "OL",
+    440,
+    1166
+   ]
+  ]
+ },
+ "sim": {
+  "path": "/simulations",
+  "body": [
+   1366,
+   1125,
+   0
+  ],
+  "text": "Simulations\nSimulation history\n\nCompare how your tables perform across many rounds. A shared finish can still produce a final win after the tiebreak.\n\nTable selection mode\nFixed group\nRandom sampling\n\nChoose 2 to 54 tables to use in every round.\n\nRounds to simulate\n\n0 tables selected\n\nRun simulation\nTable 1\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La Sandía\n28\nRow 4, column 1: C",
+  "controls": [
+   [
+    "Simulations",
+    32,
+    108,
+    239,
+    49
+   ],
+   [
+    "Simulation history",
+    1212,
+    108,
+    122,
+    48
+   ],
+   [
+    "radio",
+    91,
+    358,
+    18,
+    18
+   ],
+   [
+    "radio",
+    269,
+    358,
+    18,
+    18
+   ],
+   [
+    "number",
+    65,
+    480,
+    129,
+    48
+   ],
+   [
+    "Run simulation",
+    65,
+    584,
+    161,
+    48
+   ],
+   [
+    "checkbox",
+    57,
+    716,
+    44,
+    44
+   ],
+   [
+    "checkbox",
+    321,
+    716,
+    44,
+    44
+   ]
+  ],
+  "scroll": [
+   [
+    "DIV",
+    399,
+    445
+   ]
+  ]
+ },
+ "results": {
+  "path": "/simulations",
+  "body": [
+   1366,
+   1196,
+   189
+  ],
+  "text": "Simulations\nSimulation history\n\nUnsaved comparison\n\nComparison results\nSave comparison\nSet up another simulation\n\n1,000 rounds compared\n\nFixed group · 2 tables per round\n\nResults by table\nTable\tAppearances\tWins\tTies\nTable 1\t1,000\t475 (47.5%)\t0 (0%)\nTable 2\t1,000\t525 (52.5%)\t0 (0%)\nTables completed on the final draw\nOne finisher\n1,000 (100%)\nTwo finishers\n0 (0%)\nThree or more finishers\n0 (0%)\nRegular draws\nMinimum\n38\nMean\n50.3\nMaximum\n53\nTied pairs\n\nNo tables tied in this comparison.\n\nOriginal table layouts",
+  "controls": [
+   [
+    "Simulations",
+    32,
+    -81,
+    239,
+    49
+   ],
+   [
+    "Simulation history",
+    1212,
+    -81,
+    122,
+    48
+   ],
+   [
+    "Comparison results",
+    65,
+    98,
+    213,
+    29
+   ],
+   [
+    "Save comparison",
+    854,
+    89,
+    181,
+    48
+   ],
+   [
+    "Set up another simulation",
+    1047,
+    89,
+    254,
+    48
+   ],
+   [
+    "Results by table",
+    65,
+    241,
+    1236,
+    29
+   ],
+   [
+    "Tables completed on the final draw",
+    65,
+    433,
+    1236,
+    29
+   ],
+   [
+    "Regular draws",
+    65,
+    610,
+    1236,
+    29
+   ],
+   [
+    "Tied pairs",
+    65,
+    787,
+    1236,
+    29
+   ],
+   [
+    "Original table layouts",
+    65,
+    880,
+    271,
+    45
+   ],
+   [
+    null,
+    98,
+    959,
+    234,
+    29
+   ],
+   [
+    null,
+    410,
+    959,
+    234,
+    29
+   ]
+  ],
+  "scroll": []
+ },
+ "comparison": {
+  "path": "/simulations",
+  "body": [
+   1366,
+   1140,
+   133
+  ],
+  "text": "Simulations\nSimulation history\nComparison results\nSet up another simulation\n\nComparison saved.\n\n1,000 rounds compared\n\nFixed group · 2 tables per round\n\nResults by table\nTable\tAppearances\tWins\tTies\nTable 1\t1,000\t475 (47.5%)\t0 (0%)\nTable 2\t1,000\t525 (52.5%)\t0 (0%)\nTables completed on the final draw\nOne finisher\n1,000 (100%)\nTwo finishers\n0 (0%)\nThree or more finishers\n0 (0%)\nRegular draws\nMinimum\n38\nMean\n50.3\nMaximum\n53\nTied pairs\n\nNo tables tied in this comparison.\n\nOriginal table layouts",
+  "controls": [
+   [
+    "Simulations",
+    32,
+    -25,
+    239,
+    49
+   ],
+   [
+    "Simulation history",
+    1212,
+    -25,
+    122,
+    48
+   ],
+   [
+    "Comparison results",
+    65,
+    98,
+    213,
+    29
+   ],
+   [
+    "Set up another simulation",
+    906,
+    89,
+    254,
+    48
+   ],
+   [
+    "Comparison saved.",
+    1172,
+    103,
+    129,
+    20
+   ],
+   [
+    "Results by table",
+    65,
+    241,
+    1236,
+    29
+   ],
+   [
+    "Tables completed on the final draw",
+    65,
+    433,
+    1236,
+    29
+   ],
+   [
+    "Regular draws",
+    65,
+    610,
+    1236,
+    29
+   ],
+   [
+    "Tied pairs",
+    65,
+    787,
+    1236,
+    29
+   ],
+   [
+    "Original table layouts",
+    65,
+    880,
+    271,
+    45
+   ],
+   [
+    null,
+    98,
+    959,
+    234,
+    29
+   ],
+   [
+    null,
+    410,
+    959,
+    234,
+    29
+   ]
+  ],
+  "scroll": []
+ },
+ "random": {
+  "path": "/simulations",
+  "body": [
+   1366,
+   1125,
+   133
+  ],
+  "text": "Simulations\nSimulation history\n\nCompare how your tables perform across many rounds. A shared finish can still produce a final win after the tiebreak.\n\nTable selection mode\nFixed group\nRandom sampling\n\nEach round samples a fresh group from all saved tables.\n\nRounds to simulate\nTables per round\n\n2 eligible tables\n\nRun simulation\nTable 1\nRow 1, column 1: Card 17, El Bandolón\n17\nRow 1, column 2: Card 18, El Violoncello\n18\nRow 1, column 3: Card 19, La Garza\n19\nRow 1, column 4: Card 20, El Pájaro\n20\nRow 2, column 1: Card 21, La Mano\n21\nRow 2, column 2: Card 22, La Bota\n22\nRow 2, column 3: Card 23, La Luna\n23\nRow 2, column 4: Card 24, El Cotorro\n24\nRow 3, column 1: Card 25, El Borracho\n25\nRow 3, column 2: Card 26, El Negrito\n26\nRow 3, column 3: Card 27, El Corazón\n27\nRow 3, column 4: Card 28, La ",
+  "controls": [
+   [
+    "Simulations",
+    32,
+    -25,
+    239,
+    49
+   ],
+   [
+    "Simulation history",
+    1212,
+    -25,
+    122,
+    48
+   ],
+   [
+    "radio",
+    91,
+    225,
+    18,
+    18
+   ],
+   [
+    "radio",
+    269,
+    225,
+    18,
+    18
+   ],
+   [
+    "number",
+    65,
+    347,
+    129,
+    48
+   ],
+   [
+    "number",
+    218,
+    347,
+    113,
+    48
+   ],
+   [
+    "Run simulation",
+    65,
+    451,
+    161,
+    48
+   ],
+   [
+    "Table 1",
+    57,
+    581,
+    194,
+    29
+   ],
+   [
+    "Table 2",
+    321,
+    581,
+    194,
+    29
+   ]
+  ],
+  "scroll": [
+   [
+    "DIV",
+    399,
+    426
+   ]
+  ]
+ },
+ "simhistory": {
+  "path": "/simulations/history",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "Simulation history\nBack to simulations\nRound history\nSimulation history\n\nThis browser saves your Lotería data for this site. Clearing site data or browser eviction removes it. Other browsers and site addresses have separate storage.\n\nDelete all comparisons\n1,000 rounds compared\n\nSaved Dec 18, 2026 · 7:47 PM · Random sampling\n\nView comparison\nDelete comparison\n1,000 rounds compared\n\nSaved Dec 18, 2026 · 7:47 PM · Fixed group\n\nView comparison\nDelete comparison",
+  "controls": [
+   [
+    "Simulation history",
+    32,
+    108,
+    369,
+    49
+   ],
+   [
+    "Back to simulations",
+    1202,
+    108,
+    132,
+    48
+   ],
+   [
+    "Round history",
+    32,
+    189,
+    149,
+    48
+   ],
+   [
+    "Simulation history",
+    189,
+    189,
+    181,
+    48
+   ],
+   [
+    "Delete all comparisons",
+    32,
+    322,
+    171,
+    48
+   ],
+   [
+    "1,000 rounds compared",
+    60,
+    411,
+    366,
+    29
+   ],
+   [
+    "View comparison",
+    970,
+    413,
+    182,
+    48
+   ],
+   [
+    "Delete comparison",
+    1164,
+    413,
+    145,
+    48
+   ],
+   [
+    "1,000 rounds compared",
+    60,
+    526,
+    321,
+    29
+   ],
+   [
+    "View comparison",
+    970,
+    528,
+    182,
+    48
+   ],
+   [
+    "Delete comparison",
+    1164,
+    528,
+    145,
+    48
+   ]
+  ],
+  "scroll": []
+ },
+ "detail": {
+  "path": "/simulations/history",
+  "body": [
+   1366,
+   768,
+   0
+  ],
+  "text": "View comparison\nClose\nLanguage\nEnglish\nEspañol\nComparison results\n\n1,000 rounds compared\n\nRandom sampling · 2 tables per round\n\nResults by table\nTable\tAppearances\tWins\tTies\nTable 1\t1,000\t481 (48.1%)\t0 (0%)\nTable 2\t1,000\t519 (51.9%)\t0 (0%)\nTables completed on the final draw\nOne finisher\n1,000 (100%)\nTwo finishers\n0 (0%)\nThree or more finishers\n0 (0%)\nRegular draws\nMinimum\n38\nMean\n50.26\nMaximum\n53\nTied pairs\n\nNo tables tied in this comparison.\n\nOriginal table layouts",
+  "controls": [
+   [
+    "View comparison",
+    271,
+    30,
+    243,
+    37
+   ],
+   [
+    "Close",
+    1259,
+    25,
+    82,
+    48
+   ],
+   [
+    "Comparison results",
+    304,
+    215,
+    213,
+    29
+   ],
+   [
+    "Results by table",
+    304,
+    348,
+    1004,
+    29
+   ],
+   [
+    "Tables completed on the final draw",
+    304,
+    540,
+    1004,
+    29
+   ],
+   [
+    "Regular draws",
+    304,
+    718,
+    1004,
+    29
+   ],
+   [
+    "Tied pairs",
+    304,
+    895,
+    1004,
+    29
+   ],
+   [
+    "Original table layouts",
+    304,
+    988,
+    271,
+    45
+   ],
+   [
+    null,
+    337,
+    1066,
+    261,
+    29
+   ],
+   [
+    null,
+    676,
+    1066,
+    261,
+    29
+   ]
+  ],
+  "scroll": [
+   [
+    "DIALOG",
+    766,
+    1089
+   ]
+  ]
+ }
+}

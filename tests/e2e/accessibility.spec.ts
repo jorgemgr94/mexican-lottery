@@ -98,7 +98,7 @@ test("supports keyboard focus, marked cards and live announcements in English an
   await expect(page.getByText("2 han salido", { exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   const drawSpanish = page.getByRole("button", { name: "Sacar carta", exact: true });
-  await expect(drawSpanish).toHaveCSS("transition-duration", "0s");
+  await expect(drawSpanish).toHaveCSS("transition-duration", /^0s(?:, 0s)*$/);
   if (hasTouch) await drawSpanish.tap();
   else await drawSpanish.press("Enter");
   await expect(page.getByRole("status").filter({ hasText: "Salió la carta 3. Han salido 3 en total." })).toHaveCount(1);
