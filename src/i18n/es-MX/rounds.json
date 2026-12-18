@@ -39,7 +39,6 @@
   "tiebreakAssignment": "{table} · {number}",
   "orderedDraws": "Cartas en orden de salida",
   "roundSnapshots": "Diseños de las tablas al iniciar",
-  "finalCard": "Última carta",
   "viewResult": "Ver resultado",
   "viewRound": "Ver partida {number}",
   "deleteRoundNumber": "Eliminar partida {number}",

@@ -60,7 +60,6 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   const voice = useCardVoice();
   const [round, setRound] = useState(initial);
   const [finished, setFinished] = useState<RoundRecord>();
-  const [revealing, setRevealing] = useState(false);
   const [pending, setPending] = useState<"draw" | "cancel" | "refresh">();
   const [failure, setFailure] = useState<"draw" | "cancel" | "stale" | "refresh">();
   const [prompt, setPrompt] = useState<"result" | "draws" | null>(null);
@@ -77,12 +76,6 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   useEffect(() => {
     language.current = { locale, t };
   }, [locale, t]);
-
-  useEffect(() => {
-    if (!revealing) return;
-    const timer = window.setTimeout(() => setRevealing(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [revealing]);
 
   async function draw() {
     if (!database || writing.current || finished || stale || cancelTarget) return;
@@ -113,10 +106,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
           card?.name ? translator.locale : "es-MX",
         );
         if (result.status === "active") setRound(result.round);
-        else {
-          setFinished(result.round);
-          setRevealing(true);
-        }
+        else setFinished(result.round);
       } else setFailure("stale");
     } catch {
       setFailure("draw");
@@ -137,10 +127,8 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
       if (current) setRound(current);
       else {
         const result = await readFinishedRound(database, round.roundNumber);
-        if (result) {
-          setFinished(result);
-          setRevealing(true);
-        } else router.replace("/rounds");
+        if (result) setFinished(result);
+        else router.replace("/rounds");
       }
       setFailure(undefined);
     } catch {
@@ -221,8 +209,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
             {finished ? (
               <Button
                 variant="primary"
-                label={revealing ? "finalCard" : "viewResult"}
-                disabled={revealing}
+                label="viewResult"
                 onKeyDown={ignoreKeyRepeat}
                 onClick={(event) => {
                   event.currentTarget.focus();
@@ -303,14 +290,9 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
             )}
           </section>
         </section>
-        <PlayTables
-          participants={shown.participants}
-          drawn={shown.drawn}
-          cards={faces}
-          result={revealing ? undefined : finished}
-        />
+        <PlayTables participants={shown.participants} drawn={shown.drawn} cards={faces} result={finished} />
       </div>
-      {finished && !revealing && <VictoryConfetti />}
+      {finished && <VictoryConfetti />}
       {prompt === "draws" && (
         <Dialog title={t("orderedDraws")} onDismiss={() => setPrompt(null)}>
           <IllustratedDraws numbers={shown.drawn} />

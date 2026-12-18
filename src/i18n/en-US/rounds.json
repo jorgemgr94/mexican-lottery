@@ -39,7 +39,6 @@
   "tiebreakAssignment": "{table} · {number}",
   "orderedDraws": "Cards in draw order",
   "roundSnapshots": "Table layouts at the start",
-  "finalCard": "Final card",
   "viewResult": "View result",
   "viewRound": "View round {number}",
   "deleteRoundNumber": "Delete round {number}",

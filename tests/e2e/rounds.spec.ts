@@ -180,27 +180,27 @@ test("retries the final save and shows the deterministic winner and ordered draw
   await expect(page.getByRole("alert").filter({ hasText: /draw could not be saved/i })).toBeVisible();
   expect((await readRoundFixtures(page)).rounds).toEqual([]);
   expect((await readRoundFixtures(page)).active?.drawn).toHaveLength(16);
+  const confetti = page.locator("canvas");
+  await expect(confetti).toHaveCount(0);
   await page.getByRole("button", { name: "Retry draw" }).click();
   await expect(page.getByText("17 drawn", { exact: true })).toBeVisible();
+  // Sample immediately after the draw renders so a delayed celebration fails this check.
+  expect(await confetti.isVisible()).toBe(true);
+  expect(await page.getByText("Table 2 wins the tiebreak").isVisible()).toBe(true);
   const finalNumber = String(interactiveRound.regular[16]).padStart(2, "0");
   await expect(page.getByRole("region", { name: "Current card" }).locator("img")).toHaveAttribute(
     "src",
     new RegExp(`/cards/${finalNumber}[.]webp$`),
   );
-  await expect(page.getByRole("button", { name: "Final card", exact: true })).toBeDisabled();
   const summary = page.getByRole("dialog", { name: "Round 1 result" });
   await expect(summary).toHaveCount(0);
   const boards = page.getByRole("region", { name: "Tables by marked cards" });
-  await expect(boards.getByText("Winner", { exact: true })).toHaveCount(0);
-  await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.getByRole("status").filter({ hasText: "Table 2 wins the tiebreak" })).toBeVisible();
   await expect(boards.getByRole("region", { name: "Table 1" })).toContainText("Completed");
   await expect(boards.getByRole("region", { name: "Table 2" })).toContainText("Winner");
   for (const table of await boards.getByRole("region").all()) {
     await expect(table).toHaveCSS("background-image", /linear-gradient/);
   }
-  const confetti = page.locator("canvas");
-  await expect(confetti).toBeVisible();
   await expect(confetti).toHaveCSS("pointer-events", "none");
   await expect(summary).toHaveCount(0);
   await page.getByRole("button", { name: "View result" }).click();
@@ -239,8 +239,8 @@ test("celebrates a single named winner in Spanish without motion and keeps resul
   await page.goto("/rounds/play");
   await page.getByRole("combobox", { name: "Language" }).selectOption("es-MX");
   await page.getByRole("button", { name: "Sacar carta" }).click();
-  await expect(page.getByRole("button", { name: "Última carta" })).toBeDisabled();
-  await expect(page.getByText("Gana Las Flores")).toBeVisible();
+  await expect(page.getByText("40 han salido", { exact: true })).toBeVisible();
+  expect(await page.getByText("Gana Las Flores").isVisible()).toBe(true);
   await expect(page.getByRole("region", { name: "Las Flores" })).toContainText("Ganadora");
   await expect(page.getByRole("region", { name: "Tabla 2" })).not.toContainText(/Ganadora|Completa/);
   await expect(page.locator("canvas")).toHaveCount(0);
