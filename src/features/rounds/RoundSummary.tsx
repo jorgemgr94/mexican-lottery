@@ -4,7 +4,6 @@ import { tableDisplayName } from "@/domain/tableNames";
 
 import { CardIllustration, type DisplayCard } from "@/components/CardFace";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TableGrid } from "@/components/TableGrid";
 import { cardDisplayName } from "@/domain/deckNames";
 import { deriveMarks } from "@/domain/game";
@@ -65,7 +64,7 @@ export function RoundSummary({ round, cards, onDismiss }: {
   const tableName = (id: number) => tableDisplayName(round.participants.find((table) => table.id === id) ?? { id }, t("table", { number: id }));
 
   return (
-    <Dialog variant="result" title={t("roundResult", { number: round.roundNumber })} languageSelector={<LanguageSwitcher />} onDismiss={onDismiss}>
+    <Dialog variant="result" title={t("roundResult", { number: round.roundNumber })} onDismiss={onDismiss}>
       <div className={styles.summary}>
         {round.finishers.length > 1 && <div className={styles.sharedFinish}>
           <h3>{t("sharedFinishers", { tables: new Intl.ListFormat(locale).format(round.finishers.map(tableName)) })}</h3>

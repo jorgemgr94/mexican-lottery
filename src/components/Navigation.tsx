@@ -1,14 +1,25 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { CollectionLink } from "./CollectionNavigation";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { Rosette } from "./CardFace";
+import { AppIcon } from "./AppIcon";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import styles from "./Navigation.module.css";
 
 export function Navigation() {
   const pathname = usePathname();
+  const frame = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const update = () => document.documentElement.style.setProperty("--navbar-height", element.offsetHeight + "px");
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const { t } = useLanguage();
   const tables = pathname === "/tables" || pathname.startsWith("/tables/");
   const cards = pathname === "/cards";
@@ -23,11 +34,11 @@ export function Navigation() {
   return (
     <>
       <title>{title}</title>
-      <div className="content-frame">
+      <div ref={frame} className={`content-frame ${styles.frame}`}>
         <a href="#main-content" className="skip-link">{t("skip")}</a>
         <header className={`${styles.header} ${styles.feria}`}>
           <CollectionLink className={styles.brand} href="/rounds" aria-label={t("app")}>
-            <Rosette />
+            <AppIcon />
             <span>Lotería</span> <small>4×4</small>
           </CollectionLink>
           <nav className={styles.nav} aria-label={t("mainNavigation")}>

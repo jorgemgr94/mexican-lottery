@@ -4,7 +4,6 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CollectionLink, useDraftGuard } from "@/components/CollectionNavigation";
 import { Button, Status, TextInput } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
 import { TableSelector } from "@/components/TableSelector";
 import { makeSimulationConfig, maxGroupSize, maxSimulationRounds, validGroupSize, validRoundCount } from "@/domain/simulationSettings";
@@ -189,6 +188,12 @@ function SimulationSetup({ tables, cards, reload }: Awaited<ReturnType<typeof lo
                   onChange={(event) => { setSizeInput(event.target.value); setSetupError(undefined); }} />
               )}
             </div>
+            {mode === "fixed" && tables.length > 0 && <div className={styles.actions}>
+              <Button disabled={busy} onClick={() => {
+                setSelected(new Set(tables.slice(0, maxGroupSize).map(({ id }) => id)));
+                setSetupError(undefined);
+              }}>{t("selectAllTables", { count: Math.min(tables.length, maxGroupSize) })}</Button>
+            </div>}
             <p>{mode === "fixed" ? t("selectedRoundTables", { count: selected.size })
               : t("simulationPoolCount", { count: tables.length })}</p>
             {problem && <Status error>{t(errors[problem])}</Status>}
@@ -211,7 +216,7 @@ function SimulationSetup({ tables, cards, reload }: Awaited<ReturnType<typeof lo
       {prompt && (
         <Dialog variant="confirmation" title={t(prompt.running ? "cancelSimulation" : "discardComparison")}
           description={t(prompt.running ? "discardRunScope" : "unsavedSimulationScope")}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => setPrompt(undefined)} actions={<>
+          onDismiss={() => setPrompt(undefined)} actions={<>
             <Button data-initial-focus label={prompt.running ? "keepSimulation" : "keepComparison"} onClick={() => setPrompt(undefined)} />
             <Button variant="danger" label={prompt.running ? "cancelSimulation" : "discardComparison"} onClick={() => {
               discard();

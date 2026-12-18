@@ -67,5 +67,11 @@
   "drawPosition": "Draw {number}",
   "snapshotHelp": "Original layouts preserved from the start of this round. Check marks show the cards called during the round.",
   "finisherBadge": "Completed",
-  "namedWinner": "{table} wins"
+  "namedWinner": "{table} wins",
+  "viewAllDraws": "View all",
+  "readCardNames": "Read card names",
+  "voiceOn": "Voice on — turn off",
+  "voiceOff": "Voice off — turn on",
+  "voiceUnavailable": "Voice is unavailable in this browser",
+  "voiceFailed": "Voice could not play. You can keep drawing or toggle voice to retry."
 }

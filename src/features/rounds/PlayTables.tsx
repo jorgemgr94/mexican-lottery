@@ -4,7 +4,6 @@ import { tableDisplayName } from "@/domain/tableNames";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { TableGrid } from "@/components/TableGrid";
 import type { DisplayCard } from "@/components/CardFace";
 import { rankTables } from "@/domain/rankTables";
@@ -28,7 +27,6 @@ export function PlayTables({ participants, drawn, cards }: {
   return <section className={styles.boards}>
     <div className={styles.ranking}>
       <strong>{t("tablesInPlay", { count: participants.length })}</strong>
-      <span>{t("mostMarksFirst")}</span>
     </div>
     <div ref={scroll} className={styles.matrix} role="region" aria-label={t("rankedTables")} tabIndex={0}>
       {ranked.map(({ table, markedCount }) => <section key={table.id} className={styles.board} aria-label={title(table)}>
@@ -41,7 +39,7 @@ export function PlayTables({ participants, drawn, cards }: {
           onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpened(table.id); }} />
       </section>)}
     </div>
-    {selected && <Dialog title={title(selected)} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
+    {selected && <Dialog title={title(selected)} onDismiss={() => setOpened(undefined)}>
       <div className={styles.enlarged}><TableGrid label={title(selected)} cells={cells(selected)} marks={marks} /></div>
     </Dialog>}
   </section>;

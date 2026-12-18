@@ -6,8 +6,9 @@ import { CardFace, CardIllustration, Rosette } from "@/components/CardFace";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
+import { cardDisplayName } from "@/domain/deckNames";
+import { useCardVoice } from "./useCardVoice";
 import { deckSize } from "@/domain/collection";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { cancelRound, readActiveRound, type RoundRevision } from "@/storage/activeRound";
@@ -50,6 +51,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   const router = useRouter();
   const database = useLocalDatabase();
   const faces = useCardFaces(cards);
+  const voice = useCardVoice();
   const [round, setRound] = useState(initial);
   const [finished, setFinished] = useState<RoundRecord>();
   const [pending, setPending] = useState<"draw" | "cancel" | "refresh">();
@@ -86,6 +88,10 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
           locale: translator.locale,
           message: translator.t("drawAccepted", { number: result.round.drawn.at(-1)!, count: result.round.drawn.length }),
         });
+        const number = result.round.drawn.at(-1)!;
+        const card = faces.get(number);
+        voice.speak(cardDisplayName(number, card?.name) ?? translator.t("card", { number }),
+          card?.name ? translator.locale : "es-MX");
         if (result.status === "active") setRound(result.round);
         else {
           setFinished(result.round);
@@ -176,6 +182,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
             <span>{t("drawn", { count: shown.drawn.length })}</span>
             <span>{t("remaining", { count: deckSize - shown.drawn.length })}</span>
           </p>
+          <div className={feria.drawControls}>
           {finished ? (
             <Button variant="primary" label="viewResult" onClick={(event) => {
               event.currentTarget.focus();
@@ -189,6 +196,18 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
               onKeyDown={ignoreKeyRepeat}
               onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); void draw(); }} />
           )}
+          <button type="button" className={feria.voiceToggle}
+            aria-label={t("readCardNames")} aria-pressed={voice.enabled}
+            disabled={!voice.supported}
+            title={t(!voice.supported ? "voiceUnavailable" : voice.enabled ? "voiceOn" : "voiceOff")}
+            onClick={voice.toggle}>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M11 4 5 9H2v6h3l6 5V4Z" strokeLinejoin="round" />
+              {voice.enabled ? <path d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14" strokeLinecap="round" /> : <path d="m16 9 6 6m0-6-6 6" strokeLinecap="round" />}
+            </svg>
+          </button>
+          </div>
+          {voice.failed && <Status>{t("voiceFailed")}</Status>}
           {failure === "draw" && <Status error>{t("drawSaveFailed")}</Status>}
           {stale && <Status error>{t(failure === "refresh" ? "roundsLoadFailed" : "staleRound")}</Status>}
           <span role="status" className="visually-hidden">
@@ -202,8 +221,8 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
               : <p className={styles.muted}>{t("noRecentDraws")}</p>}
           </div>
           {shown.drawn.length > 0 && (
-            <Button variant="text" onClick={(event) => { event.currentTarget.focus(); setPrompt("draws"); }}>
-              {t("drawHistory", { count: shown.drawn.length })}
+            <Button variant="text" aria-label={t("drawHistory", { count: shown.drawn.length })} onClick={(event) => { event.currentTarget.focus(); setPrompt("draws"); }}>
+              {t("viewAllDraws")}
             </Button>
           )}
         </section>
@@ -211,7 +230,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
         <PlayTables participants={shown.participants} drawn={shown.drawn} cards={faces} />
       </div>
       {prompt === "draws" && (
-        <Dialog title={t("orderedDraws")} languageSelector={<LanguageSwitcher />} onDismiss={() => setPrompt(null)}>
+        <Dialog title={t("orderedDraws")} onDismiss={() => setPrompt(null)}>
           <IllustratedDraws numbers={shown.drawn} />
         </Dialog>
       )}
@@ -221,7 +240,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
       {cancelTarget && (
         <Dialog variant="confirmation" title={t("cancelRound")}
           description={t("cancelScope", { number: cancelTarget.roundNumber, count: round.participants.length })}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => { if (!writing.current) setCancelTarget(undefined); }}
+          onDismiss={() => { if (!writing.current) setCancelTarget(undefined); }}
           actions={<>
             <Button data-initial-focus label="keepRound" disabled={pending === "cancel"} onClick={() => {
               setCancelTarget(undefined);

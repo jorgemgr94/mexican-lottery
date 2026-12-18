@@ -60,3 +60,4 @@
  .feria .nav { flex-basis:100%; order:2; justify-content:space-between; }
  .feria .switcher { order:1; flex:none; }
 }
+.frame { position:sticky; top:0; z-index:200; background:var(--paper); }

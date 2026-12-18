@@ -6,7 +6,7 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { Button, Status } from "./Controls";
 import styles from "./Controls.module.css";
 
-const optionNames: Record<Locale, string> = { "en-US": "English", "es-MX": "Español" };
+const optionNames: Record<Locale, string> = { "en-US": "EN", "es-MX": "ES" };
 
 export function LanguageSwitcher() {
   const id = useId();
@@ -14,10 +14,11 @@ export function LanguageSwitcher() {
   const { locale, changeLanguage, announcementSource, preferenceError, retryLanguage, t } = useLanguage();
 
   return (
-    <div>
+    <div data-language-control>
       <div className={styles.language}>
-        <label htmlFor={id}>{t("language")}</label>
-        <span className={styles.selectFrame}>
+        <label className="visually-hidden" htmlFor={id}>{t("language")}</label>
+        <span className={styles.languageSelect}>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18Z" /></svg>
           <select
             id={id}
             ref={selector}

@@ -6,7 +6,6 @@ import { CardFace } from "@/components/CardFace";
 import { useDraftGuard } from "@/components/CollectionNavigation";
 import { Button, Status, TextInput } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
 import { isCardName } from "@/domain/collection";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -79,7 +78,7 @@ export function CardEditor({ card, onSave, onClose }: {
 
   return (
     <>
-      <Dialog title={t("editCard", { card: displayedName })} languageSelector={<LanguageSwitcher />} onDismiss={dismiss}>
+      <Dialog title={t("editCard", { card: displayedName })} onDismiss={dismiss}>
         <div className={styles.cardPreview}>
           <CardFace number={card.number} name={isCardName(name) ? name : undefined} />
         </div>
@@ -101,7 +100,7 @@ export function CardEditor({ card, onSave, onClose }: {
       </Dialog>
       {confirm && (
         <Dialog variant="confirmation" title={t("discardChanges")} description={t("discardCardScope")}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => setConfirm(undefined)}
+          onDismiss={() => setConfirm(undefined)}
           actions={<>
             <Button data-initial-focus label="keepEditing" onClick={() => setConfirm(undefined)} />
             <Button variant="danger" label="discardChanges" onClick={() => { setConfirm(undefined); confirm.leave(); }} />

@@ -3,7 +3,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { photoErrorResponse, photoSuggestion, type PhotoErrorCode, type PhotoSuggestion } from "@/domain/prefill";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import type { MessageKey } from "@/i18n/messages";
@@ -225,7 +224,7 @@ export function PhotoPrefill({ hasDraft, onApply, onManual }: {
       </div>
       {suggestion && (
         <Dialog variant="confirmation" title={t("photoReplaceTitle")} description={t("photoReplaceScope")}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => setSuggestion(undefined)}
+          onDismiss={() => setSuggestion(undefined)}
           actions={<>
             <Button label="photoKeepDraft" data-initial-focus onClick={() => setSuggestion(undefined)} />
             <Button label="photoReplace" variant="primary" onClick={() => onApply(suggestion.cells, preview?.jpeg)} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { AppIcon } from "./AppIcon";
 import { cardDisplayName } from "@/domain/deckNames";
 import Image from "next/image";
 import { useState } from "react";
@@ -13,7 +14,7 @@ export type DisplayCard = {
 };
 
 export function Rosette() {
-  return <span className="rosette" aria-hidden="true"><span /></span>;
+  return <span aria-hidden="true"><AppIcon size={40} /></span>;
 }
 
 export function CardIllustration({ number, compact = false }: { number: number; compact?: boolean }) {

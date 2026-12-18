@@ -8,7 +8,6 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import styles from "@/features/collection.module.css";
 import { CardFace, type DisplayCard } from "./CardFace";
 import { Dialog } from "./Dialog";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function CardPicker({ cards, used, position, current, onChoose, onDismiss }: {
   cards: ReadonlyMap<number, DisplayCard>;
@@ -24,7 +23,7 @@ export function CardPicker({ cards, used, position, current, onChoose, onDismiss
 
   return (
     <Dialog title={t("chooseCard")} description={t("pickerHelp", { position: cell })}
-      languageSelector={<LanguageSwitcher />} onDismiss={onDismiss}>
+      onDismiss={onDismiss}>
       <TextInput label="searchCards" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
       <ul className={styles.picker} aria-label={t("cardLibrary")} role="list">
         {[...cards.values()].filter((card) => matchesCard(card.number, card.name, search)).map((card) => {

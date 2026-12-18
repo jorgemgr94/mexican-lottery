@@ -6,7 +6,6 @@ import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
 import { formatDate } from "@/i18n/format";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -173,7 +172,7 @@ function HistoryList({ rounds: initial, cards }: Awaited<ReturnType<typeof loadH
         <Dialog variant="confirmation" title={t(deleteLabel)} description={
           deletion.scope === "all" ? t("deleteAllRoundScope", { count: deletion.ids.length })
             : t("deleteRoundScope", { number: deletion.ids[0] })
-        } languageSelector={<LanguageSwitcher />} onDismiss={() => {
+        } onDismiss={() => {
           if (!working.current) { setDeletion(undefined); setFailure(undefined); }
         }} actions={<>
           <Button label="keepRoundHistory" data-initial-focus disabled={busy} onClick={() => {

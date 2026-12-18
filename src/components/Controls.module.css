@@ -65,3 +65,8 @@
 .button { transition:background-color var(--motion), box-shadow var(--motion); }
 .secondary { background:var(--surface); border-color:var(--line); }
 .input:focus-visible { outline-color:#165e49; }
+
+.languageSelect { display:flex; align-items:center; gap:2px; position:relative; }
+.languageSelect::after { content:""; position:absolute; right:9px; width:5px; height:5px; border-right:1.5px solid; border-bottom:1.5px solid; transform:rotate(45deg); pointer-events:none; }
+.languageSelect .input { appearance:none; height:44px; min-height:44px; min-width:64px; width:64px; border:0; background:transparent; padding:8px 20px 8px 4px; font:700 .875rem system-ui; }
+.languageSelect .input:hover { background:#ecdfc4; }

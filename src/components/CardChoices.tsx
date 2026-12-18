@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { cardDisplayName } from "@/domain/deckNames";
-import { matchesCard } from "@/domain/cardSearch";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { CardFace, type DisplayCard } from "./CardFace";
-import { TextInput } from "./Controls";
 import styles from "@/features/collection.module.css";
 
 export function CardChoices({ cards, used, onChoose, disabled = false }: {
@@ -13,10 +10,8 @@ export function CardChoices({ cards, used, onChoose, disabled = false }: {
   onChoose: (number: number) => void; disabled?: boolean;
 }) {
   const { t } = useLanguage();
-  const [search, setSearch] = useState("");
-  const visible = [...cards.values()].filter((card) => matchesCard(card.number, card.name, search));
+  const visible = [...cards.values()];
   return <div className={styles.choices}>
-    <TextInput label="searchCards" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
     <ul className={styles.picker} role="list" aria-label={t("quickCardEntry")}>
       {visible.map((card) => <li key={card.number}>
         <button type="button" className={styles.pickerButton} disabled={disabled}

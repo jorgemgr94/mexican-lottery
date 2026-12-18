@@ -5,7 +5,6 @@ import { useRef, useState } from "react";
 import { CollectionLink } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
 import { formatDate } from "@/i18n/format";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -139,7 +138,7 @@ function HistoryList({ records: initial, cards }: Awaited<ReturnType<typeof load
         </>
       ) : <p>{t("noSavedSimulations")}</p>}
       {opened && (
-        <Dialog variant="result" title={t("viewComparison")} languageSelector={<LanguageSwitcher />} onDismiss={() => setOpened(undefined)}>
+        <Dialog variant="result" title={t("viewComparison")} onDismiss={() => setOpened(undefined)}>
           <Results comparison={opened} cards={faces} />
         </Dialog>
       )}
@@ -148,7 +147,7 @@ function HistoryList({ records: initial, cards }: Awaited<ReturnType<typeof load
           description={prompt.record ? t("deleteComparisonScope", {
             date: formatDate(locale, prompt.record.savedAt), count: prompt.record.settings.rounds,
           }) : t("deleteAllComparisonScope", { count: prompt.ids.length })}
-          languageSelector={<LanguageSwitcher />} onDismiss={dismiss} actions={<>
+          onDismiss={dismiss} actions={<>
             <Button data-initial-focus label="keepComparison" disabled={busy} onClick={dismiss} />
             <Button label={deleteLabel} variant="danger" pending={busy ? "deletingComparisons" : undefined} onClick={remove} />
           </>}>

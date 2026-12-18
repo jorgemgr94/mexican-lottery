@@ -31,3 +31,7 @@
 .header h2 { font-size:1.8rem; }
 
 .result { inset:0 0 0 auto; margin:0; width:min(100%,70rem); height:100dvh; max-height:100dvh; border-radius:20px 0 0 20px; overflow:auto; overscroll-behavior:contain; }
+
+.scrim { position:fixed; inset:var(--navbar-height,76px) 0 0; background:#0c2d23a6; }
+.drawer, .result { position:fixed; inset:var(--navbar-height,76px) 0 0 auto; height:calc(100dvh - var(--navbar-height,76px)); max-height:calc(100dvh - var(--navbar-height,76px)); overflow:auto; }
+.confirmation { position:fixed; inset:var(--navbar-height,76px) 0 0; margin:auto; }

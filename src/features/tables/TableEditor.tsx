@@ -7,7 +7,6 @@ import { CardPicker } from "@/components/CardPicker";
 import { CollectionLink, useDraftGuard } from "@/components/CollectionNavigation";
 import { Button, Status } from "@/components/Controls";
 import { Dialog } from "@/components/Dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLocalDatabase } from "@/components/StorageBoundary";
 import { TableGrid } from "@/components/TableGrid";
 import { tableSize, validateLayout } from "@/domain/collection";
@@ -300,7 +299,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
       )}
       {prompt?.kind === "discard" && (
         <Dialog variant="confirmation" title={t("discardChanges")} description={t("discardTableScope")}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => setPrompt(undefined)}
+          onDismiss={() => setPrompt(undefined)}
           actions={<>
             <Button data-initial-focus label="keepEditing" onClick={() => setPrompt(undefined)} />
             <Button variant="danger" label="discardChanges" onClick={() => {
@@ -315,7 +314,7 @@ export function TableEditor({ initial, cards, startWithPhoto = false }: {
       {prompt?.kind === "delete" && (
         <Dialog variant="confirmation" title={t("deleteTable")}
           description={dirty ? `${deleteScope} ${t("deleteUnsaved")}` : deleteScope}
-          languageSelector={<LanguageSwitcher />} onDismiss={() => { if (!writing.current) setPrompt(undefined); }}
+          onDismiss={() => { if (!writing.current) setPrompt(undefined); }}
           actions={<>
             <Button data-initial-focus label="keepTable" disabled={pending === "delete"} onClick={() => setPrompt(undefined)} />
             <Button variant="danger" label="deleteTable" pending={pending === "delete" ? "deletingTable" : undefined}

@@ -67,5 +67,11 @@
   "drawPosition": "Salida {number}",
   "snapshotHelp": "Diseños originales al inicio de la partida. Las marcas muestran las cartas que salieron durante la partida.",
   "finisherBadge": "Completa",
-  "namedWinner": "Gana {table}"
+  "namedWinner": "Gana {table}",
+  "viewAllDraws": "Ver todas",
+  "readCardNames": "Leer nombres de las cartas",
+  "voiceOn": "Voz activada — desactivar",
+  "voiceOff": "Voz desactivada — activar",
+  "voiceUnavailable": "La voz no está disponible en este navegador",
+  "voiceFailed": "No se pudo reproducir la voz. Puedes seguir sacando cartas o reactivar la voz para reintentar."
 }
