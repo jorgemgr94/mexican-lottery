@@ -5,6 +5,7 @@ import { activeFixture, readRoundFixtures, writeRoundFixtures } from "./round-fi
 type VoiceMock = {
   voiceCalls: { text: string; lang: string }[];
   voiceCancels: number;
+  voiceUnlocks: number;
   utterances: { onend: () => void; onerror: () => void }[];
 };
 
@@ -14,10 +15,23 @@ async function mockVoice(page: Page) {
     state.utterances = [];
     state.voiceCalls = [];
     state.voiceCancels = 0;
+    state.voiceUnlocks = 0;
+    let inClick = false;
+    document.addEventListener(
+      "click",
+      () => {
+        inClick = true;
+      },
+      true,
+    );
+    window.addEventListener("click", () => {
+      inClick = false;
+    });
     class Utterance {
       text: string;
       lang = "";
       voice = null;
+      volume = 1;
       onend = () => {};
       onerror = () => {};
       constructor(text: string) {
@@ -30,6 +44,13 @@ async function mockVoice(page: Page) {
       value: {
         getVoices: () => [],
         speak: (utterance: Utterance) => {
+          if (utterance.volume === 0) {
+            if (inClick) state.voiceUnlocks++;
+            utterance.onend();
+            return;
+          }
+          // Simulate iOS refusing the first asynchronous speech request.
+          if (!state.voiceUnlocks) return;
           state.utterances.push(utterance);
           state.voiceCalls.push({ text: utterance.text, lang: utterance.lang });
         },
@@ -77,6 +98,8 @@ test("voice starts off, speaks each committed card once and does not replay on r
   await expect(draw).toBeEnabled();
   await voice.click();
   await expect(voice).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => (globalThis as unknown as VoiceMock).voiceUnlocks)).toBe(1);
+  expect(await calls(page)).toEqual([]);
   await page.waitForTimeout(450);
   await draw.evaluate((button) => {
     (button as HTMLButtonElement).click();
@@ -139,12 +162,12 @@ test("unsupported speech leaves drawing available", async ({ page }) => {
 test("speech errors never turn a committed draw into a failed save", async ({ page }) => {
   await mockVoice(page);
   await play(page);
+  await page.getByRole("button", { name: "Read card names", exact: true }).click();
   await page.evaluate(() => {
     window.speechSynthesis.speak = () => {
       throw new Error("Audio unavailable");
     };
   });
-  await page.getByRole("button", { name: "Read card names", exact: true }).click();
   await page.getByRole("button", { name: "Draw card", exact: true }).click();
   await expect(page.getByText("1 drawn", { exact: true })).toBeVisible();
   await expect(

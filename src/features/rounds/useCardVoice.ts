@@ -45,7 +45,11 @@ export function useCardVoice() {
     on.current = !on.current;
     setEnabled(on.current);
     setStatus("idle");
-    if (!on.current) stop();
+    if (on.current) {
+      // iOS WebKit requires the first speech request inside a user gesture.
+      // Prime the speech engine silently before asynchronous draw commits.
+      speak("Lotería", "es-MX", 0);
+    } else stop();
   }
 
   function fail() {
@@ -55,11 +59,12 @@ export function useCardVoice() {
     setStatus("failed");
   }
 
-  function speak(name: string, language: string) {
+  function speak(name: string, language: string, volume = 1) {
     if (!on.current || current.current || !available()) return;
     try {
       const utterance = new SpeechSynthesisUtterance(name);
       utterance.lang = language;
+      utterance.volume = volume;
       const voices = window.speechSynthesis.getVoices();
       utterance.voice =
         voices.find((voice) => voice.lang === language && voice.localService) ??

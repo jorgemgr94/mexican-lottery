@@ -18,7 +18,8 @@ an SVG browser icon and a 180-pixel Apple touch icon through Next metadata route
 
 The speaker button beside Draw card enables browser speech synthesis. It starts
 off each time the play screen mounts. Enabling it does not replay previous cards.
-Only a successfully committed new draw is spoken. Double activations, failed
+Enabling voice also initializes speech silently within the tap handler to satisfy
+iPad WebKit gesture requirements. Only a successfully committed new draw is spoken. Double activations, failed
 saves, retries, reloads and language changes do not produce duplicate speech.
 Canonical Spanish names use es-MX and custom names use the current UI language.
 While the name plays, Draw retains keyboard focus and ignores further presses
@@ -38,7 +39,9 @@ kept rapid taps and key presses from advancing the deck during speech. Muting,
 normal completion, asynchronous errors and a stalled browser all released
 Draw. A late callback from a canceled name could not release the next draw.
 The final card still showed the winner during speech. These checks cover
-playback events and controls. Audible quality on a physical device is unverified.
+playback events and controls. The gesture-restricted speech mock also verifies
+that enabling voice unlocks speech before the first asynchronous draw. The
+32 production browser cases passed again. Physical iPad playback is unverified.
 
 ## Original refinement verification
 
