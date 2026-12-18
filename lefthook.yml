@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: formatting
+      run: npm run format:check
+    - name: correctness
+      run: npm run lint:ox
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: npm run commitlint -- --edit "{1}"
