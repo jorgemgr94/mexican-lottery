@@ -7,17 +7,72 @@ import { committedLanguage } from "./storage-helpers";
 
 type Labels = readonly [string, string];
 
-const screens: readonly { path: string; heading: Labels; target: Labels; role: "button" | "link" | "region" | "list" }[] = [
-  { path: "/rounds", heading: ["Rounds", "Partidas"], target: ["Resume round", "Continuar partida"], role: "link" },
-  { path: "/rounds/play", heading: ["Round 1", "Partida 1"], target: ["Current card", "Carta actual"], role: "region" },
-  { path: "/rounds/history", heading: ["Round history", "Historial de partidas"], target: ["View round 1", "Ver partida 1"], role: "button" },
-  { path: "/tables", heading: ["Tables", "Tablas"], target: ["Start from photo", "Empezar con una foto"], role: "link" },
-  { path: "/tables/new", heading: ["New table", "Nueva tabla"], target: ["Table layout", "Diseño de la tabla"], role: "list" },
-  { path: "/tables/new/photo", heading: ["New table", "Nueva tabla"], target: ["Photo prefill", "Llenar con una foto"], role: "region" },
-  { path: "/tables/1", heading: ["Edit table 1", "Editar tabla 1"], target: ["Delete table", "Eliminar tabla"], role: "button" },
-  { path: "/cards", heading: ["Card library", "Biblioteca de cartas"], target: ["Card 7, La Escalera", "Carta 7, La Escalera"], role: "button" },
-  { path: "/simulations", heading: ["Simulations", "Simulaciones"], target: ["Eligible tables", "Tablas elegibles"], role: "region" },
-  { path: "/simulations/history", heading: ["Simulation history", "Historial de simulaciones"], target: ["View comparison", "Ver comparación"], role: "button" },
+const screens: readonly {
+  path: string;
+  heading: Labels;
+  target: Labels;
+  role: "button" | "link" | "region" | "list";
+}[] = [
+  {
+    path: "/rounds",
+    heading: ["Rounds", "Partidas"],
+    target: ["Resume round", "Continuar partida"],
+    role: "link",
+  },
+  {
+    path: "/rounds/play",
+    heading: ["Round 1", "Partida 1"],
+    target: ["Current card", "Carta actual"],
+    role: "region",
+  },
+  {
+    path: "/rounds/history",
+    heading: ["Round history", "Historial de partidas"],
+    target: ["View round 1", "Ver partida 1"],
+    role: "button",
+  },
+  {
+    path: "/tables",
+    heading: ["Tables", "Tablas"],
+    target: ["Start from photo", "Empezar con una foto"],
+    role: "link",
+  },
+  {
+    path: "/tables/new",
+    heading: ["New table", "Nueva tabla"],
+    target: ["Table layout", "Diseño de la tabla"],
+    role: "list",
+  },
+  {
+    path: "/tables/new/photo",
+    heading: ["New table", "Nueva tabla"],
+    target: ["Photo prefill", "Llenar con una foto"],
+    role: "region",
+  },
+  {
+    path: "/tables/1",
+    heading: ["Edit table 1", "Editar tabla 1"],
+    target: ["Delete table", "Eliminar tabla"],
+    role: "button",
+  },
+  {
+    path: "/cards",
+    heading: ["Card library", "Biblioteca de cartas"],
+    target: ["Card 7, La Escalera", "Carta 7, La Escalera"],
+    role: "button",
+  },
+  {
+    path: "/simulations",
+    heading: ["Simulations", "Simulaciones"],
+    target: ["Eligible tables", "Tablas elegibles"],
+    role: "region",
+  },
+  {
+    path: "/simulations/history",
+    heading: ["Simulation history", "Historial de simulaciones"],
+    target: ["View comparison", "Ver comparación"],
+    role: "button",
+  },
 ];
 
 async function switchLanguage(page: Page, locale: "en-US" | "es-MX") {
@@ -32,22 +87,35 @@ async function expectReflow(page: Page) {
     viewport: document.documentElement.clientWidth,
   }));
   expect(content).toBe(viewport);
-  const undersized = await page.locator("button:visible, select:visible, input:not([type=hidden]):visible, a:visible, summary:visible")
-    .evaluateAll((elements) => elements.filter((element) => !element.classList.contains("skip-link")).flatMap((element) => {
-      const target = element instanceof HTMLInputElement && element.type === "radio"
-        ? element.labels?.[0] ?? element : element;
-      const { width, height } = target.getBoundingClientRect();
-      return width < 44 || height < 44 ? [{ label: element.getAttribute("aria-label") ?? element.textContent, width, height }] : [];
-    }));
+  const undersized = await page
+    .locator("button:visible, select:visible, input:not([type=hidden]):visible, a:visible, summary:visible")
+    .evaluateAll((elements) =>
+      elements
+        .filter((element) => !element.classList.contains("skip-link"))
+        .flatMap((element) => {
+          const target =
+            element instanceof HTMLInputElement && element.type === "radio"
+              ? (element.labels?.[0] ?? element)
+              : element;
+          const { width, height } = target.getBoundingClientRect();
+          return width < 44 || height < 44
+            ? [{ label: element.getAttribute("aria-label") ?? element.textContent, width, height }]
+            : [];
+        }),
+    );
   expect(undersized).toEqual([]);
 }
 
-test("serves all production screens with localized landmarks, controls and responsive layout", async ({ page }, testInfo) => {
+test("serves all production screens with localized landmarks, controls and responsive layout", async ({
+  page,
+}, testInfo) => {
   test.setTimeout(120_000);
   await page.goto("/tables");
   await expect(page.getByText("No saved tables yet.")).toBeVisible();
   await writeRoundFixtures(page, {
-    tables: roundTables, rounds: [finishedFixture(1)], active: activeFixture(interactiveRound.regular, 7),
+    tables: roundTables,
+    rounds: [finishedFixture(1)],
+    active: activeFixture(interactiveRound.regular, 7),
   });
   await historyRecords(page, { simulations: [comparisonFixture(1)] });
 
@@ -60,13 +128,19 @@ test("serves all production screens with localized landmarks, controls and respo
         await expect(main.getByRole("heading", { level: 1 })).toHaveText(screen.heading[index]);
         await expect(main.getByRole(screen.role, { name: screen.target[index], exact: true })).toBeVisible();
         await expect(page.locator("html")).toHaveAttribute("lang", locale);
-        await expect(page).toHaveTitle(/ · Lotería 4×4$/);
-        const nav = page.getByRole("navigation", { name: index === 0 ? "Main navigation" : "Navegación principal" });
+        await expect(page).toHaveTitle(/ · Lotería$/);
+        const nav = page.getByRole("navigation", {
+          name: index === 0 ? "Main navigation" : "Navegación principal",
+        });
         await expect(nav.getByRole("link")).toHaveCount(4);
         await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
         await expectReflow(page);
         if (screen.path === "/rounds/play" || screen.path === "/simulations/history") {
-          await page.screenshot({ path: testInfo.outputPath(`${locale}-${screen.path.split("/").at(-1)}.jpg`), type: "jpeg", quality: 75 });
+          await page.screenshot({
+            path: testInfo.outputPath(`${locale}-${screen.path.split("/").at(-1)}.jpg`),
+            type: "jpeg",
+            quality: 75,
+          });
         }
       });
     }
@@ -76,7 +150,10 @@ test("serves all production screens with localized landmarks, controls and respo
   expect(retired?.status()).toBe(404);
 });
 
-test("supports keyboard focus, marked cards and live announcements in English and Spanish", async ({ page, hasTouch }, testInfo) => {
+test("supports keyboard focus, marked cards and live announcements in English and Spanish", async ({
+  page,
+  hasTouch,
+}, testInfo) => {
   await page.goto("/rounds");
   await expect(page.getByRole("heading", { name: "Rounds" })).toBeVisible();
   await expect(page.getByText("Add 2 more tables to start a round.")).toBeVisible();
@@ -89,8 +166,13 @@ test("supports keyboard focus, marked cards and live announcements in English an
   const draw = page.getByRole("button", { name: "Draw card", exact: true });
   const started = Date.now();
   await draw.press("Enter");
-  await expect(page.getByRole("status").filter({ hasText: "Card 2 drawn. 2 drawn in total." })).toHaveCount(1);
-  await testInfo.attach("draw-latency", { body: JSON.stringify({ elapsedMs: Date.now() - started }), contentType: "application/json" });
+  await expect(page.getByRole("status").filter({ hasText: "Card 2 drawn. 2 drawn in total." })).toHaveCount(
+    1,
+  );
+  await testInfo.attach("draw-latency", {
+    body: JSON.stringify({ elapsedMs: Date.now() - started }),
+    contentType: "application/json",
+  });
   await expect(draw).toBeFocused();
 
   await switchLanguage(page, "es-MX");
@@ -102,7 +184,9 @@ test("supports keyboard focus, marked cards and live announcements in English an
   await expect(drawSpanish).toHaveCSS("transition-duration", /^0s(?:, 0s)*$/);
   if (hasTouch) await drawSpanish.tap();
   else await drawSpanish.press("Enter");
-  await expect(page.getByRole("status").filter({ hasText: "Salió la carta 3. Han salido 3 en total." })).toHaveCount(1);
+  await expect(
+    page.getByRole("status").filter({ hasText: "Salió la carta 3. Han salido 3 en total." }),
+  ).toHaveCount(1);
   await expect(page.locator("[data-marked]").first()).toContainText("✓");
   const cancel = page.getByRole("button", { name: "Cancelar partida" });
   await cancel.press("Enter");
@@ -129,7 +213,10 @@ test("supports keyboard focus, marked cards and live announcements in English an
   await expect(picker.getByRole("button", { name: "Close" })).toBeFocused();
   await page.getByRole("banner").getByRole("combobox").selectOption("es-MX");
   await expect(page.getByRole("dialog")).toHaveAccessibleName("Elige una carta");
-  await page.getByRole("dialog").getByRole("button", { name: "Carta 1, El Gallo", exact: true }).press("Enter");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Carta 1, El Gallo", exact: true })
+    .press("Enter");
   const first = page.getByRole("list", { name: "Diseño de la tabla" }).getByRole("button").first();
   await expect(first).toBeFocused();
   await expect(page.getByRole("status").filter({ hasText: "1 de 16 casillas llenas" })).toBeVisible();

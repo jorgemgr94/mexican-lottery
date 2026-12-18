@@ -1,5 +1,5 @@
 {
-  "app": "Lotería 4×4",
+  "app": "Lotería",
   "language": "Language",
   "languageChanged": "Language changed to English.",
   "skip": "Skip to content",
@@ -64,7 +64,7 @@
   "nextCell": "Next cell",
   "allCellsFilled": "All 16 cells are filled. Review and save your table.",
   "welcomeTitle": "Let’s play Lotería!",
-  "welcomeHelp": "Add two 4×4 tables to start. Use a photo of each paper table or pick its 16 cards by hand.",
+  "welcomeHelp": "Add two tables to start. Use a photo of each paper table or pick its 16 cards by hand.",
   "welcomeEyebrow": "Your first round",
   "pickCards": "Pick cards",
   "addAnotherTable": "Add another table",

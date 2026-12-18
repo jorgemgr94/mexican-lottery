@@ -23,7 +23,7 @@
     "other": "{count} saved tables"
   },
   "noTables": "No saved tables yet.",
-  "noTablesHelp": "Add a table to match one of your physical 4×4 layouts.",
+  "noTablesHelp": "Add a table to match one of your physical layouts.",
   "addTable": "Add table",
   "editTable": "Edit table {number}",
   "backToTables": "Back to tables",
@@ -47,7 +47,7 @@
   "discardTableScope": "Discard the unsaved changes to this table?",
   "discardCardScope": "Discard the unsaved changes to this card?",
   "keepEditing": "Keep editing",
-  "collectionIntro": "Maintain your deck and the 4×4 tables you use with it.",
+  "collectionIntro": "Maintain your deck and the tables you use with it.",
   "deletingTable": "Deleting table…",
   "deleteUnsaved": "Unsaved changes to this table will be lost.",
   "editNamedTable": "Edit {table}",

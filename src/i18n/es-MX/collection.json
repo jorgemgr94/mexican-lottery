@@ -23,7 +23,7 @@
     "other": "{count} tablas guardadas"
   },
   "noTables": "Todavía no hay tablas guardadas.",
-  "noTablesHelp": "Agrega una tabla que coincida con una de tus tablas físicas de 4×4.",
+  "noTablesHelp": "Agrega una tabla que coincida con una de tus tablas físicas.",
   "addTable": "Agregar tabla",
   "editTable": "Editar tabla {number}",
   "backToTables": "Volver a las tablas",
@@ -47,7 +47,7 @@
   "discardTableScope": "¿Descartar los cambios sin guardar en esta tabla?",
   "discardCardScope": "¿Descartar los cambios sin guardar en esta carta?",
   "keepEditing": "Seguir editando",
-  "collectionIntro": "Organiza tu baraja y las tablas de 4×4 que usas con ella.",
+  "collectionIntro": "Organiza tu baraja y las tablas que usas con ella.",
   "deletingTable": "Eliminando tabla…",
   "deleteUnsaved": "Se perderán los cambios sin guardar de esta tabla.",
   "editNamedTable": "Editar {table}",

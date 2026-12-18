@@ -1,5 +1,5 @@
 {
-  "app": "Lotería 4×4",
+  "app": "Lotería",
   "language": "Idioma",
   "languageChanged": "El idioma cambió a español.",
   "skip": "Ir al contenido",
@@ -64,7 +64,7 @@
   "nextCell": "Siguiente casilla",
   "allCellsFilled": "Las 16 casillas están llenas. Revisa y guarda tu tabla.",
   "welcomeTitle": "¡Vamos a jugar Lotería!",
-  "welcomeHelp": "Agrega dos tablas de 4×4 para empezar. Toma una foto de cada tabla o elige sus 16 cartas a mano.",
+  "welcomeHelp": "Agrega dos tablas para empezar. Toma una foto de cada tabla o elige sus 16 cartas a mano.",
   "welcomeEyebrow": "Tu primera partida",
   "pickCards": "Elegir cartas",
   "addAnotherTable": "Agregar otra tabla",

@@ -7,7 +7,11 @@ async function expectLanguage(page: Page, locale: "en-US" | "es-MX") {
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
 }
 
-test("keeps open tabs independent and reopens with the last successful save", async ({ context, page: tabA, hasTouch }) => {
+test("keeps open tabs independent and reopens with the last successful save", async ({
+  context,
+  page: tabA,
+  hasTouch,
+}) => {
   const tabB = await context.newPage();
   await tabB.addInitScript(() => {
     const original = IDBObjectStore.prototype.put;
@@ -34,11 +38,11 @@ test("keeps open tabs independent and reopens with the last successful save", as
 
   await tabB.bringToFront();
   await tabB.getByRole("link", { name: "Tables" }).click();
-  await expect(tabB).toHaveTitle("Tables · Lotería 4×4");
+  await expect(tabB).toHaveTitle("Tables · Lotería");
   await expectLanguage(tabB, "en-US");
   await tabB.reload();
   await expectLanguage(tabB, "es-MX");
-  await expect(tabB).toHaveTitle("Tablas · Lotería 4×4");
+  await expect(tabB).toHaveTitle("Tablas · Lotería");
   const selector = tabB.getByRole("combobox", { name: "Idioma" });
   if (hasTouch) await selector.tap();
   await selector.selectOption("en-US");
@@ -84,17 +88,26 @@ test("keeps a card draft and dialog focus when switching languages", async ({ pa
 test("falls back to English for an unsupported stored locale", async ({ page }) => {
   await page.goto("/");
   await expectLanguage(page, "en-US");
-  await page.evaluate(() => new Promise<void>((resolve, reject) => {
-    const request = indexedDB.open("loteria", 1);
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const database = request.result;
-      const transaction = database.transaction("preferences", "readwrite");
-      transaction.objectStore("preferences").put({ key: "interface", language: "fr-FR" });
-      transaction.oncomplete = () => { database.close(); resolve(); };
-      transaction.onabort = () => { database.close(); reject(transaction.error); };
-    };
-  }));
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("loteria", 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const database = request.result;
+          const transaction = database.transaction("preferences", "readwrite");
+          transaction.objectStore("preferences").put({ key: "interface", language: "fr-FR" });
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onabort = () => {
+            database.close();
+            reject(transaction.error);
+          };
+        };
+      }),
+  );
   await page.reload();
   await expectLanguage(page, "en-US");
   expect(await committedLanguage(page)).toBe("fr-FR");
@@ -117,8 +130,20 @@ test("serializes rapid language selections in one tab", async ({ page }) => {
         if (writing) overlapping.add(result);
         writing = true;
         // Register before idb observes the transaction and resumes the write queue.
-        result.addEventListener("complete", () => { writing = false; }, { once: true });
-        result.addEventListener("abort", () => { writing = false; }, { once: true });
+        result.addEventListener(
+          "complete",
+          () => {
+            writing = false;
+          },
+          { once: true },
+        );
+        result.addEventListener(
+          "abort",
+          () => {
+            writing = false;
+          },
+          { once: true },
+        );
       }
       return result;
     };
