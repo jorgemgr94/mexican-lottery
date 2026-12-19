@@ -60,6 +60,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
   const voice = useCardVoice();
   const [round, setRound] = useState(initial);
   const [finished, setFinished] = useState<RoundRecord>();
+  const [celebrationDismissed, setCelebrationDismissed] = useState(false);
   const [pending, setPending] = useState<"draw" | "cancel" | "refresh">();
   const [failure, setFailure] = useState<"draw" | "cancel" | "stale" | "refresh">();
   const [prompt, setPrompt] = useState<"result" | "draws" | null>(null);
@@ -213,6 +214,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
                 onKeyDown={ignoreKeyRepeat}
                 onClick={(event) => {
                   event.currentTarget.focus();
+                  setCelebrationDismissed(true);
                   setPrompt("result");
                 }}
               />
@@ -292,7 +294,7 @@ export function PlayRound({ initial, cards }: { initial: ActiveRoundRecord; card
         </section>
         <PlayTables participants={shown.participants} drawn={shown.drawn} cards={faces} result={finished} />
       </div>
-      {finished && <VictoryConfetti />}
+      {finished && !celebrationDismissed && <VictoryConfetti />}
       {prompt === "draws" && (
         <Dialog title={t("orderedDraws")} onDismiss={() => setPrompt(null)}>
           <IllustratedDraws numbers={shown.drawn} />
@@ -343,18 +345,30 @@ function VictoryConfetti() {
   const [visible, setVisible] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [gentle, setGentle] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handleChange = () => setVisible(!preference.matches);
+    preference.addEventListener("change", handleChange);
+    const timer = window.setTimeout(() => setGentle(true), 2000);
+    return () => {
+      preference.removeEventListener("change", handleChange);
+      window.clearTimeout(timer);
+    };
+  }, []);
   if (!visible) return null;
   return (
     <Confetti
       aria-hidden="true"
       style={{ position: "fixed", width: "100%", height: "100%", zIndex: 5, pointerEvents: "none" }}
       colors={["#e39c19", "#ffd16b", "#d34b32", "#158267", "#2988af", "#ec6580"]}
-      recycle={false}
-      numberOfPieces={160}
+      data-celebration={gentle ? "gentle" : "burst"}
+      recycle
+      numberOfPieces={gentle ? 32 : 160}
+      frameRate={gentle ? 30 : 60}
       tweenDuration={700}
       gravity={0.22}
       initialVelocityY={5}
-      onConfettiComplete={() => setVisible(false)}
     />
   );
 }

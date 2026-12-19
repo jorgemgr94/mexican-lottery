@@ -186,6 +186,7 @@ test("retries the final save and shows the deterministic winner and ordered draw
   await expect(page.getByText("17 drawn", { exact: true })).toBeVisible();
   // Sample immediately after the draw renders so a delayed celebration fails this check.
   expect(await confetti.isVisible()).toBe(true);
+  await expect(confetti).toHaveAttribute("data-celebration", "burst");
   expect(await page.getByText("Table 2 wins the tiebreak").isVisible()).toBe(true);
   const finalNumber = String(interactiveRound.regular[16]).padStart(2, "0");
   await expect(page.getByRole("region", { name: "Current card" }).locator("img")).toHaveAttribute(
@@ -202,8 +203,12 @@ test("retries the final save and shows the deterministic winner and ordered draw
     await expect(table).toHaveCSS("background-image", /linear-gradient/);
   }
   await expect(confetti).toHaveCSS("pointer-events", "none");
+  await expect(confetti).toHaveAttribute("data-celebration", "gentle");
+  await page.waitForTimeout(5000);
+  await expect(confetti).toHaveAttribute("data-celebration", "gentle");
   await expect(summary).toHaveCount(0);
   await page.getByRole("button", { name: "View result" }).click();
+  await expect(confetti).toHaveCount(0);
   await expect(summary.getByText("Table 2 wins")).toBeVisible();
   await expect(summary.getByText("Table 1 · 8")).toBeVisible();
   await expect(summary.getByText("Table 2 · 42")).toBeVisible();

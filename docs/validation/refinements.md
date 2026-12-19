@@ -92,3 +92,13 @@ three sizes.
 
 Repeat the finish checks after building with
 `PLAYWRIGHT_PRODUCTION=1 npm run test:e2e -- tests/e2e/rounds.spec.ts -g "retries the final save|celebrates a single"`.
+
+## Continuous round celebration
+
+The celebration starts with 160 pieces and reduces to 32 after two seconds.
+The lighter shower recycles pieces at a target of 30 frames per second until
+results open or the operator leaves the play screen. The production round
+finish checks passed in English and Spanish on Chromium and WebKit laptops
+and both emulated tablet orientations. The tests observed the lighter phase
+still present five seconds after the transition, dismissal on opening results,
+and no confetti with reduced motion enabled.
