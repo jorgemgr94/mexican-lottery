@@ -1,5 +1,34 @@
 # Starter table set
 
+## Physical table release
+
+The 26 physical tables replace the sample layouts using the operator's
+photographs IMG_7570.HEIC through IMG_7595.HEIC. Photo order determines table
+number. The card numbers and illustrations were read left to right, top to
+bottom and transcribed into [starterTables.ts](../../src/domain/starterTables.ts).
+All 416 positions have a valid card number. Each table contains 16 distinct
+cards and all 26 sets are unique. The original photographs remain local.
+
+On startup the starter-tables-v2 marker installs the physical layouts into
+slots 1–26 in one transaction. Tables 27 and above remain untouched, including
+an existing extra table matching a physical layout. The prior marker remains
+available for rollback. Existing slot revisions increase to protect stale
+drafts. Subsequent edits and deletions persist. Current rounds and saved round
+and simulation snapshots retain their original layouts.
+
+A migrated duplicate is preserved only because the additional table is
+already saved. New duplicate layouts continue to be rejected, including when
+the matching additional table is later removed.
+
+Verification passed with 71 Vitest tests, formatting, lint, strict typecheck,
+the production build and 32 production Playwright cases across English and
+Spanish laptop and emulated tablet profiles. The fresh-browser checks compare
+all 26 stored arrays and play a round. The upgrade checks preserve an extra
+table and verify that later deletion persists across reload.
+
+## Original sample release
+
+
 The app installs 26 fixed sample layouts with stored names Tabla 1 through
 Tabla 26, in both languages. Layouts live in src/domain/starterTables.ts.
 The operator can select all 26 tables with one action.

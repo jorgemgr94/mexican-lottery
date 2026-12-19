@@ -25,9 +25,9 @@ Open [Lotería 4×4](http://localhost:3000) to manage tables, play rounds, and c
 Use the [validation quickstart](specs/001-validate-loteria-tables/quickstart.md)
 for device checks and story-specific verification.
 
-The app includes 54 fixed card illustrations and 26 editable sample tables named
-Tabla 1–Tabla 26. The starter set replaces the previous table collection once.
-Later edits and deletions persist. See [starter-set validation](docs/validation/starter-tables.md).
+The app includes 54 fixed card illustrations and 26 editable layouts matching
+the physical tables, named Tabla 1–Tabla 26. The physical set replaces those
+26 numbered slots once. Tables 27 and above, later edits and deletions persist. See [starter-set validation](docs/validation/starter-tables.md).
 
 ## Working on the project
 

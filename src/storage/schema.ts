@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/format";
 export const databaseName = "loteria";
 export const databaseVersion = 1;
 export const preferenceKey = "interface";
-export const starterTablesKey = "starter-tables-v1";
+export const legacyStarterTablesKey = "starter-tables-v1";
+export const starterTablesKey = "starter-tables-v2";
 export const roundCounterKey = "round";
 export const activeRoundKey = "current";
 
@@ -17,7 +18,10 @@ export type TableRecord = TableSnapshot & {
   createdAt: string;
   updatedAt: string;
 };
-export type CounterRecord = { key: typeof roundCounterKey | typeof starterTablesKey; nextNumber: number };
+export type CounterRecord = {
+  key: typeof roundCounterKey | typeof starterTablesKey | typeof legacyStarterTablesKey;
+  nextNumber: number;
+};
 export type ActiveRoundRecord = {
   key: typeof activeRoundKey;
   roundNumber: number;
@@ -52,7 +56,10 @@ export interface LoteriaSchema extends DBSchema {
   preferences: { key: typeof preferenceKey; value: PreferenceRecord };
   cards: { key: number; value: CardRecord };
   tables: { key: number; value: TableRecord; indexes: { setKey: string } };
-  counters: { key: typeof roundCounterKey | typeof starterTablesKey; value: CounterRecord };
+  counters: {
+    key: typeof roundCounterKey | typeof starterTablesKey | typeof legacyStarterTablesKey;
+    value: CounterRecord;
+  };
   active: { key: typeof activeRoundKey; value: ActiveRoundRecord };
   rounds: { key: number; value: RoundRecord; indexes: { finishedAt: string } };
   simulations: { key: string; value: SimulationRecord; indexes: { savedAt: string } };

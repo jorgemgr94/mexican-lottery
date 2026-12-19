@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { starterTables } from "../../src/domain/starterTables";
 
 test("fresh profiles have 26 named tables that can play and survive reload", async ({ page }) => {
   await page.goto("/rounds");
@@ -6,6 +7,21 @@ test("fresh profiles have 26 named tables that can play and survive reload", asy
   await expect(tables.getByRole("checkbox")).toHaveCount(26);
   await expect(page.getByText("Tabla 1", { exact: true })).toBeVisible();
   await expect(page.getByText("Tabla 26", { exact: true })).toBeVisible();
+  const actual = await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const open = indexedDB.open("loteria", 1);
+      open.onsuccess = () => resolve(open.result);
+    });
+    try {
+      return await new Promise<number[][]>((resolve) => {
+        const request = db.transaction("tables").objectStore("tables").getAll();
+        request.onsuccess = () => resolve(request.result.map((table) => table.cells));
+      });
+    } finally {
+      db.close();
+    }
+  });
+  expect(actual).toEqual(starterTables);
   // Click the artwork itself, away from the checkbox and heading.
   const first = tables.getByRole("checkbox", { name: "Tabla 1", exact: true });
   const artwork = tables.getByRole("list", { name: "Tabla 1", exact: true }).locator("img").first();
@@ -30,7 +46,9 @@ test("fresh profiles have 26 named tables that can play and survive reload", asy
   await expect(page.getByText("Tabla 26", { exact: true })).toBeVisible();
 });
 
-test("existing collections are replaced once and later edits remain", async ({ page }) => {
+test("existing starter slots are replaced once and additional tables and later edits remain", async ({
+  page,
+}) => {
   await page.goto("/tables");
   await expect(page.getByText("26 saved tables", { exact: true })).toBeVisible();
   await page.evaluate(async () => {
@@ -48,19 +66,19 @@ test("existing collections are replaced once and later edits remain", async ({ p
       createdAt: "2026-12-17",
       updatedAt: "2026-12-17",
     });
-    tx.objectStore("counters").delete("starter-tables-v1");
+    tx.objectStore("counters").delete("starter-tables-v2");
     await new Promise<void>((resolve) => {
       tx.oncomplete = () => resolve();
     });
     db.close();
   });
   await page.reload();
-  await expect(page.getByText("26 saved tables", { exact: true })).toBeVisible();
-  await expect(page.getByText("Table 99", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("27 saved tables", { exact: true })).toBeVisible();
+  await expect(page.getByText("Table 99", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Edit Tabla 1", exact: true }).click();
   await page.getByRole("button", { name: "Delete table", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete table", exact: true }).click();
   await expect(page).toHaveURL(/\/tables$/);
   await page.reload();
-  await expect(page.getByText("25 saved tables", { exact: true })).toBeVisible();
+  await expect(page.getByText("26 saved tables", { exact: true })).toBeVisible();
 });
