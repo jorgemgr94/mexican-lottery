@@ -187,6 +187,9 @@ test("retries the final save and shows the deterministic winner and ordered draw
   // Sample immediately after the draw renders so a delayed celebration fails this check.
   expect(await confetti.isVisible()).toBe(true);
   await expect(confetti).toHaveAttribute("data-celebration", "burst");
+  const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  await expect(confetti).toHaveAttribute("width", String(viewport.width));
+  await expect(confetti).toHaveAttribute("height", String(viewport.height));
   expect(await page.getByText("Table 2 wins the tiebreak").isVisible()).toBe(true);
   const finalNumber = String(interactiveRound.regular[16]).padStart(2, "0");
   await expect(page.getByRole("region", { name: "Current card" }).locator("img")).toHaveAttribute(

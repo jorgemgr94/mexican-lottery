@@ -346,13 +346,20 @@ function VictoryConfetti() {
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [gentle, setGentle] = useState(false);
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleChange = () => setVisible(!preference.matches);
+    const handleResize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
     preference.addEventListener("change", handleChange);
+    window.addEventListener("resize", handleResize);
     const timer = window.setTimeout(() => setGentle(true), 3000);
     return () => {
       preference.removeEventListener("change", handleChange);
+      window.removeEventListener("resize", handleResize);
       window.clearTimeout(timer);
     };
   }, []);
@@ -363,6 +370,10 @@ function VictoryConfetti() {
       style={{ position: "fixed", width: "100%", height: "100%", zIndex: 5, pointerEvents: "none" }}
       colors={["#e39c19", "#ffd16b", "#d34b32", "#158267", "#2988af", "#ec6580"]}
       data-celebration={gentle ? "gentle" : "burst"}
+      width={viewport.width}
+      height={viewport.height}
+      // Spread the release and replenishment across a tall curtain.
+      confettiSource={{ x: 0, y: 0, w: viewport.width, h: viewport.height * (gentle ? 0.65 : 0.85) }}
       recycle
       numberOfPieces={gentle ? 80 : 240}
       frameRate={30}
