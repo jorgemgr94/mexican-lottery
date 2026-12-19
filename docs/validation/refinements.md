@@ -95,8 +95,9 @@ Repeat the finish checks after building with
 
 ## Continuous round celebration
 
-The celebration starts with 160 pieces and reduces to 32 after two seconds.
-The lighter shower recycles pieces at a target of 30 frames per second until
+The celebration releases up to 120 pieces over 1.5 seconds and reduces to 32
+after three seconds. Lower gravity and downward starting velocities keep both
+phases floating at a slower pace. Confetti recycles at a target of 30 frames per second until
 results open or the operator leaves the play screen. The production round
 finish checks passed in English and Spanish on Chromium and WebKit laptops
 and both emulated tablet orientations. The tests observed the lighter phase

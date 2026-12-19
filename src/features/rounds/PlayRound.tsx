@@ -350,7 +350,7 @@ function VictoryConfetti() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleChange = () => setVisible(!preference.matches);
     preference.addEventListener("change", handleChange);
-    const timer = window.setTimeout(() => setGentle(true), 2000);
+    const timer = window.setTimeout(() => setGentle(true), 3000);
     return () => {
       preference.removeEventListener("change", handleChange);
       window.clearTimeout(timer);
@@ -364,11 +364,13 @@ function VictoryConfetti() {
       colors={["#e39c19", "#ffd16b", "#d34b32", "#158267", "#2988af", "#ec6580"]}
       data-celebration={gentle ? "gentle" : "burst"}
       recycle
-      numberOfPieces={gentle ? 32 : 160}
-      frameRate={gentle ? 30 : 60}
-      tweenDuration={700}
-      gravity={0.22}
-      initialVelocityY={5}
+      numberOfPieces={gentle ? 32 : 120}
+      frameRate={30}
+      tweenDuration={1500}
+      gravity={0.045}
+      friction={0.985}
+      initialVelocityX={1.5}
+      initialVelocityY={{ min: 0.6, max: 1.6 }}
     />
   );
 }
