@@ -95,7 +95,7 @@ Repeat the finish checks after building with
 
 ## Continuous round celebration
 
-The celebration releases up to 120 pieces over 1.5 seconds and reduces to 32
+The celebration releases up to 240 pieces over 1.5 seconds and reduces to 80
 after three seconds. Lower gravity and downward starting velocities keep both
 phases floating at a slower pace. Confetti recycles at a target of 30 frames per second until
 results open or the operator leaves the play screen. The production round

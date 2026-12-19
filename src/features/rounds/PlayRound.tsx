@@ -364,7 +364,7 @@ function VictoryConfetti() {
       colors={["#e39c19", "#ffd16b", "#d34b32", "#158267", "#2988af", "#ec6580"]}
       data-celebration={gentle ? "gentle" : "burst"}
       recycle
-      numberOfPieces={gentle ? 32 : 120}
+      numberOfPieces={gentle ? 80 : 240}
       frameRate={30}
       tweenDuration={1500}
       gravity={0.045}
